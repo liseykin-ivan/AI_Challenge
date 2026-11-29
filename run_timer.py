@@ -23,10 +23,19 @@ def format_duration(seconds: float) -> str:
     return f"{minutes} мин {secs:02d} с"
 
 
+def use_utf8_for_pipes() -> None:
+    """Вывод в канал или файл: Windows подставляет ANSI-кодировку (cp1251), и эмодзи в print валят программу
+    с UnicodeEncodeError. В консоли кодировку не трогаем."""
+    for stream in (sys.stdout, sys.stderr):
+        if not stream.isatty():
+            stream.reconfigure(encoding="utf-8")
+
+
 def run_timed(main):
     """Вызывает main(), возвращает её код выхода и в конце печатает время выполнения."""
     started_at = datetime.now()
     start = time.perf_counter()
+    use_utf8_for_pipes()
     try:
         return main()
     finally:

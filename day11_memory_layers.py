@@ -1361,8 +1361,11 @@ def print_ops(ops: list[dict]) -> None:
 
 
 def start_mission(agent: LayeredAgent, arg: str) -> dict:
-    card = MISSIONS.get(arg.strip())
-    return agent.new_mission(card.title, card.card) if card else agent.new_mission(arg.strip() or NO_MISSION)
+    name = arg.strip()
+    if not name:  # раньше создавалось задание «Без задания» — заглушку пустого слота
+        raise ValueError(f"укажите задание: /mission new <название или id>. Готовые: {', '.join(MISSIONS)}")
+    card = MISSIONS.get(name)
+    return agent.new_mission(card.title, card.card) if card else agent.new_mission(name)
 
 
 def mission_command(agent: LayeredAgent, arg: str) -> None:

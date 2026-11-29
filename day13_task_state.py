@@ -63,8 +63,8 @@ from day7_memory import MEMORY_DIR, ROOT, StoreError, now_iso, print_history, pr
 from day8_tokens import clip, fmt, money, print_ledger
 from day9_compression import normalize, watch_retries
 from day10_strategies import read_json, write_json
-from day11_memory_layers import (CARRY_OVER, GAME_TOOLS, MISSIONS, SECTION_ALIASES, SECTION_TITLES, md_escape,
-                                 mission_command, print_memory, stamp_now)
+from day11_memory_layers import (CARRY_OVER, GAME_TOOLS, MISSIONS, NO_MISSION, SECTION_ALIASES, SECTION_TITLES,
+                                 md_escape, mission_command, print_memory, stamp_now)
 from day12_personalization import (HERO_CARD, HERO_ID, MASTER_PROMPT12, CastAgent, print_card,
                                    print_context12, seed_hero)
 from day12_personalization import on_event as day12_event
@@ -176,6 +176,11 @@ class MissionMachine:
         return self.data["stage"]
 
     @property
+    def is_blank(self) -> bool:
+        """Задания нет: автомат стоит в заглушке «Без задания», и действия над ним не разрешены."""
+        return self.data["title"] == NO_MISSION
+
+    @property
     def active_stage(self) -> str:
         """Этап, на котором задание по сути: на привале — тот, откуда ушли."""
         return (self.data.get("paused_from") or "briefing") if self.stage == PAUSED else self.stage
@@ -212,6 +217,9 @@ class MissionMachine:
     def step_info(self, stage: str | None = None) -> dict:
         """Этап, текущий шаг и ожидаемое действие: кто и что должен сделать дальше."""
         stage = stage or self.stage
+        if self.is_blank:
+            return {"stage": stage, "index": 0, "total": 0, "step": "задания нет", "actor": "user",
+                    "expected": "игрок выбирает задание: /mission offer или /mission new <ключ>"}
         n_steps, n_checks = len(self.steps), len(self.criteria)
         info = {"stage": stage, "index": 0, "total": 0, "step": "", "actor": "assistant", "expected": ""}
         if stage == "briefing":
@@ -312,6 +320,8 @@ class MissionMachine:
         src = self.stage
         if dst not in STATES:
             return None, [f"нет этапа «{dst}». Есть: {', '.join(STATES)}"]
+        if self.is_blank:
+            return None, ["задания нет: переходы возможны, когда игрок выбрал задание"]
         if dst == src:
             return None, [f"задание уже на этапе {src}"]
         t = self.rule(dst)
@@ -358,6 +368,8 @@ class MissionMachine:
     # --- действия внутри этапа
 
     def _stage_unmet(self, action: str) -> list[str]:
+        if self.is_blank:
+            return [f"{action} — задания нет: сначала игрок выбирает задание (/mission offer или /mission new)"]
         if self.stage in ACTIONS[action]:
             return []
         where = ", ".join(ACTIONS[action])
@@ -877,6 +889,36 @@ QUESTS = {
 CONTENT_WORD = re.compile(r"[^\W\d_]{4,}")
 
 
+# Прошедшее действие, которым задание сдают («принёс», «доставил», «нашёл»…): для заданий вне таблицы QUESTS.
+COMPLETED_VERBS = ("выполнил", "выполнила", "выполнили", "сдал", "сдала", "сдали", "справился", "справилась",
+                   "довел", "довёл", "довела", "доставил", "доставила", "доставили", "принес", "принёс", "принесла",
+                   "принесли", "вернул", "вернула", "вернули", "нашел", "нашёл", "нашла", "нашли", "отыскал",
+                   "отыскала", "выбил", "выбила", "поймал", "поймала", "добыл", "добыла", "отнес", "отнёс", "отнесла",
+                   "привез", "привёз", "привезла", "передал", "передала", "закончил", "закончила", "завершил",
+                   "завершила", "сделал", "сделала", "проводил", "проводила", "сменил", "сменила", "сохранил",
+                   "сохранила")
+DONE_WORDS = ("найден", "найдена", "доставлен", "доставлена", "выполнен", "выполнено", "сдан", "сдано", "возвращен",
+              "возвращена", "пойман", "добыт", "добыта")
+GOAL_STOP = {"чтобы", "который", "которая", "которые", "когда", "через", "после", "перед", "нужно", "надо", "будет",
+             "будут", "этого", "этой", "тогда", "также", "самое", "очень", "своего", "своей"}
+
+
+def outcome_for_goal(goal: str) -> str:
+    """Регулярка исхода для задания по его цели: прошедшее действие над предметом цели («принёс корни женьшеня»)
+    или предмет цели с пометкой «найден/доставлен». Инфинитивы («принести», «выбить») предметом не считаем:
+    «принести корни» — поручение, а не исход. Общая фраза о сдаче работает для любого задания."""
+    stems = {w[:5] for w in CONTENT_WORD.findall(normalize(goal))
+             if not w.endswith(("ть", "ти", "чь")) and w not in GOAL_STOP}
+    general = r"задани\w*\s+(?:выполнен|сдан)|дело\s+сделано"
+    if not stems:
+        return general
+    alt = "|".join(sorted(stems))
+    verbs = "|".join(COMPLETED_VERBS)
+    done = "|".join(DONE_WORDS)
+    return (rf"\b(?:{verbs})\b(?:\s+\S+){{0,4}}\s+(?:{alt})|"
+            rf"(?:{alt})\w*(?:\s+\S+){{0,3}}\s+(?:{done})|{general}")
+
+
 def restates(sentence: str, plan: list[str]) -> bool:
     """Предложение пересказывает этап или условие маршрута («груз возвращён целым» — условие, а не исход):
     в нём есть не меньше 60% значимых слов (по первым пяти буквам) одного из пунктов и не меньше трёх
@@ -1086,10 +1128,10 @@ class QuestAgent(CastAgent):
         if again and self.guard:  # done — конечное состояние: вторая награда возможна, только если код не проверяет
             return
         d["rewarded"] = True
-        spec = QUESTS.get(self.mission_spec_id())
+        spec = self.quest_spec()
         reward = (self.mission.data["mission"].get("награда") or {}).get("value", "")
         changes = []
-        if spec:
+        if spec and spec.reward_qi:
             self.record(self.cult.add_qi(spec.reward_qi, "автомат задания", f"награда за «{d['title']}»"))
             changes.append(f"рабочая · ци +{spec.reward_qi} (через автомат развития)")
         if reward:
@@ -1107,6 +1149,13 @@ class QuestAgent(CastAgent):
     def mission_spec_id(self) -> str:
         title = self.mission.title
         return next((k for k, v in MISSIONS.items() if v.title == title), "")
+
+    def quest_spec(self) -> QuestSpec | None:
+        """Страж исхода и награда: спецификация из QUESTS, а для заданий вне таблицы — из их условий."""
+        return QUESTS.get(self.mission_spec_id()) or self.derived_quest_spec()
+
+    def derived_quest_spec(self) -> QuestSpec | None:
+        return None  # в Дне 13 задания берутся только из QUESTS; заявки Зала переопределяют метод в Дне 17
 
     def circle_advanced(self) -> None:
         """Ступень взята: прошлый круг — в архив (снаряжение переносится), новый автомат, отметка в долговременной."""
@@ -1217,7 +1266,7 @@ class QuestAgent(CastAgent):
         """Финальный ответ проверяется кодом: на сборах и на привале исхода задания в нём быть не должно."""
         result = super()._call_model(schemas)
         stage = self.machine.stage
-        spec = QUESTS.get(self.mission_spec_id())
+        spec = self.quest_spec()
         plan = self.machine.steps + self.machine.criteria
         if result.tool_calls or stage not in TEXT_GUARD_STAGES or not outcome_told(result.text, spec, plan):
             return result
@@ -1791,9 +1840,9 @@ def make_agent(client: LLMClient, helper: LLMClient, world: Path, hero: str, kee
 def seed_quest_hero(agent: QuestAgent) -> None:
     """Лу Чэнь в начале Дня 13: карточка, постоянное, круг (через автомат) и снаряжение."""
     seed_hero(agent, HERO_CARD, HERO_LONG13)
-    for k, v in HERO_GEAR.items():
-        agent.write("gear", k, v, "игра (заготовка героя)")
     c = agent.circle.new(circle_title(HERO_START["realm"], HERO_START["stage"]), park_status="passed")
+    for k, v in HERO_GEAR.items():  # после круга: раньше снаряжение уходило в архив пустого круга
+        agent.write("gear", k, v, "игра (заготовка героя)")
     agent.cult = CultivationMachine(agent.fsm_dir / f"circle_{c['id']}.json",
                                     CultivationMachine.blank_data(c["id"], **HERO_START),
                                     lambda: agent.machine.stage)
