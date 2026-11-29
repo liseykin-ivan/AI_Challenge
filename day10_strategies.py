@@ -32,6 +32,7 @@ import os
 import re
 import sys
 import textwrap
+import time
 import uuid
 from dataclasses import asdict, dataclass
 from datetime import datetime
@@ -349,13 +350,25 @@ def state_path_for(history_path: Path) -> Path:
 
 
 def write_json(path: Path, data: dict) -> None:
+    """Атомарная запись JSON: временный файл и os.replace. На Windows замена может на миг упереться в занятый
+    файл (антивирус, читатель из другого процесса — так хроника Дня 18 читает состояние героя) — повторяем."""
     tmp = path.with_name(path.name + ".tmp")
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-        os.replace(tmp, path)
     except OSError as e:
         raise StoreError(f"не удалось сохранить {path}: {e}")
+    error = None
+    for attempt in range(5):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError as e:  # файл занят: Windows не даёт заменить открытый файл
+            error = e
+            time.sleep(0.05 * (attempt + 1))
+        except OSError as e:
+            raise StoreError(f"не удалось сохранить {path}: {e}")
+    raise StoreError(f"не удалось сохранить {path}: {error}")
 
 
 def read_json(path: Path) -> dict:
