@@ -1,3 +1,5 @@
 httpx>=0.27
 python-dotenv>=1.0
 tzdata>=2024.1  # база часовых поясов для zoneinfo на Windows (День 6)
+mcp>=1.26,<2  # MCP SDK, клиент (День 16); mcp-server-sqlite написан под API 1.x и с SDK 2.x не запускается
+mcp-server-sqlite>=2025.4.25  # готовый MCP-сервер SQLite (День 16)
