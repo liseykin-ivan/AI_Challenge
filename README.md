@@ -24,6 +24,7 @@
 | 16 | `day16_mcp.py` | подключение MCP: инструменты готового `mcp-server-sqlite` рядом с локальными | [day16_mcp.md](docs/day16_mcp.md) |
 | 17 | `day17_mcp_tool.py`, `guild_server.py` | свой MCP-сервер «Зал заданий»: заявки, статусы, доска | [day17_mcp_tool.md](docs/day17_mcp_tool.md) |
 | 18 | `day18_mcp_scheduler.py`, `chronicle_server.py` | дозорный: фоновый планировщик по расписанию собирает мир через MCP, копит запуски и отдаёт сводку за период | [day18_scheduler.md](docs/day18_scheduler.md) |
+| 19 | `day19_mcp_pipeline.py`, `archive_server.py` | композиция MCP-инструментов: цепочка «поиск → сжатие → запись» в игре — Павильон Тысячи Свитков; цепочка останавливается на любом шаге | [day19_pipeline.md](docs/day19_pipeline.md) |
 
 С Дня 11 все задания решаются на одном примере — текстовой ролевой игре в жанре уся:
 см. [docs/days11-13_wuxia.md](docs/days11-13_wuxia.md).
@@ -111,8 +112,11 @@ $body = '{"model":"deepseek-v4.1-flash","messages":[{"role":"user","content":"pi
 | `guild_server.py` | День 17: MCP-сервер «Зал заданий» на FastMCP (SDK `mcp`, stdio) — mock API трекера заявок: заявки в SQLite мира (`--db`), ключи ЗАЛ-n, город, статус `open`/`taken`/`done`, держатель, заказчик, цель, место, срок, награда, опасность; `find_missions` с описанными аргументами и типизированным ответом, `set_mission_status` — атомарная смена статуса (взять, вернуть, сдать) |
 | `chronicle_server.py` | День 18: MCP-сервер «Хроника Девяти Рек» на FastMCP (SDK `mcp`, stdio): `collect_world` — снимок мира (доска заявок из SQLite, состояние героя из `hero_state.json`, напоминания о сроках, перемены с прошлого запуска); `save_run` — запуск в SQLite и `runs/run_NNNNNN.json`; `read_period` — агрегат за период по всем запускам; `save_report` и `latest_report` — сводка и её чтение игрой |
 | `day18_mcp_scheduler.py` | День 18: `Scheduler` — дозорный в фоновом потоке (или отдельным процессом `--daemon`): по расписанию `collect_world` → `save_run`, каждые N запусков `read_period` → сводка (код или рассказ Мастера) → `save_report`; `ChronicleAgent(BoardAgent)` — блок «Хроника мира» в промпте, инструмент `mcp__chronicle__latest_report`, `/chronicle`; `--demo`: пять частей без модели и игровой ход с моделью |
+| `archive_server.py` | День 19: MCP-сервер «Павильон Тысячи Свитков» на FastMCP (SDK `mcp`, stdio): три шага цепочки `search`, `summarize`, `save_to_file`; статусы `ok` / `empty`, отпечатки полученных данных; `--break` делает шаг сбойным для проверок |
+| `day19_mcp_pipeline.py` | День 19: `Chain` — приложение между моделью и сервером (порядок шагов, данные предыдущего шага, отпечатки, остановка); `PipelineAgent` — `ChronicleAgent` Дня 18 с цепочкой и проверкой ответа о записи; `/chain`, `/scrolls`; `--demo`: четыре части, одна с моделью |
+| `archive/` | День 19: свитки Павильона — 10 текстов о мире (школы, места, звери, лавки, круги, деньги); источник поиска цепочки |
 | `memory/` | файлы истории диалогов (создаётся сам, в git не попадает) |
-| `results/` | сырые ответы и отчёты прогонов, выводы — `day2_conclusions.md` … `day18_conclusions.md` |
+| `results/` | сырые ответы и отчёты прогонов, выводы — `day2_conclusions.md` … `day19_conclusions.md` |
 | `tasks/` | тексты заданий; `new_task.ps1` — добавить задание; промпты: `ADD_TASK_PROMPT.md` — добавить задание, `PUBLISH_PROMPT.md` — опубликовать |
 | `docs/` | подробное описание каждого дня: параметры запуска, устройство, проверки, выводы |
 | `MODELS.md` | правила выбора моделей OpenCode Go Plus, режимов DeepSeek Harness и мультиагентного запуска |
