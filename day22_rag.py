@@ -28,7 +28,7 @@ from datetime import datetime
 from pathlib import Path
 
 from config import load_settings
-from day8_tokens import Usage, money, price_for
+from day8_tokens import Usage, money
 from llm_client import LLMClient
 from rag.answer import build_messages
 from rag.corpus import load_corpus
@@ -43,6 +43,16 @@ from rag.evaluate import (
     judge,
     normalize,
     search_summary,
+)
+from rag.report import (
+    cost,
+    duration,
+    load_list,
+    md_cell,
+    num,
+    short,
+    usage_add,
+    usage_total,
 )
 from rag.schema import RagAnswer
 from rag.search import vector_search
@@ -70,107 +80,6 @@ K = 5
 # Ожидаемый состав набора §6.1 и порог exact-вопросов.
 TYPE_COMPOSITION = {"world": 2, "canon": 3, "design": 2, "data": 2, "table": 1}
 EXACT_MIN = 3
-
-
-def _short(text: str, limit: int = 300) -> str:
-    """Одна строка без лишних пробелов, не длиннее limit знаков."""
-    flat = " ".join((text or "").split())
-    return flat if len(flat) <= limit else flat[: limit - 1].rstrip() + "…"
-
-
-def _md_cell(text: str, limit: int = 300) -> str:
-    """Короткая ячейка Markdown: без переводов строк и с экранированным `|`."""
-    return _short(text, limit).replace("|", "\\|")
-
-
-def _duration(seconds: float) -> str:
-    """Время в секундах или минутах с секундами."""
-    if seconds < 60:
-        return f"{seconds:.1f} с"
-    return f"{int(seconds // 60)} мин {seconds % 60:.0f} с"
-
-
-def _num(value: float) -> str:
-    """Целое с пробелами между тысячами: 12 345."""
-    return f"{int(round(value)):,}".replace(",", " ")
-
-
-def _load_list(path: Path, preferred_key: str) -> list[dict]:
-    """Прочитать JSON-массив или объект с массивом под ожидаемым ключом.
-
-    Формат набора — массив (§6), но допускаем и обёртку `{"questions": [...]}`:
-    так файл удобнее править вручную, не меняя проверки.
-    """
-    if not path.is_file():
-        raise FileNotFoundError(f"файл набора не найден: {path}")
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if isinstance(data, list):
-        items = data
-    elif isinstance(data, dict):
-        items = data.get(preferred_key)
-        if items is None:
-            for value in data.values():
-                if isinstance(value, list):
-                    items = value
-                    break
-    else:
-        items = None
-    if not isinstance(items, list):
-        raise ValueError(f"{path.name}: ожидался массив объектов")
-    if not all(isinstance(item, dict) for item in items):
-        raise ValueError(f"{path.name}: элементы должны быть объектами")
-    return items
-
-
-def _usage_total() -> dict:
-    """Накопитель токенов и стоимости по usage ответов API."""
-    return {"prompt": 0, "completion": 0, "cached": 0, "reasoning": 0,
-            "calls": 0, "list_cost": 0.0}
-
-
-def _usage_add(total: dict, usage: dict | None) -> None:
-    """Прибавить один ответ `usage` к накопителю."""
-    parsed = Usage.parse(usage or {})
-    total["prompt"] += parsed.prompt
-    total["completion"] += parsed.completion
-    total["cached"] += parsed.cached
-    total["reasoning"] += parsed.reasoning
-    total["calls"] += 1
-    provider = (usage or {}).get("opencode") or {}
-    try:
-        total["list_cost"] += float(provider.get("list_cost") or 0)
-    except (TypeError, ValueError):
-        pass
-
-
-def _usage_from_total(usage: dict) -> Usage:
-    """Накопитель в формате `Usage`: у сумм ключи `prompt`/`completion`, а не `*_tokens`."""
-    if "prompt" in usage and "prompt_tokens" not in usage:
-        return Usage(
-            prompt=int(usage.get("prompt") or 0),
-            completion=int(usage.get("completion") or 0),
-            cached=int(usage.get("cached") or 0),
-            reasoning=int(usage.get("reasoning") or 0),
-        )
-    return Usage.parse(usage)
-
-
-def _cost(model: str, usage: dict) -> float | None:
-    """Стоимость по прайсу `day8_tokens`, иначе — `list_cost` провайдера."""
-    if not usage.get("calls"):
-        return None
-    found = price_for(model)
-    if found:
-        price, _ = found
-        parsed = _usage_from_total(usage)
-        paid_input = max(parsed.prompt - parsed.cached, 0)
-        return (
-            paid_input * price.input
-            + parsed.cached * price.cached
-            + parsed.completion * price.output
-        ) / 1_000_000
-    provider_cost = float(usage.get("list_cost") or 0)
-    return provider_cost if provider_cost > 0 else None
 
 
 class RagAgent:
@@ -265,17 +174,17 @@ class Day22:
 
     def questions(self) -> list[dict]:
         """10 контрольных вопросов §6.1."""
-        return _load_list(QUESTIONS_PATH, "questions")
+        return load_list(QUESTIONS_PATH, "questions")
 
     def traps(self) -> list[dict]:
         """5 ловушек §6.2."""
-        return _load_list(TRAPS_PATH, "traps")
+        return load_list(TRAPS_PATH, "traps")
 
     def dialogs(self) -> list[dict]:
         """2 сценария §6.3; отсутствие файла — не ошибка для Дня 22."""
         if not DIALOGS_PATH.is_file():
             return []
-        return _load_list(DIALOGS_PATH, "dialogs")
+        return load_list(DIALOGS_PATH, "dialogs")
 
     def stores(self) -> dict[str, IndexStore]:
         """Оба индекса; отсутствие файла — понятная ошибка."""
@@ -394,7 +303,7 @@ class Day22:
             if own:
                 where = "; ".join(f"«{term}» — {', '.join(found_terms[term][:3])}" for term in own)
                 problems.append(f"{tid}: термины нашлись в корпусе: {where}")
-                print(f"  {tid}  ОШИБКА: {_short(where, 140)}")
+                print(f"  {tid}  ОШИБКА: {short(where, 140)}")
             else:
                 print(f"  {tid}  OK")
 
@@ -502,8 +411,8 @@ class Day22:
         stats = embedder.stats
         cost = stats["tokens"] * EMBED_PRICE / 1_000_000
         print(f"  эмбеддинги: запросов {stats['requests']}, текстов {stats['texts']}, "
-              f"из кэша {stats['cached']}, токенов {_num(stats['tokens'])}, "
-              f"стоимость {money(cost)}; время {_duration(stats['latency'])}")
+              f"из кэша {stats['cached']}, токенов {num(stats['tokens'])}, "
+              f"стоимость {money(cost)}; время {duration(stats['latency'])}")
         return 0
 
     @staticmethod
@@ -542,7 +451,7 @@ class Day22:
 
         print("День 22 · ответы с RAG и без RAG")
         print(f"  ответы: {agent.model}; судья: {judge_model}; индекс: {self.strategy}")
-        answer_usage, judge_usage = _usage_total(), _usage_total()
+        answer_usage, judge_usage = usage_total(), usage_total()
         rows = []
         all_hits: dict[str, dict[str, list]] = {name: {} for name in stores}
         for number, question in enumerate(questions, 1):
@@ -556,12 +465,12 @@ class Day22:
                 all_hits[name][qid] = hits[name]
             plain = agent.ask(query, "plain")
             rag = agent.ask(query, "rag")
-            _usage_add(answer_usage, plain.usage)
-            _usage_add(answer_usage, rag.usage)
+            usage_add(answer_usage, plain.usage)
+            usage_add(answer_usage, rag.usage)
             plain_judge = judge(judge_client, question, plain.text)
             rag_judge = judge(judge_client, question, rag.text)
-            _usage_add(judge_usage, plain_judge.get("usage"))
-            _usage_add(judge_usage, rag_judge.get("usage"))
+            usage_add(judge_usage, plain_judge.get("usage"))
+            usage_add(judge_usage, rag_judge.get("usage"))
             facts_plain = check_facts(plain.text, question.get("facts", []))
             facts_rag = check_facts(rag.text, question.get("facts", []))
             classes = {
@@ -621,8 +530,8 @@ class Day22:
         rag_correct = sum(1 for row in rows if row["class"]["rag"] == "correct")
         plain_correct = sum(1 for row in rows if row["class"]["plain"] == "correct")
         total_time = time.perf_counter() - started
-        answer_cost = _cost(agent.model, answer_usage)
-        judge_cost = _cost(judge_model, judge_usage)
+        answer_cost = cost(agent.model, answer_usage)
+        judge_cost = cost(judge_model, judge_usage)
         known_costs = [cost for cost in (answer_cost, judge_cost) if cost is not None]
         total_cost = sum(known_costs) if known_costs else None
         payload = {
@@ -673,7 +582,7 @@ class Day22:
         md_path.write_text(self._markdown(payload), encoding="utf-8")
         self._print_demo_summary(payload)
         print()
-        print(f"Итог: {_duration(total_time)}, отчёт: {md_path.relative_to(self.root)}, {json_path.name}")
+        print(f"Итог: {duration(total_time)}, отчёт: {md_path.relative_to(self.root)}, {json_path.name}")
         return 0
 
     @staticmethod
@@ -694,9 +603,9 @@ class Day22:
               f"({', '.join(summary.get('both_miss', [])) or 'нет'}); "
               f"расхождений кода и судьи: {len(summary.get('discrepancies', []))}")
         usage = payload["usage"]
-        print(f"  токены ответов: {_num(usage['answer']['prompt'])} вход / "
-              f"{_num(usage['answer']['completion'])} выход; "
-              f"судья: {_num(usage['judge']['prompt'])} / {_num(usage['judge']['completion'])}")
+        print(f"  токены ответов: {num(usage['answer']['prompt'])} вход / "
+              f"{num(usage['answer']['completion'])} выход; "
+              f"судья: {num(usage['judge']['prompt'])} / {num(usage['judge']['completion'])}")
         if payload["cost"]["answer"] is not None:
             print(f"  стоимость ответов: {money(payload['cost']['answer'])}")
         if payload["cost"]["judge"] is not None:
@@ -752,9 +661,9 @@ class Day22:
                 f"{structure['rank'] if structure['hit'] else '—'}"
             )
             lines.append(
-                f"| {row['id']} | {_md_cell(row['question'], 80)} | "
-                f"{_md_cell(row['expected'], 160)} | {row['source']} | "
-                f"{_md_cell(row['plain']['text'], 300)} | {_md_cell(row['rag']['text'], 300)} | "
+                f"| {row['id']} | {md_cell(row['question'], 80)} | "
+                f"{md_cell(row['expected'], 160)} | {row['source']} | "
+                f"{md_cell(row['plain']['text'], 300)} | {md_cell(row['rag']['text'], 300)} | "
                 f"{'да' if row['class']['plain'] == 'correct' else 'нет'} / "
                 f"{'да' if row['class']['rag'] == 'correct' else 'нет'} | "
                 f"{hit_cell} | {row['class']['rag']} |"
@@ -775,8 +684,8 @@ class Day22:
                 f"- **{row['id']} — {row['class']['rag']}.** Улика в top-5: `structure` — "
                 f"{'да, ранг ' + str(structure['rank']) if structure['hit'] else 'нет'}, "
                 f"`fixed` — {'да, ранг ' + str(fixed['rank']) if fixed['hit'] else 'нет'}; "
-                f"{context}. Ответ: «{_short(row['rag']['text'], 300)}».",
-                f"  Ожидание: {_short(row['expected'], 300)}; судья: «{_short(row['judge']['rag'].get('why', ''), 300)}»; "
+                f"{context}. Ответ: «{short(row['rag']['text'], 300)}».",
+                f"  Ожидание: {short(row['expected'], 300)}; судья: «{short(row['judge']['rag'].get('why', ''), 300)}»; "
                 f"мусор: {', '.join(row['noise']) or 'нет'}.",
             ]
 
@@ -788,9 +697,9 @@ class Day22:
             found = ", ".join(item["facts"].get("found", [])) or "—"
             missing = ", ".join(item["facts"].get("missing", [])) or "—"
             lines += [
-                f"- **{item['id']}** — {item['kind']}. Факты найдены: {_short(found, 300)}; "
-                f"не найдены: {_short(missing, 300)}. Судья: `{item['verdict']}`, "
-                f"«{_short(item['why'], 300)}».",
+                f"- **{item['id']}** — {item['kind']}. Факты найдены: {short(found, 300)}; "
+                f"не найдены: {short(missing, 300)}. Судья: `{item['verdict']}`, "
+                f"«{short(item['why'], 300)}».",
             ]
 
         judge_cost = (
@@ -805,15 +714,15 @@ class Day22:
             "",
             "## Токены и стоимость",
             "",
-            f"- Ответы: {_num(payload['usage']['answer']['prompt'])} вход, "
-            f"{_num(payload['usage']['answer']['completion'])} выход; "
+            f"- Ответы: {num(payload['usage']['answer']['prompt'])} вход, "
+            f"{num(payload['usage']['answer']['completion'])} выход; "
             f"стоимость: {money(payload['cost']['answer'])}.",
-            f"- Судья: {_num(payload['usage']['judge']['prompt'])} вход, "
-            f"{_num(payload['usage']['judge']['completion'])} выход; "
+            f"- Судья: {num(payload['usage']['judge']['prompt'])} вход, "
+            f"{num(payload['usage']['judge']['completion'])} выход; "
             f"стоимость: {judge_cost}.",
             f"- Итого: {total_cost}.",
             "",
-            f"Время прогона: {_duration(payload['timing']['total'])}.",
+            f"Время прогона: {duration(payload['timing']['total'])}.",
             "",
         ]
         return "\n".join(lines)

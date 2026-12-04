@@ -1,7 +1,8 @@
 """Индекс RAG в SQLite: метаданные, фрагменты и векторы в одном файле.
 
 Схема файла заморожена договором (`docs/days21-25_rag.md`, §4.3): таблицы
-`meta`, `chunks` и `vectors`, без FTS — полнотекстовый поиск появится в Дне 23.
+`meta`, `chunks` и `vectors`. FTS-таблицу `chunks_fts` в тот же файл добавляет
+`rag/lexical.py` (День 23); сам `IndexStore` её не создаёт и не читает.
 Модуль не печатает, не вызывает модель и не знает о корпусе: он только
 сохраняет готовые `Chunk` и матрицу векторов и читает их обратно.
 
@@ -115,10 +116,12 @@ class IndexStore:
     только для чтения по смыслу, но не защищены от изменения.
     """
 
-    def __init__(self, meta: dict, chunks: list[Chunk], matrix: np.ndarray):
+    def __init__(self, meta: dict, chunks: list[Chunk], matrix: np.ndarray,
+                 path: Path | None = None):
         self.meta = meta
         self.chunks = chunks
         self.matrix = matrix
+        self.path = Path(path) if path is not None else None
         self._by_id = {chunk.chunk_id: chunk for chunk in chunks}
 
     @classmethod
@@ -248,7 +251,7 @@ class IndexStore:
 
         if matrix.shape[0] != len(chunks):
             raise ValueError("индекс повреждён: число векторов не совпадает с фрагментами")
-        return cls(meta, chunks, matrix)
+        return cls(meta, chunks, matrix, path)
 
     def get(self, chunk_id: str) -> Chunk:
         """Фрагмент по `chunk_id`; если такого нет — `KeyError`."""

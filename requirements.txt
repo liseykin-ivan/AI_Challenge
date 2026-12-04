@@ -5,3 +5,4 @@ mcp>=1.26,<2  # MCP SDK, клиент (День 16); mcp-server-sqlite напи�
 mcp-server-sqlite>=2025.4.25  # готовый MCP-сервер SQLite (День 16)
 pydantic>=2  # модели ответа и описания аргументов нашего MCP-сервера guild_server.py (День 17)
 numpy>=1.26  # матрица векторов и косинусный поиск (Дни 21–25)
+snowballstemmer>=2.2  # основы слов для FTS5 и BM25 (День 23)
