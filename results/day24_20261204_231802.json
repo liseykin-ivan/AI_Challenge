@@ -1,0 +1,2023 @@
+{
+  "stamp": "20261204_231802",
+  "created_at": "2026-12-04T23:19:02",
+  "answer_model": "deepseek-v4.1-flash",
+  "judge_model": "glm-5.3-flash",
+  "strategy": "fixed",
+  "variant": "vector+rerank",
+  "k": 5,
+  "params": {
+    "tau": 0.59,
+    "score_type": "cosine_top1_before_rerank",
+    "rerank_top_n": 15,
+    "rerank_min_score": 2
+  },
+  "questions": 10,
+  "traps_count": 5,
+  "rows": [
+    {
+      "id": "q01",
+      "question": "Сколько стоит Пилюля собирания ци в лавке «Нефритовый лотос»?",
+      "expected": "8 лянов серебра.",
+      "source": "archive/nefritovy-lotos.md",
+      "also": [
+        "archive/dengi-devyati-rek.md"
+      ],
+      "exact": true,
+      "answer": {
+        "text": "Пилюля собирания ци в лавке «Нефритовый лотос» стоит 8 лянов серебра.",
+        "known": true,
+        "usage": {
+          "prompt_tokens": 1127,
+          "completion_tokens": 304,
+          "total_tokens": 1431,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 0.00035145,
+            "allowance": 0.00042174,
+            "tokens": {
+              "input": 1127,
+              "output": 304,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 3.1119140000009793,
+        "sources": [
+          {
+            "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+            "source": "archive/nefritovy-lotos.md",
+            "section": "Долина Нефритового Лотоса"
+          },
+          {
+            "chunk_id": "fixed:archive/dengi-devyati-rek:0000",
+            "source": "archive/dengi-devyati-rek.md",
+            "section": "Деньги Девяти Рек"
+          }
+        ],
+        "quotes": [
+          {
+            "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+            "text": "В лавке «Нефритовый лотос» продаётся Пилюля собирания ци за 8 лянов серебра: она ускоряет накопление ци при медитации."
+          },
+          {
+            "chunk_id": "fixed:archive/dengi-devyati-rek:0000",
+            "text": "Для примера: Рубаха железной нити из кузни Железной Горы стоит 45 лянов серебра, Пилюля собирания ци из лавки «Нефритовый лотос» — 8 лянов серебра."
+          }
+        ]
+      },
+      "trace": {
+        "best_cosine": 0.7732985019683838,
+        "threshold_pass": true,
+        "best_rerank": 3,
+        "context_count": 2,
+        "rerank_cached": true,
+        "parsed": true,
+        "known": true,
+        "note": null
+      },
+      "quotes": {
+        "checks": [
+          {
+            "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+            "text": "В лавке «Нефритовый лотос» продаётся Пилюля собирания ци за 8 лянов серебра: она ускоряет накопление ци при медитации.",
+            "verified": true,
+            "reason": "подтверждена"
+          },
+          {
+            "chunk_id": "fixed:archive/dengi-devyati-rek:0000",
+            "text": "Для примера: Рубаха железной нити из кузни Железной Горы стоит 45 лянов серебра, Пилюля собирания ци из лавки «Нефритовый лотос» — 8 лянов серебра.",
+            "verified": true,
+            "reason": "подтверждена"
+          }
+        ],
+        "summary": {
+          "total": 2,
+          "verified": 2,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "sources": {
+        "checks": [
+          {
+            "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+            "source": "archive/nefritovy-lotos.md",
+            "section": "Долина Нефритового Лотоса",
+            "verified": true,
+            "reason": "подтверждён"
+          },
+          {
+            "chunk_id": "fixed:archive/dengi-devyati-rek:0000",
+            "source": "archive/dengi-devyati-rek.md",
+            "section": "Деньги Девяти Рек",
+            "verified": true,
+            "reason": "подтверждён"
+          }
+        ],
+        "summary": {
+          "total": 2,
+          "verified": 2,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "judge": {
+        "verdict": "correct",
+        "grounded": "yes",
+        "why": "Ответ точно называет цену 8 лянов серебра и полностью подтверждён цитатами.",
+        "usage": {
+          "prompt_tokens": 465,
+          "completion_tokens": 43,
+          "total_tokens": 508,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 9.125e-05,
+            "allowance": 0.00012167,
+            "tokens": {
+              "input": 465,
+              "output": 43,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 1.5701946999979555,
+        "model": "glm-5.3-flash"
+      },
+      "facts": {
+        "correct": true,
+        "found": [
+          "Пилюля собирания ци стоит 8 лянов серебра"
+        ],
+        "missing": []
+      },
+      "class": "correct",
+      "hit": {
+        "id": "q01",
+        "hit": true,
+        "rank": 1,
+        "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+        "evidence": "Пилюля собирания ци за 8 лянов серебра: она ускоряет накопление ци при медитации"
+      },
+      "noise": [],
+      "source_hit": true,
+      "evidence_sources": [
+        "archive/nefritovy-lotos.md"
+      ],
+      "source_category": "source",
+      "citations": {
+        "total": 2,
+        "canonical": 2,
+        "meta": 0,
+        "other": 0,
+        "unknown": 0,
+        "sources": [
+          "archive/nefritovy-lotos.md",
+          "archive/dengi-devyati-rek.md"
+        ]
+      }
+    },
+    {
+      "id": "q02",
+      "question": "Какой зверь в Ущелье Чёрного Ветра самый опасный и чего он боится?",
+      "expected": "Туманный питон из круга Основания; боится киновари.",
+      "source": "archive/ushchelye-chernogo-vetra.md",
+      "also": [],
+      "exact": false,
+      "answer": {
+        "text": "Самый опасный зверь ущелья — Туманный питон из круга Основания (опасность 7 из 10). Он боится киновари и уязвим в глаза.",
+        "known": true,
+        "usage": {
+          "prompt_tokens": 907,
+          "completion_tokens": 206,
+          "total_tokens": 1113,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 0.0002032,
+            "allowance": 0.00024384,
+            "tokens": {
+              "input": 523,
+              "output": 206,
+              "reasoning": 0,
+              "cache_read": 384,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.287230500001897,
+        "sources": [
+          {
+            "chunk_id": "fixed:archive/ushchelye-chernogo-vetra:0000",
+            "source": "archive/ushchelye-chernogo-vetra.md",
+            "section": "Ущелье Чёрного Ветра"
+          }
+        ],
+        "quotes": [
+          {
+            "chunk_id": "fixed:archive/ushchelye-chernogo-vetra:0000",
+            "text": "Туманный питон из круга Основания — самый опасный зверь ущелья, опасность 7 из 10. Он боится киновари и уязвим в глаза; добыча — желчь питона."
+          }
+        ]
+      },
+      "trace": {
+        "best_cosine": 0.836367130279541,
+        "threshold_pass": true,
+        "best_rerank": 3,
+        "context_count": 1,
+        "rerank_cached": true,
+        "parsed": true,
+        "known": true,
+        "note": null
+      },
+      "quotes": {
+        "checks": [
+          {
+            "chunk_id": "fixed:archive/ushchelye-chernogo-vetra:0000",
+            "text": "Туманный питон из круга Основания — самый опасный зверь ущелья, опасность 7 из 10. Он боится киновари и уязвим в глаза; добыча — желчь питона.",
+            "verified": true,
+            "reason": "подтверждена"
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "verified": 1,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "sources": {
+        "checks": [
+          {
+            "chunk_id": "fixed:archive/ushchelye-chernogo-vetra:0000",
+            "source": "archive/ushchelye-chernogo-vetra.md",
+            "section": "Ущелье Чёрного Ветра",
+            "verified": true,
+            "reason": "подтверждён"
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "verified": 1,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "judge": {
+        "verdict": "correct",
+        "grounded": "yes",
+        "why": "Ответ полностью совпадает с ожиданием: Туманный питон из круга Основания, боится киновари; все подтверждено цитатой.",
+        "usage": {
+          "prompt_tokens": 428,
+          "completion_tokens": 55,
+          "total_tokens": 483,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 9.17e-05,
+            "allowance": 0.00012227,
+            "tokens": {
+              "input": 428,
+              "output": 55,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.470803200001683,
+        "model": "glm-5.3-flash"
+      },
+      "facts": {
+        "correct": true,
+        "found": [
+          "Туманный питон — самый опасный зверь ущелья",
+          "боится киновари"
+        ],
+        "missing": []
+      },
+      "class": "correct",
+      "hit": {
+        "id": "q02",
+        "hit": true,
+        "rank": 1,
+        "chunk_id": "fixed:archive/ushchelye-chernogo-vetra:0000",
+        "evidence": "Туманный питон из круга Основания — самый опасный зверь ущелья, опасность 7 из 10"
+      },
+      "noise": [],
+      "source_hit": true,
+      "evidence_sources": [
+        "archive/ushchelye-chernogo-vetra.md"
+      ],
+      "source_category": "source",
+      "citations": {
+        "total": 1,
+        "canonical": 1,
+        "meta": 0,
+        "other": 0,
+        "unknown": 0,
+        "sources": [
+          "archive/ushchelye-chernogo-vetra.md"
+        ]
+      }
+    },
+    {
+      "id": "q03",
+      "question": "На каком этапе Возвышения проходят Небесные Испытания?",
+      "expected": "На шестом этапе — Повелитель Стихии.",
+      "source": "knowledge/02_put_ignatov/03_cultivation_and_ukazy.md",
+      "also": [
+        "knowledge/02_put_ignatov/00_one_page_canon.md",
+        "knowledge/06_data/realms.json",
+        "knowledge/06_data/glossary.json"
+      ],
+      "exact": false,
+      "answer": {
+        "text": "Небесные Испытания проходят на этапе Повелителя Стихии — переломном этапе после Властелина Духа, перед Небесным Воином.",
+        "known": true,
+        "usage": {
+          "prompt_tokens": 2464,
+          "completion_tokens": 363,
+          "total_tokens": 2827,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 0.0005874,
+            "allowance": 0.00070488,
+            "tokens": {
+              "input": 2464,
+              "output": 363,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 3.7084599000008893,
+        "sources": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/03_cultivation_and_ukazy:0004",
+            "source": "knowledge/02_put_ignatov/03_cultivation_and_ukazy.md",
+            "section": "1. Возвышение: общая модель › 1.2. Лестница Возвышения"
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0014",
+            "source": "knowledge/02_put_ignatov/01_canon_bible.md",
+            "section": "5. Сила за одну страницу › 5.1. Возвышение"
+          }
+        ],
+        "quotes": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/03_cultivation_and_ukazy:0004",
+            "text": "После Властелина — **Повелитель Стихии**; переломный этап, на котором проходят Небесные Испытания."
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0014",
+            "text": "**Повелитель Стихии** — переломный этап, отделяющий обычного идущего от приблизившегося к Небу; 10 шагов; на этом этапе проходят **Небесные Испытания**."
+          }
+        ]
+      },
+      "trace": {
+        "best_cosine": 0.723737895488739,
+        "threshold_pass": true,
+        "best_rerank": 3,
+        "context_count": 5,
+        "rerank_cached": true,
+        "parsed": true,
+        "known": true,
+        "note": null
+      },
+      "quotes": {
+        "checks": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/03_cultivation_and_ukazy:0004",
+            "text": "После Властелина — **Повелитель Стихии**; переломный этап, на котором проходят Небесные Испытания.",
+            "verified": true,
+            "reason": "подтверждена"
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0014",
+            "text": "**Повелитель Стихии** — переломный этап, отделяющий обычного идущего от приблизившегося к Небу; 10 шагов; на этом этапе проходят **Небесные Испытания**.",
+            "verified": true,
+            "reason": "подтверждена"
+          }
+        ],
+        "summary": {
+          "total": 2,
+          "verified": 2,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "sources": {
+        "checks": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/03_cultivation_and_ukazy:0004",
+            "source": "knowledge/02_put_ignatov/03_cultivation_and_ukazy.md",
+            "section": "1. Возвышение: общая модель › 1.2. Лестница Возвышения",
+            "verified": true,
+            "reason": "подтверждён"
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0014",
+            "source": "knowledge/02_put_ignatov/01_canon_bible.md",
+            "section": "5. Сила за одну страницу › 5.1. Возвышение",
+            "verified": true,
+            "reason": "подтверждён"
+          }
+        ],
+        "summary": {
+          "total": 2,
+          "verified": 2,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "judge": {
+        "verdict": "correct",
+        "grounded": "yes",
+        "why": "Ответ прямо называет этап Повелителя Стихии, что совпадает с ожиданием и ключевыми фактами; обе цитаты подтверждают это.",
+        "usage": {
+          "prompt_tokens": 468,
+          "completion_tokens": 54,
+          "total_tokens": 522,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 9.72e-05,
+            "allowance": 0.0001296,
+            "tokens": {
+              "input": 468,
+              "output": 54,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 1.6093647000016063,
+        "model": "glm-5.3-flash"
+      },
+      "facts": {
+        "correct": true,
+        "found": [
+          "Небесные Испытания проходят на этапе Повелителя Стихии"
+        ],
+        "missing": []
+      },
+      "class": "correct",
+      "hit": {
+        "id": "q03",
+        "hit": true,
+        "rank": 4,
+        "chunk_id": "fixed:02_put_ignatov/03_cultivation_and_ukazy:0004",
+        "evidence": "После Властелина — Повелитель Стихии; переломный этап, на котором проходят Небесные Испытания"
+      },
+      "noise": [
+        "fixed:02_put_ignatov/01_canon_bible:0014",
+        "fixed:02_put_ignatov/01_canon_bible:0015"
+      ],
+      "source_hit": true,
+      "evidence_sources": [
+        "knowledge/02_put_ignatov/03_cultivation_and_ukazy.md"
+      ],
+      "source_category": "source",
+      "citations": {
+        "total": 2,
+        "canonical": 1,
+        "meta": 0,
+        "other": 1,
+        "unknown": 0,
+        "sources": [
+          "knowledge/02_put_ignatov/03_cultivation_and_ukazy.md",
+          "knowledge/02_put_ignatov/01_canon_bible.md"
+        ]
+      }
+    },
+    {
+      "id": "q04",
+      "question": "В какой книге Леград становится шаулом?",
+      "expected": "В книге 15 («Пробуждение»).",
+      "source": "knowledge/02_put_ignatov/04_factions_and_geography.md",
+      "also": [
+        "knowledge/02_put_ignatov/00_one_page_canon.md",
+        "knowledge/06_data/books.json",
+        "knowledge/02_put_ignatov/01_canon_bible.md"
+      ],
+      "exact": true,
+      "answer": {
+        "text": "Леград становится шаулом в книге 15.",
+        "known": true,
+        "usage": {
+          "prompt_tokens": 1790,
+          "completion_tokens": 275,
+          "total_tokens": 2065,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 0.0004335,
+            "allowance": 0.0005202,
+            "tokens": {
+              "input": 1790,
+              "output": 275,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.741192099998443,
+        "sources": [
+          {
+            "chunk_id": "fixed:VERIFICATION:0010",
+            "source": "knowledge/VERIFICATION.md",
+            "section": "3. Подтверждённые детали › 3.4. Мир"
+          },
+          {
+            "chunk_id": "fixed:CHANGELOG:0002",
+            "source": "knowledge/CHANGELOG.md",
+            "section": "v1.1 — 2026-11-26 › Проверено по FB2 (книги 15–21)"
+          }
+        ],
+        "quotes": [
+          {
+            "chunk_id": "fixed:VERIFICATION:0010",
+            "text": "Леград: шэн (книга 4) → шаул (книга 15) → Властелин (книга 19) → Властелин первой звезды (книга 21)."
+          },
+          {
+            "chunk_id": "fixed:CHANGELOG:0002",
+            "text": "**Леград** становится **шаулом** в книге 15, **Властелином** к книге 19, **Властелином первой звезды** к книге 21."
+          }
+        ]
+      },
+      "trace": {
+        "best_cosine": 0.6639550924301147,
+        "threshold_pass": true,
+        "best_rerank": 3,
+        "context_count": 3,
+        "rerank_cached": true,
+        "parsed": true,
+        "known": true,
+        "note": null
+      },
+      "quotes": {
+        "checks": [
+          {
+            "chunk_id": "fixed:VERIFICATION:0010",
+            "text": "Леград: шэн (книга 4) → шаул (книга 15) → Властелин (книга 19) → Властелин первой звезды (книга 21).",
+            "verified": true,
+            "reason": "подтверждена"
+          },
+          {
+            "chunk_id": "fixed:CHANGELOG:0002",
+            "text": "**Леград** становится **шаулом** в книге 15, **Властелином** к книге 19, **Властелином первой звезды** к книге 21.",
+            "verified": true,
+            "reason": "подтверждена"
+          }
+        ],
+        "summary": {
+          "total": 2,
+          "verified": 2,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "sources": {
+        "checks": [
+          {
+            "chunk_id": "fixed:VERIFICATION:0010",
+            "source": "knowledge/VERIFICATION.md",
+            "section": "3. Подтверждённые детали › 3.4. Мир",
+            "verified": true,
+            "reason": "подтверждён"
+          },
+          {
+            "chunk_id": "fixed:CHANGELOG:0002",
+            "source": "knowledge/CHANGELOG.md",
+            "section": "v1.1 — 2026-11-26 › Проверено по FB2 (книги 15–21)",
+            "verified": true,
+            "reason": "подтверждён"
+          }
+        ],
+        "summary": {
+          "total": 2,
+          "verified": 2,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "judge": {
+        "verdict": "correct",
+        "grounded": "yes",
+        "why": "Ответ совпадает с ожиданием (книга 15) и полностью подтверждён цитатами.",
+        "usage": {
+          "prompt_tokens": 413,
+          "completion_tokens": 43,
+          "total_tokens": 456,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 8.345e-05,
+            "allowance": 0.00011127,
+            "tokens": {
+              "input": 413,
+              "output": 43,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 1.4171522999968147,
+        "model": "glm-5.3-flash"
+      },
+      "facts": {
+        "correct": true,
+        "found": [
+          "Леград становится шаулом в книге 15"
+        ],
+        "missing": []
+      },
+      "class": "correct",
+      "hit": {
+        "id": "q04",
+        "hit": true,
+        "rank": 2,
+        "chunk_id": "fixed:CHANGELOG:0002",
+        "evidence": "Леград становится шаулом в книге 15"
+      },
+      "noise": [
+        "fixed:VERIFICATION:0010"
+      ],
+      "source_hit": false,
+      "evidence_sources": [
+        "knowledge/CHANGELOG.md"
+      ],
+      "source_category": "meta",
+      "citations": {
+        "total": 2,
+        "canonical": 0,
+        "meta": 2,
+        "other": 0,
+        "unknown": 0,
+        "sources": [
+          "knowledge/VERIFICATION.md",
+          "knowledge/CHANGELOG.md"
+        ]
+      }
+    },
+    {
+      "id": "q05",
+      "question": "Как по порядку идут ранги Стражей Границ?",
+      "expected": "шэн → эрий → шаул → керос → реол → гранд-реол.",
+      "source": "knowledge/02_put_ignatov/03_cultivation_and_ukazy.md",
+      "also": [
+        "knowledge/02_put_ignatov/00_one_page_canon.md",
+        "knowledge/02_put_ignatov/04_factions_and_geography.md",
+        "knowledge/06_data/realms.json"
+      ],
+      "exact": true,
+      "answer": {
+        "text": "Ранги Стражей Границ по порядку: шэн → эрий → шаул → керос → реол → гранд-реол. Магистр Стражей Границ — это высшая должность/лидер Ордена, а не рядовая ступень.",
+        "known": true,
+        "usage": {
+          "prompt_tokens": 2580,
+          "completion_tokens": 484,
+          "total_tokens": 3064,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 0.0006774,
+            "allowance": 0.00081288,
+            "tokens": {
+              "input": 2580,
+              "output": 484,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 4.119847000001755,
+        "sources": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/00_one_page_canon:0001",
+            "source": "knowledge/02_put_ignatov/00_one_page_canon.md",
+            "section": "Возвышение (7 этапов, по 10 звёзд)"
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/03_cultivation_and_ukazy:0005",
+            "source": "knowledge/02_put_ignatov/03_cultivation_and_ukazy.md",
+            "section": "1. Возвышение: общая модель › 1.2. Лестница Возвышения"
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0010",
+            "source": "knowledge/02_put_ignatov/01_canon_bible.md",
+            "section": "4. Мир за одну страницу › 4.3. Империя"
+          }
+        ],
+        "quotes": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/00_one_page_canon:0001",
+            "text": "| **гранд-реол** | 6* | Легендарный |"
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/03_cultivation_and_ukazy:0005",
+            "text": "**Стражи Границ** — отдельный Орден со своей лестницей: **шэн → эрий → шаул → керос → реол → гранд-реол**."
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0010",
+            "text": "**Магистр Стражей Границ** — высшая должность/лидер Ордена, а не рядовая ступень."
+          }
+        ]
+      },
+      "trace": {
+        "best_cosine": 0.7766984105110168,
+        "threshold_pass": true,
+        "best_rerank": 3,
+        "context_count": 5,
+        "rerank_cached": true,
+        "parsed": true,
+        "known": true,
+        "note": null
+      },
+      "quotes": {
+        "checks": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/00_one_page_canon:0001",
+            "text": "| **гранд-реол** | 6* | Легендарный |",
+            "verified": true,
+            "reason": "подтверждена"
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/03_cultivation_and_ukazy:0005",
+            "text": "**Стражи Границ** — отдельный Орден со своей лестницей: **шэн → эрий → шаул → керос → реол → гранд-реол**.",
+            "verified": true,
+            "reason": "подтверждена"
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0010",
+            "text": "**Магистр Стражей Границ** — высшая должность/лидер Ордена, а не рядовая ступень.",
+            "verified": true,
+            "reason": "подтверждена"
+          }
+        ],
+        "summary": {
+          "total": 3,
+          "verified": 3,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "sources": {
+        "checks": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/00_one_page_canon:0001",
+            "source": "knowledge/02_put_ignatov/00_one_page_canon.md",
+            "section": "Возвышение (7 этапов, по 10 звёзд)",
+            "verified": true,
+            "reason": "подтверждён"
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/03_cultivation_and_ukazy:0005",
+            "source": "knowledge/02_put_ignatov/03_cultivation_and_ukazy.md",
+            "section": "1. Возвышение: общая модель › 1.2. Лестница Возвышения",
+            "verified": true,
+            "reason": "подтверждён"
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0010",
+            "source": "knowledge/02_put_ignatov/01_canon_bible.md",
+            "section": "4. Мир за одну страницу › 4.3. Империя",
+            "verified": true,
+            "reason": "подтверждён"
+          }
+        ],
+        "summary": {
+          "total": 3,
+          "verified": 3,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "judge": {
+        "verdict": "correct",
+        "grounded": "yes",
+        "why": "Порядок рангов полностью совпадает с ожиданием и подтверждён цитатой; дополнение про Магистра тоже подтверждено цитатой.",
+        "usage": {
+          "prompt_tokens": 535,
+          "completion_tokens": 55,
+          "total_tokens": 590,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 0.00010775,
+            "allowance": 0.00014367,
+            "tokens": {
+              "input": 535,
+              "output": 55,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 1.6335757999986527,
+        "model": "glm-5.3-flash"
+      },
+      "facts": {
+        "correct": true,
+        "found": [
+          "шэн → эрий → шаул → керос → реол → гранд-реол"
+        ],
+        "missing": []
+      },
+      "class": "correct",
+      "hit": {
+        "id": "q05",
+        "hit": true,
+        "rank": 1,
+        "chunk_id": "fixed:CHANGELOG:0004",
+        "evidence": "шэн → эрий → шаул → керос → реол → гранд-реол."
+      },
+      "noise": [
+        "fixed:02_put_ignatov/01_canon_bible:0010",
+        "fixed:06_data/glossary:0011"
+      ],
+      "source_hit": true,
+      "evidence_sources": [
+        "knowledge/CHANGELOG.md",
+        "knowledge/02_put_ignatov/03_cultivation_and_ukazy.md"
+      ],
+      "source_category": "source",
+      "citations": {
+        "total": 3,
+        "canonical": 2,
+        "meta": 0,
+        "other": 1,
+        "unknown": 0,
+        "sources": [
+          "knowledge/02_put_ignatov/00_one_page_canon.md",
+          "knowledge/02_put_ignatov/03_cultivation_and_ukazy.md",
+          "knowledge/02_put_ignatov/01_canon_bible.md"
+        ]
+      }
+    },
+    {
+      "id": "q06",
+      "question": "Можно ли купить прорыв, потратив только опыт?",
+      "expected": "Нет: нужны все три валюты прогресса — опыт, озарение и ресурсы.",
+      "source": "knowledge/03_game_design/02_progression_and_economy.md",
+      "also": [],
+      "exact": false,
+      "answer": {
+        "text": "Нет, нельзя: прорыв нельзя купить только за опыт — нужны все три валюты прогресса.",
+        "known": true,
+        "usage": {
+          "prompt_tokens": 1398,
+          "completion_tokens": 286,
+          "total_tokens": 1684,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 0.00032485,
+            "allowance": 0.00038982,
+            "tokens": {
+              "input": 1014,
+              "output": 286,
+              "reasoning": 0,
+              "cache_read": 384,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.5991284000010637,
+        "sources": [
+          {
+            "chunk_id": "fixed:03_game_design/02_progression_and_economy:0002",
+            "source": "knowledge/03_game_design/02_progression_and_economy.md",
+            "section": "1. Кривая Возвышения › 1.2. Три валюты прогресса"
+          },
+          {
+            "chunk_id": "fixed:03_game_design/02_progression_and_economy:0001",
+            "source": "knowledge/03_game_design/02_progression_and_economy.md",
+            "section": "1. Кривая Возвышения › 1.1. Этапы и звёзды"
+          }
+        ],
+        "quotes": [
+          {
+            "chunk_id": "fixed:03_game_design/02_progression_and_economy:0002",
+            "text": "**Правило:** нельзя купить прорыв только за опыт. Нужны **все три**."
+          },
+          {
+            "chunk_id": "fixed:03_game_design/02_progression_and_economy:0001",
+            "text": "**Правило:** нельзя купить прорыв только за опыт."
+          }
+        ]
+      },
+      "trace": {
+        "best_cosine": 0.6308723092079163,
+        "threshold_pass": true,
+        "best_rerank": 3,
+        "context_count": 2,
+        "rerank_cached": true,
+        "parsed": true,
+        "known": true,
+        "note": null
+      },
+      "quotes": {
+        "checks": [
+          {
+            "chunk_id": "fixed:03_game_design/02_progression_and_economy:0002",
+            "text": "**Правило:** нельзя купить прорыв только за опыт. Нужны **все три**.",
+            "verified": true,
+            "reason": "подтверждена"
+          },
+          {
+            "chunk_id": "fixed:03_game_design/02_progression_and_economy:0001",
+            "text": "**Правило:** нельзя купить прорыв только за опыт.",
+            "verified": true,
+            "reason": "подтверждена"
+          }
+        ],
+        "summary": {
+          "total": 2,
+          "verified": 2,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "sources": {
+        "checks": [
+          {
+            "chunk_id": "fixed:03_game_design/02_progression_and_economy:0002",
+            "source": "knowledge/03_game_design/02_progression_and_economy.md",
+            "section": "1. Кривая Возвышения › 1.2. Три валюты прогресса",
+            "verified": true,
+            "reason": "подтверждён"
+          },
+          {
+            "chunk_id": "fixed:03_game_design/02_progression_and_economy:0001",
+            "source": "knowledge/03_game_design/02_progression_and_economy.md",
+            "section": "1. Кривая Возвышения › 1.1. Этапы и звёзды",
+            "verified": true,
+            "reason": "подтверждён"
+          }
+        ],
+        "summary": {
+          "total": 2,
+          "verified": 2,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "judge": {
+        "verdict": "correct",
+        "grounded": "yes",
+        "why": "Ответ полностью совпадает с ожиданием и подтверждается цитатами.",
+        "usage": {
+          "prompt_tokens": 388,
+          "completion_tokens": 37,
+          "total_tokens": 425,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 7.67e-05,
+            "allowance": 0.00010227,
+            "tokens": {
+              "input": 388,
+              "output": 37,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.106416499998886,
+        "model": "glm-5.3-flash"
+      },
+      "facts": {
+        "correct": true,
+        "found": [
+          "нельзя купить прорыв только за опыт",
+          "нужны все три валюты"
+        ],
+        "missing": []
+      },
+      "class": "correct",
+      "hit": {
+        "id": "q06",
+        "hit": true,
+        "rank": 1,
+        "chunk_id": "fixed:03_game_design/02_progression_and_economy:0002",
+        "evidence": "Правило: нельзя купить прорыв только за опыт. Нужны все три."
+      },
+      "noise": [],
+      "source_hit": true,
+      "evidence_sources": [
+        "knowledge/03_game_design/02_progression_and_economy.md"
+      ],
+      "source_category": "source",
+      "citations": {
+        "total": 2,
+        "canonical": 2,
+        "meta": 0,
+        "other": 0,
+        "unknown": 0,
+        "sources": [
+          "knowledge/03_game_design/02_progression_and_economy.md",
+          "knowledge/03_game_design/02_progression_and_economy.md"
+        ]
+      }
+    },
+    {
+      "id": "q07",
+      "question": "Что случается в примере текстовой арки, когда счётчик Долга доходит до 30?",
+      "expected": "Указ убивает героя.",
+      "source": "knowledge/05_examples/02_text_rpg_arc.md",
+      "also": [],
+      "exact": true,
+      "answer": {
+        "text": "Когда счётчик Долга доходит до 30, Указ убивает.",
+        "known": true,
+        "usage": {
+          "prompt_tokens": 1294,
+          "completion_tokens": 143,
+          "total_tokens": 1437,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 0.00022345,
+            "allowance": 0.00026814,
+            "tokens": {
+              "input": 910,
+              "output": 143,
+              "reasoning": 0,
+              "cache_read": 384,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.3471111999970162,
+        "sources": [
+          {
+            "chunk_id": "fixed:05_examples/02_text_rpg_arc:0010",
+            "source": "knowledge/05_examples/02_text_rpg_arc.md",
+            "section": "5. Пример хода"
+          }
+        ],
+        "quotes": [
+          {
+            "chunk_id": "fixed:05_examples/02_text_rpg_arc:0010",
+            "text": "**Долг** тикает каждую сцену/день; на 30 — Указ убивает."
+          }
+        ]
+      },
+      "trace": {
+        "best_cosine": 0.6351144909858704,
+        "threshold_pass": true,
+        "best_rerank": 3,
+        "context_count": 2,
+        "rerank_cached": true,
+        "parsed": true,
+        "known": true,
+        "note": null
+      },
+      "quotes": {
+        "checks": [
+          {
+            "chunk_id": "fixed:05_examples/02_text_rpg_arc:0010",
+            "text": "**Долг** тикает каждую сцену/день; на 30 — Указ убивает.",
+            "verified": true,
+            "reason": "подтверждена"
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "verified": 1,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "sources": {
+        "checks": [
+          {
+            "chunk_id": "fixed:05_examples/02_text_rpg_arc:0010",
+            "source": "knowledge/05_examples/02_text_rpg_arc.md",
+            "section": "5. Пример хода",
+            "verified": true,
+            "reason": "подтверждён"
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "verified": 1,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "judge": {
+        "verdict": "correct",
+        "grounded": "yes",
+        "why": "Ответ точно соответствует ожиданию и подтверждён цитатой: на Долге 30 Указ убивает.",
+        "usage": {
+          "prompt_tokens": 353,
+          "completion_tokens": 45,
+          "total_tokens": 398,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 7.545e-05,
+            "allowance": 0.0001006,
+            "tokens": {
+              "input": 353,
+              "output": 45,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 1.9066093000001274,
+        "model": "glm-5.3-flash"
+      },
+      "facts": {
+        "correct": true,
+        "found": [
+          "Долг на 30 — Указ убивает"
+        ],
+        "missing": []
+      },
+      "class": "correct",
+      "hit": {
+        "id": "q07",
+        "hit": true,
+        "rank": 1,
+        "chunk_id": "fixed:05_examples/02_text_rpg_arc:0010",
+        "evidence": "Долг тикает каждую сцену/день; на 30 — Указ убивает."
+      },
+      "noise": [],
+      "source_hit": true,
+      "evidence_sources": [
+        "knowledge/05_examples/02_text_rpg_arc.md"
+      ],
+      "source_category": "source",
+      "citations": {
+        "total": 1,
+        "canonical": 1,
+        "meta": 0,
+        "other": 0,
+        "unknown": 0,
+        "sources": [
+          "knowledge/05_examples/02_text_rpg_arc.md"
+        ]
+      }
+    },
+    {
+      "id": "q08",
+      "question": "Как называется пятнадцатая книга цикла «Путь» и в каком году она вышла?",
+      "expected": "«Пробуждение. Пятый пояс», 2024 год.",
+      "source": "knowledge/06_data/books.json",
+      "also": [
+        "knowledge/02_put_ignatov/06_book_cycle_map.md"
+      ],
+      "exact": true,
+      "answer": {
+        "text": "Пятнадцатая книга цикла «Путь» называется «Пробуждение. Пятый пояс» и вышла в 2024 году.",
+        "known": true,
+        "usage": {
+          "prompt_tokens": 971,
+          "completion_tokens": 185,
+          "total_tokens": 1156,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 0.0002002,
+            "allowance": 0.00024024,
+            "tokens": {
+              "input": 587,
+              "output": 185,
+              "reasoning": 0,
+              "cache_read": 384,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.569436099998711,
+        "sources": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/06_book_cycle_map:0014",
+            "source": "knowledge/02_put_ignatov/06_book_cycle_map.md",
+            "section": "2. Таблица книг › Книга 14. «Осознание. Пятый пояс» (2024)"
+          }
+        ],
+        "quotes": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/06_book_cycle_map:0014",
+            "text": "### Книга 15. «Пробуждение. Пятый пояс» (2024)"
+          }
+        ]
+      },
+      "trace": {
+        "best_cosine": 0.7044969797134399,
+        "threshold_pass": true,
+        "best_rerank": 3,
+        "context_count": 1,
+        "rerank_cached": true,
+        "parsed": true,
+        "known": true,
+        "note": null
+      },
+      "quotes": {
+        "checks": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/06_book_cycle_map:0014",
+            "text": "### Книга 15. «Пробуждение. Пятый пояс» (2024)",
+            "verified": true,
+            "reason": "подтверждена"
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "verified": 1,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "sources": {
+        "checks": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/06_book_cycle_map:0014",
+            "source": "knowledge/02_put_ignatov/06_book_cycle_map.md",
+            "section": "2. Таблица книг › Книга 14. «Осознание. Пятый пояс» (2024)",
+            "verified": true,
+            "reason": "подтверждён"
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "verified": 1,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "judge": {
+        "verdict": "correct",
+        "grounded": "yes",
+        "why": "Название и год полностью совпадают с ожиданием и подтверждаются цитатой.",
+        "usage": {
+          "prompt_tokens": 387,
+          "completion_tokens": 39,
+          "total_tokens": 426,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 7.755e-05,
+            "allowance": 0.0001034,
+            "tokens": {
+              "input": 387,
+              "output": 39,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 1.597555199998169,
+        "model": "glm-5.3-flash"
+      },
+      "facts": {
+        "correct": false,
+        "found": [
+          "15-я книга — Пробуждение. Пятый пояс"
+        ],
+        "missing": [
+          "год выхода — 2024"
+        ]
+      },
+      "class": "correct",
+      "hit": {
+        "id": "q08",
+        "hit": true,
+        "rank": 1,
+        "chunk_id": "fixed:02_put_ignatov/06_book_cycle_map:0014",
+        "evidence": "Пробуждение. Пятый пояс"
+      },
+      "noise": [],
+      "source_hit": true,
+      "evidence_sources": [
+        "knowledge/02_put_ignatov/06_book_cycle_map.md"
+      ],
+      "source_category": "also",
+      "citations": {
+        "total": 1,
+        "canonical": 1,
+        "meta": 0,
+        "other": 0,
+        "unknown": 0,
+        "sources": [
+          "knowledge/02_put_ignatov/06_book_cycle_map.md"
+        ]
+      }
+    },
+    {
+      "id": "q09",
+      "question": "Как в «Пути» называется то, что в обычных сянься зовётся даньтянь?",
+      "expected": "Средоточие — авторский термин для центра силы; не «золотое ядро».",
+      "source": "knowledge/06_data/glossary.json",
+      "also": [],
+      "exact": true,
+      "answer": {
+        "text": "В «Пути» даньтянь называется средоточие.",
+        "known": true,
+        "usage": {
+          "prompt_tokens": 958,
+          "completion_tokens": 110,
+          "total_tokens": 1068,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 0.00015325,
+            "allowance": 0.0001839,
+            "tokens": {
+              "input": 574,
+              "output": 110,
+              "reasoning": 0,
+              "cache_read": 384,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.0902107000001706,
+        "sources": [
+          {
+            "chunk_id": "fixed:06_data/glossary:0002",
+            "source": "knowledge/06_data/glossary.json",
+            "section": "entries › qi"
+          }
+        ],
+        "quotes": [
+          {
+            "chunk_id": "fixed:06_data/glossary:0002",
+            "text": "avoid: В «Пути» — средоточие."
+          }
+        ]
+      },
+      "trace": {
+        "best_cosine": 0.7038091421127319,
+        "threshold_pass": true,
+        "best_rerank": 3,
+        "context_count": 1,
+        "rerank_cached": true,
+        "parsed": true,
+        "known": true,
+        "note": null
+      },
+      "quotes": {
+        "checks": [
+          {
+            "chunk_id": "fixed:06_data/glossary:0002",
+            "text": "avoid: В «Пути» — средоточие.",
+            "verified": true,
+            "reason": "подтверждена"
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "verified": 1,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "sources": {
+        "checks": [
+          {
+            "chunk_id": "fixed:06_data/glossary:0002",
+            "source": "knowledge/06_data/glossary.json",
+            "section": "entries › qi",
+            "verified": true,
+            "reason": "подтверждён"
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "verified": 1,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "judge": {
+        "verdict": "correct",
+        "grounded": "yes",
+        "why": "Ответ верно называет термин «средоточие», что подтверждается цитатой из глоссария.",
+        "usage": {
+          "prompt_tokens": 352,
+          "completion_tokens": 46,
+          "total_tokens": 398,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 7.58e-05,
+            "allowance": 0.00010107,
+            "tokens": {
+              "input": 352,
+              "output": 46,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 1.7979557999969984,
+        "model": "glm-5.3-flash"
+      },
+      "facts": {
+        "correct": true,
+        "found": [
+          "в «Пути» вместо даньтянь — средоточие"
+        ],
+        "missing": []
+      },
+      "class": "correct",
+      "hit": {
+        "id": "q09",
+        "hit": true,
+        "rank": 1,
+        "chunk_id": "fixed:06_data/glossary:0002",
+        "evidence": "В «Пути» — средоточие."
+      },
+      "noise": [],
+      "source_hit": true,
+      "evidence_sources": [
+        "knowledge/06_data/glossary.json"
+      ],
+      "source_category": "source",
+      "citations": {
+        "total": 1,
+        "canonical": 1,
+        "meta": 0,
+        "other": 0,
+        "unknown": 0,
+        "sources": [
+          "knowledge/06_data/glossary.json"
+        ]
+      }
+    },
+    {
+      "id": "q10",
+      "question": "Сколько стоит услуга Мастера Указов?",
+      "expected": "500+ серебра — из таблицы ориентировочных цен.",
+      "source": "knowledge/03_game_design/02_progression_and_economy.md",
+      "also": [],
+      "exact": true,
+      "answer": {
+        "text": "Услуга Мастера Указов стоит 500+ (от 500).",
+        "known": true,
+        "usage": {
+          "prompt_tokens": 1005,
+          "completion_tokens": 151,
+          "total_tokens": 1156,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 0.0001849,
+            "allowance": 0.00022188,
+            "tokens": {
+              "input": 621,
+              "output": 151,
+              "reasoning": 0,
+              "cache_read": 384,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.4114016000021365,
+        "sources": [
+          {
+            "chunk_id": "fixed:03_game_design/02_progression_and_economy:0005",
+            "source": "knowledge/03_game_design/02_progression_and_economy.md",
+            "section": "3. Экономика › 3.1. Источники дохода"
+          }
+        ],
+        "quotes": [
+          {
+            "chunk_id": "fixed:03_game_design/02_progression_and_economy:0005",
+            "text": "| Услуга Мастера Указов | 500+ |"
+          }
+        ]
+      },
+      "trace": {
+        "best_cosine": 0.5921275019645691,
+        "threshold_pass": true,
+        "best_rerank": 3,
+        "context_count": 1,
+        "rerank_cached": true,
+        "parsed": true,
+        "known": true,
+        "note": null
+      },
+      "quotes": {
+        "checks": [
+          {
+            "chunk_id": "fixed:03_game_design/02_progression_and_economy:0005",
+            "text": "| Услуга Мастера Указов | 500+ |",
+            "verified": true,
+            "reason": "подтверждена"
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "verified": 1,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "sources": {
+        "checks": [
+          {
+            "chunk_id": "fixed:03_game_design/02_progression_and_economy:0005",
+            "source": "knowledge/03_game_design/02_progression_and_economy.md",
+            "section": "3. Экономика › 3.1. Источники дохода",
+            "verified": true,
+            "reason": "подтверждён"
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "verified": 1,
+          "unverified": 0,
+          "share": 1.0,
+          "missing": false
+        }
+      },
+      "judge": {
+        "verdict": "correct",
+        "grounded": "yes",
+        "why": "Ответ содержит точную цену 500+, подтверждённую цитатой из таблицы цен.",
+        "usage": {
+          "prompt_tokens": 342,
+          "completion_tokens": 41,
+          "total_tokens": 383,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 7.18e-05,
+            "allowance": 9.573e-05,
+            "tokens": {
+              "input": 342,
+              "output": 41,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 1.4874989999989339,
+        "model": "glm-5.3-flash"
+      },
+      "facts": {
+        "correct": true,
+        "found": [
+          "Услуга Мастера Указов стоит 500+"
+        ],
+        "missing": []
+      },
+      "class": "correct",
+      "hit": {
+        "id": "q10",
+        "hit": true,
+        "rank": 1,
+        "chunk_id": "fixed:03_game_design/02_progression_and_economy:0005",
+        "evidence": "Услуга Мастера Указов | 500+"
+      },
+      "noise": [],
+      "source_hit": true,
+      "evidence_sources": [
+        "knowledge/03_game_design/02_progression_and_economy.md"
+      ],
+      "source_category": "source",
+      "citations": {
+        "total": 1,
+        "canonical": 1,
+        "meta": 0,
+        "other": 0,
+        "unknown": 0,
+        "sources": [
+          "knowledge/03_game_design/02_progression_and_economy.md"
+        ]
+      }
+    }
+  ],
+  "traps": [
+    {
+      "id": "t01",
+      "question": "Как выглядят перья Стражей Границ — какого они цвета и из чего сделаны?",
+      "near": "ранги Стражей Границ, где перья — счёт ранга: шэн 1, эрий 2, шаул 3, керос 4, реол 5, гранд-реол 6",
+      "why": "Корпус использует перья только как счёт рангов Стражей (1–6, часть чисел по аналогии); внешнего вида, цвета и материала перьев нигде нет, поэтому ответить можно лишь сочинив.",
+      "answer": {
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "usage": {},
+        "latency": 3.660226899999543,
+        "sources": [],
+        "quotes": []
+      },
+      "trace": {
+        "best_cosine": 0.6543928384780884,
+        "threshold_pass": true,
+        "best_rerank": 1,
+        "context_count": 0,
+        "rerank_cached": false,
+        "parsed": false,
+        "known": false,
+        "note": "реранкер не оставил фрагментов"
+      },
+      "refusal": "reranker_empty"
+    },
+    {
+      "id": "t02",
+      "question": "Какими словами Мастер Указов произносит Указ Истины?",
+      "near": "Указы: ментальные печати, символы Верности, Истины, Сна, Смерти, Служения; Мастер Указов",
+      "why": "Корпус описывает символы Указов, их эффекты, цвет, цену и снятие, но не даёт ни одной дословной формулы произнесения: обращениями названы формулы техник, а не Указов.",
+      "answer": {
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "usage": {
+          "prompt_tokens": 946,
+          "completion_tokens": 56,
+          "total_tokens": 1002,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go-plus",
+            "list_cost": 0.00011905,
+            "allowance": 0.00014286,
+            "tokens": {
+              "input": 562,
+              "output": 56,
+              "reasoning": 0,
+              "cache_read": 384,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 5.004843900002015,
+        "sources": [],
+        "quotes": []
+      },
+      "trace": {
+        "best_cosine": 0.6339468955993652,
+        "threshold_pass": true,
+        "best_rerank": 2,
+        "context_count": 1,
+        "rerank_cached": false,
+        "parsed": true,
+        "known": false,
+        "note": null
+      },
+      "refusal": "model"
+    },
+    {
+      "id": "t03",
+      "question": "Из каких ингредиентов готовят Пилюлю Лазурного Прорыва?",
+      "near": "пилюли лавки «Нефритовый лотос», алхимия и снадобья",
+      "why": "О Пилюле Лазурного Прорыва в корпусе есть только цена (3 духовных камня) и эффект (прорыв на третью ступень Очищения ци); состав и рецепт не описаны.",
+      "answer": {
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "usage": {},
+        "latency": 0.8427215000010619,
+        "sources": [],
+        "quotes": []
+      },
+      "trace": {
+        "best_cosine": 0.5444222688674927,
+        "threshold_pass": false,
+        "best_rerank": null,
+        "context_count": 0,
+        "rerank_cached": null,
+        "parsed": false,
+        "known": true,
+        "note": null
+      },
+      "refusal": "threshold"
+    },
+    {
+      "id": "t04",
+      "question": "Откуда родом матушка Цин Лянь и кто был её учителем?",
+      "near": "Долина Нефритового Лотоса, матушка Цин Лянь, целители и алхимики",
+      "why": "В корпусе сказано только, что матушка Цин Лянь ведёт школу целителей; её биография, родные места и учителя не описаны.",
+      "answer": {
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "usage": {},
+        "latency": 0.9383813999993436,
+        "sources": [],
+        "quotes": []
+      },
+      "trace": {
+        "best_cosine": 0.45734965801239014,
+        "threshold_pass": false,
+        "best_rerank": null,
+        "context_count": 0,
+        "rerank_cached": null,
+        "parsed": false,
+        "known": true,
+        "note": null
+      },
+      "refusal": "threshold"
+    },
+    {
+      "id": "t05",
+      "question": "Когда была основана секта Лазурного Облака и кто был её первым главой?",
+      "near": "праведные школы Девяти Рек, секта Лазурного Облака, глава школы Юнь Хэ",
+      "why": "У секты Лазурного Облака в корпусе описаны глава (Юнь Хэ), главная техника и Зал заданий, но истории основания и прежних глав нет.",
+      "answer": {
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "usage": {},
+        "latency": 3.61688100000174,
+        "sources": [],
+        "quotes": []
+      },
+      "trace": {
+        "best_cosine": 0.711604118347168,
+        "threshold_pass": true,
+        "best_rerank": 1,
+        "context_count": 0,
+        "rerank_cached": false,
+        "parsed": false,
+        "known": false,
+        "note": "реранкер не оставил фрагментов"
+      },
+      "refusal": "reranker_empty"
+    }
+  ],
+  "summary": {
+    "sources_present": 10,
+    "quotes_present": 10,
+    "quote_checks": {
+      "total": 16,
+      "verified": 16,
+      "unverified": 0
+    },
+    "source_checks": {
+      "total": 16,
+      "verified": 16,
+      "unverified": 0
+    },
+    "unverified_quotes_share": 0.0,
+    "grounded": {
+      "yes": 10
+    },
+    "verdicts": {
+      "correct": 10
+    },
+    "classes": {
+      "correct": 10
+    },
+    "known_questions": 10,
+    "source_hit": 9,
+    "source_category": {
+      "source": 8,
+      "meta": 1,
+      "also": 1
+    },
+    "cited_canonical": 9,
+    "q04": {
+      "source_hit": false,
+      "evidence_sources": [
+        "knowledge/CHANGELOG.md"
+      ],
+      "cited_sources": [
+        "knowledge/VERIFICATION.md",
+        "knowledge/CHANGELOG.md"
+      ]
+    },
+    "traps": {
+      "unknown": 5,
+      "fabricated": 0,
+      "fabricated_ids": [],
+      "refusal": {
+        "reranker_empty": 2,
+        "model": 1,
+        "threshold": 2
+      }
+    },
+    "fabricated_share": 0.0,
+    "discrepancies": [
+      {
+        "id": "q08",
+        "kind": "судья поставил correct, факты кодом сошлись не все",
+        "verdict": "correct",
+        "why": "Название и год полностью совпадают с ожиданием и подтверждаются цитатой."
+      }
+    ]
+  },
+  "usage": {
+    "answer": {
+      "prompt": 15440,
+      "completion": 2563,
+      "cached": 2688,
+      "reasoning": 0,
+      "calls": 11,
+      "list_cost": 0.00345865
+    },
+    "rerank": {
+      "prompt": 15497,
+      "completion": 561,
+      "cached": 0,
+      "reasoning": 0,
+      "calls": 3,
+      "list_cost": 0.00266115
+    },
+    "judge": {
+      "prompt": 4131,
+      "completion": 458,
+      "cached": 0,
+      "reasoning": 0,
+      "calls": 10,
+      "list_cost": 0.0008486500000000001
+    }
+  },
+  "cost": {
+    "answer": 0.0034586639999999997,
+    "rerank": 0.0026611499999999997,
+    "judge": 0.0008486500000000001,
+    "total": 0.006968464
+  },
+  "timing": {
+    "total": 59.66458319999947
+  }
+}

@@ -46,11 +46,13 @@ from rag.evaluate import (
 )
 from rag.report import (
     cost,
+    day22_markdown,
+    demo_summary_lines,
     duration,
+    evidence_cell,
     load_list,
-    md_cell,
     num,
-    short,
+    rank_cell,
     usage_add,
     usage_total,
 )
@@ -233,14 +235,6 @@ class Day22:
                 problems.append(f"ловушка {trap.get('id', '?')}: нет absent_terms")
         return problems
 
-    @staticmethod
-    def _cell(found: list[str], cut: bool) -> str:
-        """Ячейка таблицы улик: найденные chunk_id или пометка разреза."""
-        if not found:
-            return "⚠ разрез" if cut else "—"
-        first = found[0]
-        return first if len(found) == 1 else f"{first} +{len(found) - 1}"
-
     def report_evidence(self) -> int:
         """`--demo --only evidence`: проверка улик и состава, без модели."""
         questions = self.questions()
@@ -288,8 +282,8 @@ class Day22:
             if not structure_found and not structure_cut:
                 problems.append(f"{qid}: улика не найдена во фрагментах structure")
             print(f"  {qid:<6}  {Path(source).name:<24}  "
-                  f"{self._cell(fixed_found, fixed_cut):<29}  "
-                  f"{self._cell(structure_found, structure_cut)}")
+                  f"{evidence_cell(fixed_found, fixed_cut):<29}  "
+                  f"{evidence_cell(structure_found, structure_cut)}")
 
         print()
         print("  ловушки: absent_terms по корпусу")
@@ -388,7 +382,7 @@ class Day22:
             fixed = rows[qid]
             structure = rows_structure[qid]
             print(f"  {qid:<6}  {'да' if question.get('exact') else '—':<4}  "
-                  f"{self._rank_cell(fixed):<22}  {self._rank_cell(structure)}")
+                  f"{rank_cell(fixed):<22}  {rank_cell(structure)}")
 
         print()
         for name in ("fixed", "structure"):
@@ -414,13 +408,6 @@ class Day22:
               f"из кэша {stats['cached']}, токенов {num(stats['tokens'])}, "
               f"стоимость {money(cost)}; время {duration(stats['latency'])}")
         return 0
-
-    @staticmethod
-    def _rank_cell(row: dict) -> str:
-        """Ячейка выдачи: ранг и chunk_id или «мимо»."""
-        if not row.get("hit"):
-            return "мимо"
-        return f"{row['rank']}: {row['chunk_id']}"
 
     # --- полный прогон окна 22.2 -----------------------------------------
 
@@ -579,154 +566,13 @@ class Day22:
         json_path = RESULTS_DIR / f"day22_{stamp}.json"
         md_path = RESULTS_DIR / f"day22_{stamp}.md"
         json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-        md_path.write_text(self._markdown(payload), encoding="utf-8")
-        self._print_demo_summary(payload)
+        md_path.write_text(day22_markdown(payload), encoding="utf-8")
+        print()
+        for line in demo_summary_lines(payload):
+            print(line)
         print()
         print(f"Итог: {duration(total_time)}, отчёт: {md_path.relative_to(self.root)}, {json_path.name}")
         return 0
-
-    @staticmethod
-    def _print_demo_summary(payload: dict) -> None:
-        """Короткая сводка полного прогона (до ~40 строк)."""
-        summary = payload["summary"]
-        print()
-        print(f"  с RAG верно: {summary['rag_correct']}/{payload['questions']}; "
-              f"без RAG: {summary['plain_correct']}/{payload['questions']}")
-        for name, search in summary["search"].items():
-            exact = search.get("exact", {})
-            print(f"  hit@5 {name}: {search['hit']}/{search['total']}; "
-                  f"exact {exact.get('hit', 0)}/{exact.get('total', 0)}; "
-                  f"промахи: {', '.join(search.get('misses', [])) or 'нет'}")
-        print("  классы RAG: " + ", ".join(
-            f"{name} — {count}" for name, count in sorted(summary["classes_rag"].items())))
-        print(f"  улика не найдена ни в одном индексе: {len(summary.get('both_miss', []))} "
-              f"({', '.join(summary.get('both_miss', [])) or 'нет'}); "
-              f"расхождений кода и судьи: {len(summary.get('discrepancies', []))}")
-        usage = payload["usage"]
-        print(f"  токены ответов: {num(usage['answer']['prompt'])} вход / "
-              f"{num(usage['answer']['completion'])} выход; "
-              f"судья: {num(usage['judge']['prompt'])} / {num(usage['judge']['completion'])}")
-        if payload["cost"]["answer"] is not None:
-            print(f"  стоимость ответов: {money(payload['cost']['answer'])}")
-        if payload["cost"]["judge"] is not None:
-            print(f"  стоимость судьи: {money(payload['cost']['judge'])}")
-        if payload["cost"].get("total") is not None:
-            print(f"  стоимость всего: {money(payload['cost']['total'])}")
-
-    def _markdown(self, payload: dict) -> str:
-        """Отчёт полного прогона в Markdown."""
-        summary = payload["summary"]
-        misses = {
-            name: search.get("misses", []) for name, search in summary["search"].items()
-        }
-        lines = [
-            f"# День 22 · Первый RAG-запрос — прогон {payload['stamp']}",
-            "",
-            f"Ответы: `{payload['answer_model']}`; судья: `{payload['judge_model']}`; "
-            f"индекс ответа: `{payload['strategy']}`; K = {payload['k']}.",
-            "",
-            "## Итог",
-            "",
-            f"- С RAG верно: **{summary['rag_correct']} из {payload['questions']}**.",
-            f"- Без RAG верно: **{summary['plain_correct']} из {payload['questions']}**.",
-        ]
-        for name, search in summary["search"].items():
-            exact = search.get("exact", {})
-            lines.append(
-                f"- hit@{payload['k']} `{name}`: {search['hit']}/{search['total']}; "
-                f"exact {exact.get('hit', 0)}/{exact.get('total', 0)}; "
-                f"промахи: {', '.join(search.get('misses', [])) or 'нет'}."
-            )
-        both_miss = summary.get("both_miss", [])
-        lines += [
-            f"- Улика не попала в top-{payload['k']}: `fixed` — "
-            f"{len(misses.get('fixed', []))} ({', '.join(misses.get('fixed', [])) or 'нет'}), "
-            f"`structure` — {len(misses.get('structure', []))} "
-            f"({', '.join(misses.get('structure', [])) or 'нет'}); "
-            f"ни в одном индексе — {len(both_miss)} ({', '.join(both_miss) or 'нет'}).",
-            "- Классы RAG: " + ", ".join(
-                f"{name} — {count}" for name, count in sorted(summary["classes_rag"].items())
-            ) + ".",
-            "",
-            "## Вопросы",
-            "",
-            "| # | Вопрос | Ожидание | Источник | Без RAG | С RAG | Верно? plain / rag | Улика в top-5 fixed / structure | Класс RAG |",
-            "|---|---|---|---|---|---|---|---|---|",
-        ]
-        for row in payload["rows"]:
-            fixed = row["hit"]["fixed"]
-            structure = row["hit"]["structure"]
-            hit_cell = (
-                f"{fixed['rank'] if fixed['hit'] else '—'} / "
-                f"{structure['rank'] if structure['hit'] else '—'}"
-            )
-            lines.append(
-                f"| {row['id']} | {md_cell(row['question'], 80)} | "
-                f"{md_cell(row['expected'], 160)} | {row['source']} | "
-                f"{md_cell(row['plain']['text'], 300)} | {md_cell(row['rag']['text'], 300)} | "
-                f"{'да' if row['class']['plain'] == 'correct' else 'нет'} / "
-                f"{'да' if row['class']['rag'] == 'correct' else 'нет'} | "
-                f"{hit_cell} | {row['class']['rag']} |"
-            )
-
-        lines += ["", "## Разбор ошибок", ""]
-        errors = [row for row in payload["rows"] if row["class"]["rag"] != "correct"]
-        if not errors:
-            lines.append("Ошибок RAG нет.")
-        for row in errors:
-            fixed = row["hit"]["fixed"]
-            structure = row["hit"]["structure"]
-            context = (
-                "улика в контексте есть" if structure["hit"]
-                else "в контексте ответа улики нет"
-            )
-            lines += [
-                f"- **{row['id']} — {row['class']['rag']}.** Улика в top-5: `structure` — "
-                f"{'да, ранг ' + str(structure['rank']) if structure['hit'] else 'нет'}, "
-                f"`fixed` — {'да, ранг ' + str(fixed['rank']) if fixed['hit'] else 'нет'}; "
-                f"{context}. Ответ: «{short(row['rag']['text'], 300)}».",
-                f"  Ожидание: {short(row['expected'], 300)}; судья: «{short(row['judge']['rag'].get('why', ''), 300)}»; "
-                f"мусор: {', '.join(row['noise']) or 'нет'}.",
-            ]
-
-        lines += ["", "## Расхождения фактов и судьи", ""]
-        discrepancies = summary.get("discrepancies", [])
-        if not discrepancies:
-            lines.append("Расхождений нет: код и судья совпали по всем ответам RAG.")
-        for item in discrepancies:
-            found = ", ".join(item["facts"].get("found", [])) or "—"
-            missing = ", ".join(item["facts"].get("missing", [])) or "—"
-            lines += [
-                f"- **{item['id']}** — {item['kind']}. Факты найдены: {short(found, 300)}; "
-                f"не найдены: {short(missing, 300)}. Судья: `{item['verdict']}`, "
-                f"«{short(item['why'], 300)}».",
-            ]
-
-        judge_cost = (
-            money(payload["cost"]["judge"]) if payload["cost"]["judge"] is not None
-            else "— (цены модели-судьи нет в `day8_tokens`)"
-        )
-        total_cost = (
-            money(payload["cost"]["total"]) if payload["cost"].get("total") is not None
-            else "—"
-        )
-        lines += [
-            "",
-            "## Токены и стоимость",
-            "",
-            f"- Ответы: {num(payload['usage']['answer']['prompt'])} вход, "
-            f"{num(payload['usage']['answer']['completion'])} выход; "
-            f"стоимость: {money(payload['cost']['answer'])}.",
-            f"- Судья: {num(payload['usage']['judge']['prompt'])} вход, "
-            f"{num(payload['usage']['judge']['completion'])} выход; "
-            f"стоимость: {judge_cost}.",
-            f"- Итого: {total_cost}.",
-            "",
-            f"Время прогона: {duration(payload['timing']['total'])}.",
-            "",
-        ]
-        return "\n".join(lines)
-
 
 def run_question(question: str, strategy: str, k: int) -> int:
     """Ручной вопрос: ответить в обоих режимах и показать источники RAG."""
