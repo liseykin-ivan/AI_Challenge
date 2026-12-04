@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1130" viewBox="0 0 1600 1130" role="img" aria-labelledby="title desc">
+  <title id="title">Путь Звёзд: Три Искры — карта</title>
+  <desc id="desc">Кооперативная карта с 12 полянами, центральным Древом, тремя Искрами и стартом Тумана.</desc>
+
+  <defs>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#2f4a35" flood-opacity="0.18"/>
+    </filter>
+    <radialGradient id="paperGlow" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#fbf7e8"/>
+      <stop offset="70%" stop-color="#f2ecd7"/>
+      <stop offset="100%" stop-color="#e6e0c8"/>
+    </radialGradient>
+    <linearGradient id="treeCanopy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6f9a5f"/>
+      <stop offset="100%" stop-color="#3f6a43"/>
+    </linearGradient>
+    <linearGradient id="seedGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6d77d"/>
+      <stop offset="100%" stop-color="#d99a2b"/>
+    </linearGradient>
+    <pattern id="speckle" width="48" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="9" r="1.2" fill="#5b7355" opacity="0.10"/>
+      <circle cx="30" cy="22" r="1" fill="#5b7355" opacity="0.08"/>
+      <circle cx="18" cy="40" r="1.4" fill="#5b7355" opacity="0.07"/>
+      <circle cx="42" cy="7" r="0.9" fill="#5b7355" opacity="0.09"/>
+    </pattern>
+    <g id="paw">
+      <ellipse cx="0" cy="7" rx="12" ry="9" fill="#6f8b62" opacity="0.52"/>
+      <ellipse cx="-12" cy="-7" rx="5" ry="6" fill="#6f8b62" opacity="0.52" transform="rotate(-20 -12 -7)"/>
+      <ellipse cx="0" cy="-12" rx="5" ry="6" fill="#6f8b62" opacity="0.52"/>
+      <ellipse cx="12" cy="-7" rx="5" ry="6" fill="#6f8b62" opacity="0.52" transform="rotate(20 12 -7)"/>
+    </g>
+    <g id="sparkIcon">
+      <circle cx="0" cy="0" r="36" fill="#f3d27a" opacity="0.35"/>
+      <path d="M0,-28 L7,-9 L27,-9 L11,3 L17,23 L0,11 L-17,23 L-11,3 L-27,-9 L-7,-9 Z" fill="url(#seedGold)" stroke="#8a5d22" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M0,-16 L3,-5 L14,-5 L5,1 L8,12 L0,6 L-8,12 L-5,1 L-14,-5 L-3,-5 Z" fill="#fff2bf" opacity="0.85"/>
+    </g>
+    <g id="heartIcon">
+      <path d="M0,14 C-18,2 -18,-12 -8,-16 C-2,-18 0,-13 0,-10 C0,-13 2,-18 8,-16 C18,-12 18,2 0,14 Z" fill="#c95a4a" stroke="#7e3a30" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1130" fill="url(#paperGlow)"/>
+  <rect width="1600" height="1130" fill="url(#speckle)"/>
+  <rect x="24" y="24" width="1552" height="1082" rx="30" fill="none" stroke="#405c3d" stroke-width="6"/>
+  <rect x="40" y="40" width="1520" height="1050" rx="22" fill="none" stroke="#b9a77a" stroke-width="2" opacity="0.8"/>
+
+  <text x="800" y="76" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#2f4a35" letter-spacing="1">Путь Звёзд</text>
+  <text x="800" y="112" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#6b5a3e" letter-spacing="2">ТРИ ИСКРЫ • КООПЕРАТИВНАЯ КАРТА</text>
+
+  <g opacity="0.45" fill="#6b8a5c">
+    <path d="M120,170 L138,120 L156,170 Z"/>
+    <path d="M120,190 L138,140 L156,190 Z" opacity="0.7"/>
+    <path d="M1440,170 L1458,120 L1476,170 Z"/>
+    <path d="M1440,190 L1458,140 L1476,190 Z" opacity="0.7"/>
+    <path d="M110,960 L128,910 L146,960 Z"/>
+    <path d="M1450,960 L1468,910 L1486,960 Z"/>
+  </g>
+  <g opacity="0.35" fill="#9a7b4f">
+    <circle cx="90" cy="690" r="5"/><circle cx="94" cy="680" r="3"/>
+    <circle cx="1510" cy="700" r="5"/><circle cx="1514" cy="690" r="3"/>
+    <circle cx="770" cy="1015" r="4"/><circle cx="830" cy="1020" r="4"/>
+  </g>
+
+  <!-- paths -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#8b6b47" stroke-width="13">
+      <path d="M800,570 Q800,460 800,350"/>
+      <path d="M800,570 Q930,450 1035,480"/>
+      <path d="M800,570 Q930,650 990,725"/>
+      <path d="M800,570 Q670,650 610,725"/>
+      <path d="M800,570 Q670,450 565,480"/>
+      <path d="M800,350 Q940,380 1035,480"/>
+      <path d="M1035,480 Q1080,600 990,725"/>
+      <path d="M990,725 Q800,780 610,725"/>
+      <path d="M610,725 Q540,600 565,480"/>
+      <path d="M565,480 Q660,380 800,350"/>
+      <path d="M360,230 Q560,250 800,350"/>
+      <path d="M360,230 Q430,380 565,480"/>
+      <path d="M1240,230 Q1040,250 800,350"/>
+      <path d="M1240,230 Q1170,380 1035,480"/>
+      <path d="M1400,570 Q1230,500 1035,480"/>
+      <path d="M1400,570 Q1230,650 990,725"/>
+      <path d="M1220,910 Q1130,800 990,725"/>
+      <path d="M380,910 Q470,800 610,725"/>
+      <path d="M200,570 Q370,500 565,480"/>
+      <path d="M360,230 Q250,380 200,570"/>
+      <path d="M200,570 Q230,740 380,910"/>
+      <path d="M380,910 Q800,980 1220,910"/>
+      <path d="M1220,910 Q1370,740 1400,570"/>
+      <path d="M1400,570 Q1370,380 1240,230"/>
+      <path d="M1240,230 Q800,160 360,230"/>
+    </g>
+    <g stroke="#d8c39a" stroke-width="6" opacity="0.95">
+      <path d="M800,570 Q800,460 800,350"/>
+      <path d="M800,570 Q930,450 1035,480"/>
+      <path d="M800,570 Q930,650 990,725"/>
+      <path d="M800,570 Q670,650 610,725"/>
+      <path d="M800,570 Q670,450 565,480"/>
+      <path d="M800,350 Q940,380 1035,480"/>
+      <path d="M1035,480 Q1080,600 990,725"/>
+      <path d="M990,725 Q800,780 610,725"/>
+      <path d="M610,725 Q540,600 565,480"/>
+      <path d="M565,480 Q660,380 800,350"/>
+      <path d="M360,230 Q560,250 800,350"/>
+      <path d="M360,230 Q430,380 565,480"/>
+      <path d="M1240,230 Q1040,250 800,350"/>
+      <path d="M1240,230 Q1170,380 1035,480"/>
+      <path d="M1400,570 Q1230,500 1035,480"/>
+      <path d="M1400,570 Q1230,650 990,725"/>
+      <path d="M1220,910 Q1130,800 990,725"/>
+      <path d="M380,910 Q470,800 610,725"/>
+      <path d="M200,570 Q370,500 565,480"/>
+      <path d="M360,230 Q250,380 200,570"/>
+      <path d="M200,570 Q230,740 380,910"/>
+      <path d="M380,910 Q800,980 1220,910"/>
+      <path d="M1220,910 Q1370,740 1400,570"/>
+      <path d="M1400,570 Q1370,380 1240,230"/>
+      <path d="M1240,230 Q800,160 360,230"/>
+    </g>
+  </g>
+
+  <!-- center: tree -->
+  <g filter="url(#softShadow)">
+    <circle cx="800" cy="570" r="94" fill="#f9f1d8" stroke="#3f5a3a" stroke-width="6"/>
+    <circle cx="800" cy="570" r="82" fill="none" stroke="#c9b88a" stroke-width="3" stroke-dasharray="5 7"/>
+  </g>
+  <circle cx="800" cy="500" r="54" fill="#7fa36a" opacity="0.30"/>
+  <path d="M800,620 L800,535" stroke="#6b4b2f" stroke-width="15" stroke-linecap="round"/>
+  <path d="M800,575 L770,545 M800,585 L830,552" stroke="#6b4b2f" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="800" cy="505" r="54" fill="url(#treeCanopy)"/>
+  <circle cx="762" cy="527" r="35" fill="#5e8a55"/>
+  <circle cx="838" cy="527" r="35" fill="#5e8a55"/>
+  <circle cx="780" cy="480" r="28" fill="#79a268" opacity="0.9"/>
+  <circle cx="824" cy="482" r="24" fill="#79a268" opacity="0.8"/>
+  <use xlink:href="#heartIcon" transform="translate(800,612) scale(1.2)"/>
+  <text x="800" y="660" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#5b3f28" paint-order="stroke" stroke="#f9f1d8" stroke-width="4">Древо</text>
+  <g>
+    <circle cx="730" cy="500" r="18" fill="#3f5a3a" stroke="#f7f3e3" stroke-width="3"/>
+    <text x="730" y="507" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#f7f3e3">1</text>
+  </g>
+
+  <!-- 2 -->
+  <g filter="url(#softShadow)">
+    <circle cx="800" cy="350" r="64" fill="#f9f1d8" stroke="#3f5a3a" stroke-width="5"/>
+    <circle cx="800" cy="350" r="54" fill="none" stroke="#c9b88a" stroke-width="2" stroke-dasharray="4 6"/>
+  </g>
+  <use xlink:href="#paw" transform="translate(800,354)"/>
+  <g><circle cx="756" cy="306" r="17" fill="#3f5a3a" stroke="#f7f3e3" stroke-width="3"/><text x="756" y="313" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#f7f3e3">2</text></g>
+
+  <!-- 3 -->
+  <g filter="url(#softShadow)">
+    <circle cx="1035" cy="480" r="64" fill="#f9f1d8" stroke="#3f5a3a" stroke-width="5"/>
+    <circle cx="1035" cy="480" r="54" fill="none" stroke="#c9b88a" stroke-width="2" stroke-dasharray="4 6"/>
+  </g>
+  <use xlink:href="#paw" transform="translate(1035,484)"/>
+  <g><circle cx="991" cy="436" r="17" fill="#3f5a3a" stroke="#f7f3e3" stroke-width="3"/><text x="991" y="443" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#f7f3e3">3</text></g>
+
+  <!-- 4 -->
+  <g filter="url(#softShadow)">
+    <circle cx="990" cy="725" r="64" fill="#f9f1d8" stroke="#3f5a3a" stroke-width="5"/>
+    <circle cx="990" cy="725" r="54" fill="none" stroke="#c9b88a" stroke-width="2" stroke-dasharray="4 6"/>
+  </g>
+  <use xlink:href="#paw" transform="translate(990,729)"/>
+  <g><circle cx="946" cy="681" r="17" fill="#3f5a3a" stroke="#f7f3e3" stroke-width="3"/><text x="946" y="688" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#f7f3e3">4</text></g>
+
+  <!-- 5 -->
+  <g filter="url(#softShadow)">
+    <circle cx="610" cy="725" r="64" fill="#f9f1d8" stroke="#3f5a3a" stroke-width="5"/>
+    <circle cx="610" cy="725" r="54" fill="none" stroke="#c9b88a" stroke-width="2" stroke-dasharray="4 6"/>
+  </g>
+  <use xlink:href="#paw" transform="translate(610,729)"/>
+  <g><circle cx="566" cy="681" r="17" fill="#3f5a3a" stroke="#f7f3e3" stroke-width="3"/><text x="566" y="688" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#f7f3e3">5</text></g>
+
+  <!-- 6 -->
+  <g filter="url(#softShadow)">
+    <circle cx="565" cy="480" r="64" fill="#f9f1d8" stroke="#3f5a3a" stroke-width="5"/>
+    <circle cx="565" cy="480" r="54" fill="none" stroke="#c9b88a" stroke-width="2" stroke-dasharray="4 6"/>
+  </g>
+  <use xlink:href="#paw" transform="translate(565,484)"/>
+  <g><circle cx="521" cy="436" r="17" fill="#3f5a3a" stroke="#f7f3e3" stroke-width="3"/><text x="521" y="443" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#f7f3e3">6</text></g>
+
+  <!-- 7 seed -->
+  <g filter="url(#softShadow)">
+    <circle cx="360" cy="230" r="64" fill="#f9f1d8" stroke="#3f5a3a" stroke-width="5"/>
+    <circle cx="360" cy="230" r="54" fill="none" stroke="#c9b88a" stroke-width="2" stroke-dasharray="4 6"/>
+  </g>
+  <use xlink:href="#sparkIcon" transform="translate(360,230)"/>
+  <text x="360" y="312" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#6b4b2f" paint-order="stroke" stroke="#f9f1d8" stroke-width="4">Искра</text>
+  <g><circle cx="316" cy="186" r="17" fill="#3f5a3a" stroke="#f7f3e3" stroke-width="3"/><text x="316" y="193" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#f7f3e3">7</text></g>
+
+  <!-- 8 seed -->
+  <g filter="url(#softShadow)">
+    <circle cx="1240" cy="230" r="64" fill="#f9f1d8" stroke="#3f5a3a" stroke-width="5"/>
+    <circle cx="1240" cy="230" r="54" fill="none" stroke="#c9b88a" stroke-width="2" stroke-dasharray="4 6"/>
+  </g>
+  <use xlink:href="#sparkIcon" transform="translate(1240,230)"/>
+  <text x="1240" y="312" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#6b4b2f" paint-order="stroke" stroke="#f9f1d8" stroke-width="4">Искра</text>
+  <g><circle cx="1196" cy="186" r="17" fill="#3f5a3a" stroke="#f7f3e3" stroke-width="3"/><text x="1196" y="193" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#f7f3e3">8</text></g>
+
+  <!-- 9 -->
+  <g filter="url(#softShadow)">
+    <circle cx="1400" cy="570" r="64" fill="#f9f1d8" stroke="#3f5a3a" stroke-width="5"/>
+    <circle cx="1400" cy="570" r="54" fill="none" stroke="#c9b88a" stroke-width="2" stroke-dasharray="4 6"/>
+  </g>
+  <use xlink:href="#paw" transform="translate(1400,574)"/>
+  <g><circle cx="1356" cy="526" r="17" fill="#3f5a3a" stroke="#f7f3e3" stroke-width="3"/><text x="1356" y="533" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#f7f3e3">9</text></g>
+
+  <!-- 10 shadow -->
+  <g filter="url(#softShadow)">
+    <circle cx="1220" cy="910" r="64" fill="#e9e2ec" stroke="#5b5066" stroke-width="5"/>
+    <circle cx="1220" cy="910" r="54" fill="none" stroke="#a79ab5" stroke-width="2" stroke-dasharray="4 6"/>
+  </g>
+  <g transform="translate(1220,905)">
+    <path d="M-34,12 C-44,-8 -24,-30 0,-26 C12,-44 40,-32 40,-10 C56,-6 54,18 34,20 L-26,20 C-40,20 -44,16 -34,12 Z" fill="#8a7f9b" stroke="#5b5066" stroke-width="3"/>
+    <circle cx="-10" cy="-6" r="5" fill="#f7f3e3"/>
+    <circle cx="10" cy="-6" r="5" fill="#f7f3e3"/>
+    <circle cx="-9" cy="-5" r="2" fill="#3b3345"/>
+    <circle cx="11" cy="-5" r="2" fill="#3b3345"/>
+    <path d="M-6,8 Q0,12 6,8" fill="none" stroke="#3b3345" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="1220" y="994" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#4b4057" paint-order="stroke" stroke="#f9f1d8" stroke-width="4">Туман</text>
+  <g><circle cx="1176" cy="866" r="17" fill="#5b5066" stroke="#f7f3e3" stroke-width="3"/><text x="1176" y="873" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#f7f3e3">10</text></g>
+
+  <!-- 11 seed -->
+  <g filter="url(#softShadow)">
+    <circle cx="380" cy="910" r="64" fill="#f9f1d8" stroke="#3f5a3a" stroke-width="5"/>
+    <circle cx="380" cy="910" r="54" fill="none" stroke="#c9b88a" stroke-width="2" stroke-dasharray="4 6"/>
+  </g>
+  <use xlink:href="#sparkIcon" transform="translate(380,910)"/>
+  <text x="380" y="992" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#6b4b2f" paint-order="stroke" stroke="#f9f1d8" stroke-width="4">Искра</text>
+  <g><circle cx="336" cy="866" r="17" fill="#3f5a3a" stroke="#f7f3e3" stroke-width="3"/><text x="336" y="873" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#f7f3e3">11</text></g>
+
+  <!-- 12 -->
+  <g filter="url(#softShadow)">
+    <circle cx="200" cy="570" r="64" fill="#f9f1d8" stroke="#3f5a3a" stroke-width="5"/>
+    <circle cx="200" cy="570" r="54" fill="none" stroke="#c9b88a" stroke-width="2" stroke-dasharray="4 6"/>
+  </g>
+  <use xlink:href="#paw" transform="translate(200,574)"/>
+  <g><circle cx="156" cy="526" r="17" fill="#3f5a3a" stroke="#f7f3e3" stroke-width="3"/><text x="156" y="533" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#f7f3e3">12</text></g>
+
+  <!-- legend -->
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#4f4a36">
+    <line x1="84" y1="1055" x2="1500" y2="1055" stroke="#b9a77a" stroke-width="2" opacity="0.6"/>
+    <g transform="translate(100,1082)">
+      <circle cx="0" cy="0" r="11" fill="#f3d27a" stroke="#8a5d22" stroke-width="2"/>
+      <text x="22" y="7">Искра</text>
+    </g>
+    <g transform="translate(260,1082)">
+      <path d="M0,-12 C9,-2 11,5 0,12 C-11,5 -9,-2 0,-12 Z" fill="#8a7f9b" stroke="#5b5066" stroke-width="2"/>
+      <text x="22" y="7">Увядание</text>
+    </g>
+    <g transform="translate(440,1082)">
+      <use xlink:href="#heartIcon" transform="scale(1.05)"/>
+      <text x="26" y="7">Древо</text>
+    </g>
+    <g transform="translate(600,1082)">
+      <line x1="0" y1="0" x2="44" y2="0" stroke="#8b6b47" stroke-width="8" stroke-linecap="round"/>
+      <line x1="0" y1="0" x2="44" y2="0" stroke="#d8c39a" stroke-width="3" stroke-linecap="round"/>
+      <text x="58" y="7">Тропа</text>
+    </g>
+    <g transform="translate(770,1082)">
+      <circle cx="0" cy="0" r="12" fill="#8a7f9b"/>
+      <text x="22" y="7">Туман</text>
+    </g>
+    <text x="940" y="1089" font-size="18" fill="#6b5a3e">2–3 игрока • 15–30 минут</text>
+    <text x="1500" y="1089" font-size="18" fill="#6b5a3e" text-anchor="end">Старт героев — на Древе</text>
+  </g>
+</svg>

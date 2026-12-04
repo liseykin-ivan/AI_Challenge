@@ -1,4 +1,4 @@
-"""Клиент OpenAI-совместимого Chat Completions API на голом httpx.
+"""Клиент OpenAI-совместимых Chat Completions и Embeddings API на голом httpx.
 
 Временные сбои — таймаут, обрыв связи, HTTP 408/409/425/429 и любой 5xx — повторяются: до `retries` раз
 (LLM_RETRIES в .env, по умолчанию 5), с паузой 1, 2, 4… с ±25% (или сколько просит заголовок Retry-After).
@@ -54,6 +54,16 @@ class ChatResult:
     retry_errors: list[str] = field(default_factory=list)  # что случилось с неудачными попытками
 
 
+@dataclass
+class EmbedResult:
+    vectors: list[list[float]]  # по одному вектору на текст, в порядке запроса
+    model: str
+    usage: dict
+    latency: float  # секунды
+    attempts: int = 1
+    retry_errors: list[str] = field(default_factory=list)
+
+
 class LLMClient:
     def __init__(self, base_url: str, api_key: str, model: str, timeout: float = 60.0,
                  session_id: str | None = None, retries: int | None = None, backoff: float = 1.0,
@@ -67,25 +77,43 @@ class LLMClient:
         self.retries = env_retries() if retries is None else max(retries, 0)
         self.backoff = backoff
         self.on_retry = on_retry  # колбэк перед паузой: {"attempt", "retries", "delay", "error"}
-        self.stats = {"requests": 0, "retries": 0, "failed": 0}  # по всем вызовам chat() этого клиента
+        self.stats = {"requests": 0, "retries": 0, "failed": 0}  # по всем вызовам chat() и embed() этого клиента
 
     def chat(self, messages: list[dict], **params) -> ChatResult:
         """params — дополнительные поля запроса: max_tokens, stop, response_format, temperature, tools...
         Временный сбой повторяется до self.retries раз; если не помогло — LLMError с числом попыток."""
-        url = f"{self.base_url}/chat/completions"
+        payload = {"model": self.model, "messages": messages}
+        payload.update({k: v for k, v in params.items() if v is not None})
+        return self._request(f"{self.base_url}/chat/completions", payload,
+                             lambda response, latency: self._parse_chat(response, latency))
+
+    def embed(self, texts: list[str], *, model: str, dimensions: int | None = None) -> EmbedResult:
+        """Векторы эмбеддингов для списка текстов (День 21).
+
+        Повторы и разбор ошибок — общие с `chat`: та же пауза, тот же `LLMError`.
+        Пустой список возвращается без запроса."""
+        if not texts:
+            return EmbedResult(vectors=[], model=model, usage={}, latency=0.0)
+        payload = {"model": model, "input": texts}
+        if dimensions is not None:
+            payload["dimensions"] = dimensions
+        return self._request(
+            f"{self.base_url}/embeddings", payload,
+            lambda response, latency: self._parse_embed(response, latency, model, len(texts)),
+        )
+
+    def _request(self, url: str, payload: dict, parse) -> ChatResult | EmbedResult:
+        """Одна логика повторов для chat и embed: пауза, счётчики, текст итоговой ошибки."""
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "User-Agent": USER_AGENT,
             "x-opencode-session": self.session_id,
         }
-        payload = {"model": self.model, "messages": messages}
-        payload.update({k: v for k, v in params.items() if v is not None})
-
         self.stats["requests"] += 1
         errors: list[str] = []
         for attempt in range(1, self.retries + 2):
             try:
-                result = self._post(url, headers, payload)
+                result = self._post(url, headers, payload, parse)
             except LLMError as e:
                 if not e.retryable or attempt > self.retries:
                     self.stats["failed"] += 1
@@ -110,8 +138,8 @@ class LLMClient:
         base = self.backoff * 2 ** (attempt - 1)
         return min(base * random.uniform(0.75, 1.25), MAX_DELAY)
 
-    def _post(self, url: str, headers: dict, payload: dict) -> ChatResult:
-        """Одна попытка запроса."""
+    def _post(self, url: str, headers: dict, payload: dict, parse):
+        """Одна попытка запроса: HTTP, ошибки и разбор ответа своим парсером."""
         start = time.perf_counter()
         try:
             response = httpx.post(url, headers=headers, json=payload, timeout=self.timeout)
@@ -126,10 +154,14 @@ class LLMClient:
         if not response.is_success:
             detail = _server_detail(response)
             code = response.status_code
-            raise LLMError(self._http_error(response), status=code, detail=detail,
+            raise LLMError(self._http_error(response, payload.get("model")), status=code, detail=detail,
                            retryable=(code in RETRY_STATUSES or code >= 500) and not is_context_overflow(detail),
                            retry_after=_retry_after(response))
 
+        return parse(response, latency)
+
+    def _parse_chat(self, response: httpx.Response, latency: float) -> ChatResult:
+        """Ответ chat/completions: текст, usage, поля провайдера."""
         try:
             data = response.json()
             choice = data["choices"][0]
@@ -152,9 +184,25 @@ class LLMClient:
             extra=_extra(data, response.headers),
         )
 
-    def _http_error(self, response: httpx.Response) -> str:
+    @staticmethod
+    def _parse_embed(response: httpx.Response, latency: float, model: str, count: int) -> EmbedResult:
+        """Ответ embeddings: векторы в порядке запроса, даже если сервер вернул их не по порядку."""
+        try:
+            data = response.json()
+            rows = sorted(data["data"], key=lambda row: row.get("index", 0))
+            vectors = [row["embedding"] for row in rows]
+        except (ValueError, KeyError, IndexError, TypeError):
+            raise LLMError(f"неожиданный ответ сервера: {response.text[:200]!r}")
+        if len(vectors) != count:
+            raise LLMError(f"сервер вернул {len(vectors)} векторов вместо {count}.")
+        return EmbedResult(vectors=vectors, model=data.get("model") or model,
+                           usage=data.get("usage") or {}, latency=latency)
+
+    def _http_error(self, response: httpx.Response, model: str | None = None) -> str:
+        """Текст ошибки; model — модель запроса (у chat и embed она может различаться)."""
         code = response.status_code
         detail = _server_detail(response)
+        model = model or self.model
         if code in (400, 413, 422) and is_context_overflow(detail):
             message = "запрос не помещается в контекстное окно модели (слишком длинная история или сообщение)."
         elif code == 413:
@@ -162,9 +210,9 @@ class LLMClient:
         elif code in (401, 403):
             message = "ключ не принят. Проверьте OPENCODE_API_KEY в .env."
         elif code == 400:
-            message = f"запрос отклонён. Часто причина — модель «{self.model}» недоступна для вашего аккаунта."
+            message = f"запрос отклонён. Часто причина — модель «{model}» недоступна для вашего аккаунта."
         elif code == 404:
-            message = f"не найдено: проверьте модель «{self.model}» и LLM_BASE_URL."
+            message = f"не найдено: проверьте модель «{model}» и LLM_BASE_URL."
         elif code == 429:
             message = "превышен лимит запросов. Подождите и повторите."
         elif code >= 500:

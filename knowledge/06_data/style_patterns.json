@@ -1,0 +1,96 @@
+{
+  "version": "1.0",
+  "updated": "2026-11-26",
+  "source": "Patterns derived from books 1-14; no verbatim text.",
+  "voice": {
+    "person": "first",
+    "tense_action": "present",
+    "tense_calm": "past/conditional",
+    "interiority": "high",
+    "paragraph_length": "short (1-4 sentences)",
+    "chapter_endings": ["cliffhanger", "question", "decision"]
+  },
+  "tone": {
+    "mix": "70% pragmatism, 20% pain, 10% warmth",
+    "humor": "dry, dark, situational",
+    "pathos": "restrained; shown through action",
+    "violence": "tactile, costly",
+    "romance": "slow, complicated, not a reward"
+  },
+  "syntax": {
+    "prefer": ["short sentences", "concrete verbs", "sensory detail", "internal calculation"],
+    "avoid": ["long subordinate clauses", "purple prose", "modern slang", "info-dumps"],
+    "rhythm": "action → thought → sensory → decision"
+  },
+  "lexicon": {
+    "core": ["Возвышение", "средоточие", "меридианы", "узлы", "звезда", "Указ", "Небо", "шэн", "старший", "собрат", "господин"],
+    "insults": ["дарс", "тварь", "сволочь", "мясник"],
+    "status": ["старший", "младший", "собрат", "господин", "шаул", "эрий", "керос", "реол"],
+    "avoid": ["мана", "левелап", "скилл", "кринж", "рофл", "эльф"]
+  },
+  "dialogue": {
+    "pattern": "status → offer/threat → test → concession",
+    "markers": ["поклон", "кулак в ладонь", "пауза", "отведённый взгляд", "прошу простить"],
+    "rule": "each line changes the balance",
+    "avoid": "long speeches; explaining the plan"
+  },
+  "fight": {
+    "structure": ["threat", "assessment", "first action", "cost", "turn", "outcome", "aftermath"],
+    "focus": ["tactics", "terrain", "resources", "injuries", "fear"],
+    "techniques": "name + visible effect + cost + limitation",
+    "avoid": ["HP bloat", "invincible protagonist", "no consequences"]
+  },
+  "description": {
+    "senses": ["heat", "cold", "dust", "blood", "tea", "stone", "wind"],
+    "density": "2-3 details per scene",
+    "motifs": ["sand", "water", "tea", "scars", "sky", "music", "money"],
+    "avoid": "cataloguing everything"
+  },
+  "annotation": {
+    "person": "second",
+    "structure": ["stake", "obstacle", "question", "promise"],
+    "example_original": "Ты хотел вытащить семью из песка. Ты получил силу, которая может это сделать. Но сила не спрашивает, чего ты хочешь. Она спрашивает, чем ты готов заплатить."
+  },
+  "do": [
+    "Give every victory a cost.",
+    "Use short paragraphs.",
+    "Let the hero calculate.",
+    "Show status in dialogue.",
+    "Include mundane details.",
+    "Use dark humor sparingly.",
+    "Anchor in family/debt.",
+    "Make the sky a witness."
+  ],
+  "dont": [
+    "Copy book text.",
+    "Write long speeches.",
+    "Make the hero invincible.",
+    "Use modern slang in lore.",
+    "Turn Ukazy into a button.",
+    "Make all NPCs villains.",
+    "End with 'you win, all good'.",
+    "Use generic golden core/tribulation."
+  ],
+  "pastiche_examples": [
+    {
+      "label": "road",
+      "text": "Дорога была длинной. Песок забивался в сапоги, вода кончалась к полудню, а к вечеру мы видели первые крыши. Я считал не шаги, а дни. Дни — дешевле."
+    },
+    {
+      "label": "bargain",
+      "text": "— Ты хочешь, чтобы я убил его.\n— Я хочу, чтобы он перестал мешать.\n— Это разные вещи.\n— Для тебя — да. Для меня — нет.\nЯ посмотрел на его руки. Чистые. Он не собирался пачкаться сам."
+    },
+    {
+      "label": "fight",
+      "text": "Он ударил первым. Я ждал. Меч прошёл рядом с ухом, воздух хлопнул по щеке. Я шагнул внутрь, поймал его запястье и почувствовал, как под кожей дёргается жила. Один рывок — и он закричал. Не от боли. От неожиданности."
+    },
+    {
+      "label": "ukaz",
+      "text": "Печать вспыхнула над его головой. Он дёрнулся, схватился за грудь, но было поздно. Символ Верности горел ровно, как свеча в безветренной комнате. Я отвернулся. Мне не нравилось, как легко это получилось."
+    },
+    {
+      "label": "heaven",
+      "text": "Я поднял глаза. Небо было пустым. Ни знамения, ни грома, ни света. Только бесконечная синь, которая видела всё и не собиралась вмешиваться. «Что ж, — подумал я. — Смотри»."
+    }
+  ]
+}

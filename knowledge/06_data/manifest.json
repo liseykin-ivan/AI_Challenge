@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "updated": "2026-11-26",
+  "root": ".",
+  "files": [
+    {"path": "README.md", "purpose": "Главный вход, карта файлов, уровни канона", "audience": ["human", "agent"], "canon_level": "B"},
+    {"path": "00_AGENT_QUICKSTART.md", "purpose": "Сжатая ориентация для агента", "audience": ["agent"], "canon_level": "B"},
+    {"path": "VERIFICATION.md", "purpose": "Проверка канона по FB2 1-21, исправления", "audience": ["editor", "agent"], "canon_level": "A/B"},
+    {"path": "SOURCES.md", "purpose": "Источники и надёжность", "audience": ["editor", "agent"], "canon_level": "meta"},
+    {"path": "CHANGELOG.md", "purpose": "История версий", "audience": ["human", "agent"], "canon_level": "meta"},
+
+    {"path": "01_genre/01_genre_core.md", "purpose": "Жанровое ядро: уся/сянься/сюаньхуань", "audience": ["writer", "agent"], "canon_level": "B"},
+    {"path": "01_genre/02_wuxia.md", "purpose": "Уся: цзянху, кодекс, архетипы", "audience": ["writer", "agent"], "canon_level": "B"},
+    {"path": "01_genre/03_xianxia_cultivation.md", "purpose": "Сянься: культивация, реалмы, ресурсы", "audience": ["writer", "agent"], "canon_level": "B"},
+    {"path": "01_genre/04_tropes_and_patterns.md", "purpose": "Тропы, паттерны, анти-паттерны", "audience": ["writer", "agent"], "canon_level": "B/C"},
+
+    {"path": "02_put_ignatov/00_one_page_canon.md", "purpose": "Одна страница канона для стола", "audience": ["gm", "agent"], "canon_level": "A/B"},
+    {"path": "02_put_ignatov/01_canon_bible.md", "purpose": "Главный канон-свод «Пути»", "audience": ["all"], "canon_level": "A/B"},
+    {"path": "02_put_ignatov/02_world_and_history.md", "purpose": "История, Пояса, Империя, экономика", "audience": ["writer", "agent"], "canon_level": "A/B"},
+    {"path": "02_put_ignatov/03_cultivation_and_ukazy.md", "purpose": "Возвышение, Указы, Сердца, Небо", "audience": ["designer", "agent"], "canon_level": "A/B"},
+    {"path": "02_put_ignatov/04_factions_and_geography.md", "purpose": "Фракции и локации", "audience": ["writer", "agent"], "canon_level": "A/B"},
+    {"path": "02_put_ignatov/05_characters.md", "purpose": "Персонажи и роли", "audience": ["writer", "agent"], "canon_level": "A/B"},
+    {"path": "02_put_ignatov/06_book_cycle_map.md", "purpose": "22 книги, арки, игровые элементы", "audience": ["writer", "agent"], "canon_level": "A/B"},
+    {"path": "02_put_ignatov/07_style_guide.md", "purpose": "Стиль, тон, бой, диалог, пастиш", "audience": ["writer", "agent"], "canon_level": "B/C"},
+    {"path": "02_put_ignatov/08_adaptation_notes.md", "purpose": "Что сохранять/менять, три уровня канона", "audience": ["producer", "agent"], "canon_level": "B/C/D"},
+
+    {"path": "03_game_design/01_ttrpg_design.md", "purpose": "Каркас НРИ", "audience": ["designer", "gm"], "canon_level": "B/C"},
+    {"path": "03_game_design/02_progression_and_economy.md", "purpose": "Кривые, экономика, баланс", "audience": ["designer"], "canon_level": "B/C"},
+    {"path": "03_game_design/03_encounter_and_scenario_design.md", "purpose": "Энкаунтеры и сет-писы", "audience": ["gm", "designer"], "canon_level": "B/C"},
+    {"path": "03_game_design/04_faction_and_base_play.md", "purpose": "Фракции и база", "audience": ["designer", "gm"], "canon_level": "B/C"},
+    {"path": "03_game_design/05_text_rpg_and_sim_design.md", "purpose": "Текстовые РПГ и симуляторы", "audience": ["designer", "engineer"], "canon_level": "B/C"},
+    {"path": "03_game_design/06_state_schema.md", "purpose": "Схема состояния и сохранений", "audience": ["engineer", "agent"], "canon_level": "C"},
+
+    {"path": "04_agents/01_agent_quickstart.md", "purpose": "Роли, правила, маршрутизация", "audience": ["agent"], "canon_level": "B"},
+    {"path": "04_agents/02_prompt_templates.md", "purpose": "15 готовых промптов", "audience": ["agent"], "canon_level": "B"},
+    {"path": "04_agents/03_task_recipes.md", "purpose": "Пошаговые рецепты", "audience": ["agent"], "canon_level": "B"},
+    {"path": "04_agents/04_output_contracts.md", "purpose": "Контракты вывода", "audience": ["agent", "engineer"], "canon_level": "B"},
+    {"path": "04_agents/05_quality_checklist.md", "purpose": "Чек-лист качества", "audience": ["agent", "editor"], "canon_level": "B"},
+
+    {"path": "05_examples/01_ttrpg_oneshot.md", "purpose": "Ваншот «Пепел над Арройо»", "audience": ["gm"], "canon_level": "B"},
+    {"path": "05_examples/02_text_rpg_arc.md", "purpose": "Арка «Долг лекаря»", "audience": ["designer", "agent"], "canon_level": "B"},
+    {"path": "05_examples/03_simulator_campaign.md", "purpose": "Симулятор «Сломанный Клинок»", "audience": ["designer", "agent"], "canon_level": "B/D"},
+
+    {"path": "07_playable/README.md", "purpose": "Игра «Путь Звёзд: Три Искры»: обзор и быстрый старт", "audience": ["family", "gm"], "canon_level": "C/D"},
+    {"path": "07_playable/01_rules.md", "purpose": "Правила кооперативной игры 2–3 игрока, 15–30 минут", "audience": ["family", "gm"], "canon_level": "C/D"},
+    {"path": "07_playable/02_map_and_print.md", "purpose": "Карта, Root-конверсия, печать, промпт", "audience": ["family", "print"], "canon_level": "C/D"},
+    {"path": "07_playable/03_cards_and_tokens.md", "purpose": "Карточки, фишки, печатный лист", "audience": ["family"], "canon_level": "C/D"},
+    {"path": "07_playable/04_example_and_tips.md", "purpose": "Пример раунда и советы взрослому", "audience": ["family", "gm"], "canon_level": "C/D"},
+    {"path": "07_playable/map_path_of_stars.html", "purpose": "Оригинальная карта для печати/PDF", "audience": ["family", "print"], "canon_level": "D"},
+    {"path": "07_playable/map_path_of_stars.svg", "purpose": "Оригинальная карта (вектор)", "audience": ["family", "print"], "canon_level": "D"},
+    {"path": "07_playable/cards_and_tokens.html", "purpose": "Печатный лист карточек и фишек", "audience": ["family", "print"], "canon_level": "D"},
+    {"path": "07_playable/map_prompt.md", "purpose": "Промпт для агента-генератора карты", "audience": ["agent"], "canon_level": "D"},
+
+    {"path": "06_data/glossary.json", "purpose": "107 терминов", "audience": ["agent", "engineer"], "canon_level": "A/B"},
+    {"path": "06_data/realms.json", "purpose": "Лестницы Возвышения и Стражей", "audience": ["agent", "engineer"], "canon_level": "A/B"},
+    {"path": "06_data/archetypes.json", "purpose": "16 архетипов", "audience": ["agent"], "canon_level": "B"},
+    {"path": "06_data/factions.json", "purpose": "18 фракций", "audience": ["agent"], "canon_level": "A/D"},
+    {"path": "06_data/scenario_seeds.json", "purpose": "35 завязок", "audience": ["agent"], "canon_level": "A/B"},
+    {"path": "06_data/random_tables.json", "purpose": "Таблицы имён/техник/трав/зверей/слухов", "audience": ["gm", "agent"], "canon_level": "B/D"},
+    {"path": "06_data/books.json", "purpose": "22 книги и арки", "audience": ["agent"], "canon_level": "A/B"},
+    {"path": "06_data/style_patterns.json", "purpose": "Паттерны стиля", "audience": ["agent"], "canon_level": "B/C"},
+    {"path": "06_data/state.schema.json", "purpose": "JSON Schema состояния", "audience": ["engineer"], "canon_level": "C"}
+  ],
+  "quick_context": [
+    "00_AGENT_QUICKSTART.md",
+    "02_put_ignatov/01_canon_bible.md",
+    "03_game_design/03_encounter_and_scenario_design.md",
+    "04_agents/02_prompt_templates.md",
+    "04_agents/04_output_contracts.md"
+  ]
+}

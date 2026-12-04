@@ -1,0 +1,377 @@
+{
+  "stamp": "20261204_174811",
+  "created_at": "2026-12-04T17:51:10",
+  "embed_model": "qwen3-embedding-8b",
+  "dims": 1024,
+  "batch": 32,
+  "price_per_mtok": 0.01,
+  "question": "Что такое Павильон Тысячи Свитков?",
+  "corpus": {
+    "documents": 57,
+    "chars": 387913,
+    "pages": 216,
+    "kinds": {
+      "json": 9,
+      "md": 48
+    },
+    "by_collection": {
+      "world": {
+        "title": "мир Девяти Рек",
+        "docs": 16,
+        "chars": 6807,
+        "chunks": {
+          "fixed": 16,
+          "structure": 16
+        }
+      },
+      "genre": {
+        "title": "жанр уся/сянься",
+        "docs": 4,
+        "chars": 39149,
+        "chunks": {
+          "fixed": 61,
+          "structure": 50
+        }
+      },
+      "put": {
+        "title": "канон «Пути»",
+        "docs": 9,
+        "chars": 124136,
+        "chunks": {
+          "fixed": 195,
+          "structure": 156
+        }
+      },
+      "design": {
+        "title": "игровой дизайн",
+        "docs": 9,
+        "chars": 79702,
+        "chunks": {
+          "fixed": 125,
+          "structure": 125
+        }
+      },
+      "data": {
+        "title": "JSON-данные",
+        "docs": 9,
+        "chars": 71649,
+        "chunks": {
+          "fixed": 114,
+          "structure": 303
+        }
+      },
+      "play": {
+        "title": "настольная игра",
+        "docs": 5,
+        "chars": 27551,
+        "chunks": {
+          "fixed": 44,
+          "structure": 37
+        }
+      },
+      "meta": {
+        "title": "мета и сверка",
+        "docs": 5,
+        "chars": 38919,
+        "chunks": {
+          "fixed": 63,
+          "structure": 43
+        }
+      }
+    },
+    "composition": "README и статьи — Markdown, игровые данные — JSON (эквивалент кода: глоссарий, ступени, фракции, таблицы), PDF нет",
+    "excluded": [
+      "knowledge/04_agents/",
+      "knowledge/06_data/manifest.json",
+      "knowledge/07_playable/map_prompt.md"
+    ],
+    "books_indexed": false
+  },
+  "chunking": {
+    "fixed": {
+      "strategy": "fixed",
+      "n_docs": 57,
+      "n_chunks": 618,
+      "total_chars": 387913,
+      "mean": 767.4417475728155,
+      "min": 201,
+      "median": 795.0,
+      "p90": 799,
+      "max": 802,
+      "short_200": 0,
+      "short_200_share": 0.0,
+      "long_1500": 0,
+      "long_1500_share": 0.0,
+      "breaks": {
+        "sentence": 352,
+        "list": 302,
+        "table": 184,
+        "code": 51,
+        "json": 114,
+        "heading": 26
+      },
+      "no_context": 80,
+      "by_collection": {
+        "world": {
+          "docs": 16,
+          "chunks": 16,
+          "chars": 6807
+        },
+        "meta": {
+          "docs": 5,
+          "chunks": 63,
+          "chars": 47987
+        },
+        "genre": {
+          "docs": 4,
+          "chunks": 61,
+          "chars": 47902
+        },
+        "put": {
+          "docs": 9,
+          "chunks": 195,
+          "chars": 152717
+        },
+        "design": {
+          "docs": 9,
+          "chunks": 125,
+          "chars": 97543
+        },
+        "data": {
+          "docs": 9,
+          "chunks": 114,
+          "chars": 87807
+        },
+        "play": {
+          "docs": 5,
+          "chunks": 44,
+          "chars": 33516
+        }
+      }
+    },
+    "structure": {
+      "strategy": "structure",
+      "n_docs": 57,
+      "n_chunks": 730,
+      "total_chars": 387913,
+      "mean": 574.158904109589,
+      "min": 41,
+      "median": 438.0,
+      "p90": 1251,
+      "max": 3878,
+      "short_200": 159,
+      "short_200_share": 0.21780821917808219,
+      "long_1500": 5,
+      "long_1500_share": 0.00684931506849315,
+      "breaks": {
+        "sentence": 0,
+        "list": 0,
+        "table": 0,
+        "code": 0,
+        "json": 0,
+        "heading": 0
+      },
+      "no_context": 0,
+      "by_collection": {
+        "world": {
+          "docs": 16,
+          "chunks": 16,
+          "chars": 7097
+        },
+        "meta": {
+          "docs": 5,
+          "chunks": 43,
+          "chars": 41492
+        },
+        "genre": {
+          "docs": 4,
+          "chunks": 50,
+          "chars": 41969
+        },
+        "put": {
+          "docs": 9,
+          "chunks": 156,
+          "chars": 133059
+        },
+        "design": {
+          "docs": 9,
+          "chunks": 125,
+          "chars": 84466
+        },
+        "data": {
+          "docs": 9,
+          "chunks": 303,
+          "chars": 82038
+        },
+        "play": {
+          "docs": 5,
+          "chunks": 37,
+          "chars": 29015
+        }
+      }
+    }
+  },
+  "examples": {
+    "breaks": [
+      {
+        "chunk_id": "fixed:00_AGENT_QUICKSTART:0012",
+        "kinds": [
+          "code"
+        ],
+        "boundary": "в конце",
+        "quote": "…ен иметь: долг/ставку, выбор с ценой, фракционное давление, минимум один «человеческий» момент и последствия, которые ⟦граница⟧ вернутся. 4. Сила в этом мире видна, но стоит ресурсов, времени, крови или обязательств. 5. Не отменяй волю игрока; Ука…"
+      },
+      {
+        "chunk_id": "fixed:01_genre/01_genre_core:0000",
+        "kinds": [
+          "table"
+        ],
+        "boundary": "в конце",
+        "quote": "…, бессмертные. Эти ощущения и есть **жанровый контракт**. Ниже — его устройство. --- ## 2. Четыре термина | Термин | ⟦граница⟧ Буквально | Суть | Потолок силы | |---|---|---|---| | **Уся** (武俠) | «боевые герои» | Боевые искусства в человеческом м…"
+      },
+      {
+        "chunk_id": "fixed:01_genre/02_wuxia:0001",
+        "kinds": [
+          "sentence"
+        ],
+        "boundary": "в начале",
+        "quote": "…я — не «кто сильнее?», а **«что ты готов сделать ради своего кодекса?»**. --- ## 2. Цзянху и улинь **Цзянху** («реки ⟦граница⟧ и озёра») — параллельное общество вне официальной иерархии: бойцы, бандиты, торговцы, куртизанки, нищие, актёры, контраб…"
+      }
+    ],
+    "no_context": [
+      {
+        "chunk_id": "fixed:00_AGENT_QUICKSTART:0002",
+        "section": "1. Десять фактов канона «Пути»",
+        "source": "knowledge/00_AGENT_QUICKSTART.md",
+        "quote": "«отбросы». **Первый** — нормальные леса, города, школы. **Второй** — фракции и турниры. **Третий** — столичный. **Четвёртый** — основная ветвь Ордена Небесного Меча. **Пятый** — преддверие Империи. **Шестой** — самый большой, номинально имперский, фактически под контролем Альянса; здесь Поле Битвы…"
+      },
+      {
+        "chunk_id": "fixed:01_genre/01_genre_core:0002",
+        "section": "2. Четыре термина",
+        "source": "knowledge/01_genre/01_genre_core.md",
+        "quote": "| «совершенствование» | Процесс накопления и очищения энергии, ведущий к силе и долголетию | Зависит от мира | В русскоязычной среде «сянься» и «уся» часто используют как синонимы «китайского фэнтези», а «культивация» — как название поджанра про прокачку. Для сценариста полезно различать: - **Уся**…"
+      },
+      {
+        "chunk_id": "fixed:01_genre/03_xianxia_cultivation:0001",
+        "section": "2. Космология: во что верит мир",
+        "source": "knowledge/01_genre/03_xianxia_cultivation.md",
+        "quote": "верит мир | Понятие | Смысл | Игровое применение | |---|---|---| | **Дао** (道) | Путь, принцип, источник всего | Мировоззрение, техники, ограничения | | **Небо** (天) | Космический порядок, свидетель, иногда судья | Случайности, испытания, трибуляции | | **Инь-ян** (陰陽) | Двойственность и взаимодопо…"
+      }
+    ]
+  },
+  "longest_structure": {
+    "chunk_id": "structure:03_game_design/06_state_schema:0001",
+    "kind": "mixed",
+    "chars": 3878
+  },
+  "indexes": {
+    "fixed": {
+      "meta": {
+        "strategy": "fixed",
+        "params": {
+          "size": 800,
+          "overlap": 150
+        },
+        "embed_model": "qwen3-embedding-8b",
+        "dims": 1024,
+        "corpus_sha": "88458165c9bd9519",
+        "built_at": "2026-12-04T17:50:19",
+        "n_chunks": 618
+      },
+      "path": "C:\\Users\\user\\Desktop\\AI_Projects\\AI_Challenge\\memory\\rag\\index_fixed.sqlite",
+      "size_bytes": 4067328,
+      "embed_time": 128.0277545000008,
+      "build_time": 0.07762450000154786,
+      "tokens": 198707,
+      "cached": 0,
+      "texts": 618,
+      "requests": 20,
+      "renormalized": 0,
+      "cost": 0.00198707
+    },
+    "structure": {
+      "meta": {
+        "strategy": "structure",
+        "params": {
+          "min_chars": 650,
+          "max_chars": 1500
+        },
+        "embed_model": "qwen3-embedding-8b",
+        "dims": 1024,
+        "corpus_sha": "88458165c9bd9519",
+        "built_at": "2026-12-04T17:51:09",
+        "n_chunks": 730
+      },
+      "path": "C:\\Users\\user\\Desktop\\AI_Projects\\AI_Challenge\\memory\\rag\\index_structure.sqlite",
+      "size_bytes": 4493312,
+      "embed_time": 50.199894700001096,
+      "build_time": 0.08624290000079782,
+      "tokens": 177150,
+      "cached": 0,
+      "texts": 730,
+      "requests": 23,
+      "renormalized": 0,
+      "cost": 0.0017715
+    }
+  },
+  "top3": {
+    "fixed": [
+      {
+        "rank": 1,
+        "score": 0.6997,
+        "chunk_id": "fixed:archive/pavilion:0000",
+        "source": "archive/pavilion.md",
+        "section": "Павильон Тысячи Свитков",
+        "snippet": "# Павильон Тысячи Свитков Павильон Тысячи Свитков — библиотека праведных школ в Павильоне над Рекой Туманов. Здесь хранят трактаты, карты дорог, копии летописей Девяти Рек и переп…"
+      },
+      {
+        "rank": 2,
+        "score": 0.5527,
+        "chunk_id": "fixed:06_data/glossary:0022",
+        "source": "knowledge/06_data/glossary.json",
+        "section": "entries › istok",
+        "snippet": "avoid: — id: stone_labyrinth ru: Каменный Лабиринт zh: — definition: Испытание/данжен; Ключ. canon_level: A game_use: Данжен. avoid: — id: key ru: Ключ zh: — definition: Артефакт…"
+      },
+      {
+        "rank": 3,
+        "score": 0.5113,
+        "chunk_id": "fixed:06_data/scenario_seeds:0002",
+        "source": "knowledge/06_data/scenario_seeds.json",
+        "section": "seeds › seed_frost_beast",
+        "snippet": "clocks: Метель 4; Зверь 6 tone: survival canon_level: B id: seed_thousand_floors title: Этаж, которого не было frame: данжен tier: Мастер 1-4 hook: В Городе Тысячи Этажей открылся…"
+      }
+    ],
+    "structure": [
+      {
+        "rank": 1,
+        "score": 0.6948,
+        "chunk_id": "structure:archive/pavilion:0000",
+        "source": "archive/pavilion.md",
+        "section": "Павильон Тысячи Свитков",
+        "snippet": "Павильон Тысячи Свитков # Павильон Тысячи Свитков Павильон Тысячи Свитков — библиотека праведных школ в Павильоне над Рекой Туманов. Здесь хранят трактаты, карты дорог, копии лето…"
+      },
+      {
+        "rank": 2,
+        "score": 0.5533,
+        "chunk_id": "structure:02_put_ignatov/04_factions_and_geography:0014",
+        "source": "knowledge/02_put_ignatov/04_factions_and_geography.md",
+        "section": "3. География: регионы › 3.5. Город Тысячи Этажей",
+        "snippet": "Фракции и география «Пути» › 3. География: регионы › 3.5. Город Тысячи Этажей ### 3.5. Город Тысячи Этажей - `[A]` Город Древних; многоэтажные руины; ловушки; сокровища; миражи. -…"
+      },
+      {
+        "rank": 3,
+        "score": 0.5371,
+        "chunk_id": "structure:06_data/scenario_seeds:0004",
+        "source": "knowledge/06_data/scenario_seeds.json",
+        "section": "seeds › seed_thousand_floors",
+        "snippet": "scenario_seeds › seeds › seed_thousand_floors id: seed_thousand_floors title: Этаж, которого не было frame: данжен tier: Мастер 1-4 hook: В Городе Тысячи Этажей открылся новый эта…"
+      }
+    ]
+  },
+  "checks": [],
+  "timing": {
+    "total": 179.46262879999995,
+    "embed": 178.2276492000019,
+    "build": 0.16386740000234568
+  }
+}

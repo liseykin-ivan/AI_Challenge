@@ -1,0 +1,251 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.local/xianxia/state.schema.json",
+  "title": "Xianxia Text RPG GameState",
+  "type": "object",
+  "required": ["version", "meta", "player", "world", "entities", "clocks", "quests", "memory"],
+  "properties": {
+    "version": {"type": "string", "const": "1.0"},
+    "meta": {"$ref": "#/definitions/Meta"},
+    "player": {"$ref": "#/definitions/Player"},
+    "world": {"$ref": "#/definitions/World"},
+    "entities": {"$ref": "#/definitions/Entities"},
+    "clocks": {"type": "array", "items": {"$ref": "#/definitions/Clock"}},
+    "quests": {"type": "array", "items": {"$ref": "#/definitions/Quest"}},
+    "memory": {"$ref": "#/definitions/Memory"},
+    "log": {"type": "array", "items": {"$ref": "#/definitions/LogEntry"}}
+  },
+  "definitions": {
+    "Meta": {
+      "type": "object",
+      "required": ["saveId", "turn", "chapter", "canonMode", "tone"],
+      "properties": {
+        "saveId": {"type": "string"},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"},
+        "turn": {"type": "integer", "minimum": 0},
+        "chapter": {"type": "string"},
+        "canonMode": {"type": "string", "enum": ["strict", "compatible", "inspired"]},
+        "tone": {"type": "string", "enum": ["grim", "heroic", "ironic", "tragic"]}
+      }
+    },
+    "Player": {
+      "type": "object",
+      "required": ["id", "name", "realm", "stars", "attributes", "resources", "face", "reputation"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "age": {"type": "integer", "minimum": 0},
+        "origin": {"type": "string"},
+        "realm": {
+          "type": "string",
+          "enum": ["Закалка", "Воин Развития Духа", "Мастер Духовной Силы", "Предводитель Воинов", "Властелин Духа", "Повелитель Стихии", "Небесный Воин"]
+        },
+        "stars": {"type": "integer", "minimum": 0, "maximum": 10},
+        "attributes": {"$ref": "#/definitions/Attributes"},
+        "resources": {"$ref": "#/definitions/Resources"},
+        "techniques": {"type": "array", "items": {"$ref": "#/definitions/Technique"}},
+        "inventory": {"type": "array", "items": {"$ref": "#/definitions/Item"}},
+        "titles": {"type": "array", "items": {"type": "string"}},
+        "conditions": {"type": "array", "items": {"$ref": "#/definitions/Condition"}},
+        "debts": {"type": "array", "items": {"$ref": "#/definitions/Debt"}},
+        "relationships": {"type": "object", "additionalProperties": {"type": "integer", "minimum": -5, "maximum": 5}},
+        "face": {"type": "integer", "minimum": 0, "maximum": 10},
+        "reputation": {"type": "integer", "minimum": -5, "maximum": 5},
+        "flags": {"type": "object", "additionalProperties": {"type": ["boolean", "number", "string"]}}
+      }
+    },
+    "Attributes": {
+      "type": "object",
+      "required": ["body", "spirit", "will", "insight", "presence"],
+      "properties": {
+        "body": {"type": "integer", "minimum": 0, "maximum": 10},
+        "spirit": {"type": "integer", "minimum": 0, "maximum": 10},
+        "will": {"type": "integer", "minimum": 0, "maximum": 10},
+        "insight": {"type": "integer", "minimum": 0, "maximum": 10},
+        "presence": {"type": "integer", "minimum": 0, "maximum": 10}
+      }
+    },
+    "Resources": {
+      "type": "object",
+      "required": ["hp", "hpMax", "qi", "qiMax", "spirit", "spiritMax", "money", "spiritStones"],
+      "properties": {
+        "hp": {"type": "integer", "minimum": 0},
+        "hpMax": {"type": "integer", "minimum": 1},
+        "qi": {"type": "integer", "minimum": 0},
+        "qiMax": {"type": "integer", "minimum": 0},
+        "spirit": {"type": "integer", "minimum": 0},
+        "spiritMax": {"type": "integer", "minimum": 0},
+        "money": {"type": "number", "minimum": 0},
+        "spiritStones": {"type": "integer", "minimum": 0}
+      }
+    },
+    "Technique": {
+      "type": "object",
+      "required": ["id", "name", "cost", "effect"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "cost": {"type": "string"},
+        "effect": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "cooldown": {"type": "integer", "minimum": 0}
+      }
+    },
+    "Item": {
+      "type": "object",
+      "required": ["id", "name", "qty"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "qty": {"type": "integer", "minimum": 0},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "description": {"type": "string"}
+      }
+    },
+    "Condition": {
+      "type": "object",
+      "required": ["id", "name", "effect", "duration"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "effect": {"type": "string"},
+        "duration": {"type": "string", "enum": ["scene", "day", "story", "permanent"]}
+      }
+    },
+    "Debt": {
+      "type": "object",
+      "required": ["id", "to", "amount", "description"],
+      "properties": {
+        "id": {"type": "string"},
+        "to": {"type": "string"},
+        "amount": {"type": "string"},
+        "description": {"type": "string"},
+        "due": {"type": "string"}
+      }
+    },
+    "World": {
+      "type": "object",
+      "required": ["locationId", "region", "belt", "time", "weather", "danger"],
+      "properties": {
+        "locationId": {"type": "string"},
+        "region": {"type": "string"},
+        "belt": {"type": "string", "enum": ["Нулевой", "Первый", "Второй", "Третий", "Четвёртый", "Пятый", "Империя", "Иное"]},
+        "time": {"type": "string"},
+        "weather": {"type": "string"},
+        "danger": {"type": "integer", "minimum": 0, "maximum": 10},
+        "factionControl": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 10}},
+        "rumors": {"type": "array", "items": {"type": "string"}},
+        "events": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "Entities": {
+      "type": "object",
+      "properties": {
+        "npcs": {"type": "object", "additionalProperties": {"$ref": "#/definitions/NPC"}},
+        "factions": {"type": "object", "additionalProperties": {"$ref": "#/definitions/Faction"}},
+        "locations": {"type": "object", "additionalProperties": {"$ref": "#/definitions/Location"}}
+      }
+    },
+    "NPC": {
+      "type": "object",
+      "required": ["id", "name", "role", "attitude"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "role": {"type": "string"},
+        "factionId": {"type": "string"},
+        "attitude": {"type": "integer", "minimum": -5, "maximum": 5},
+        "goals": {"type": "array", "items": {"type": "string"}},
+        "secrets": {"type": "array", "items": {"type": "string"}},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "statBlock": {"type": "string"}
+      }
+    },
+    "Faction": {
+      "type": "object",
+      "required": ["id", "name", "type", "stats"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "type": {"type": "string"},
+        "stats": {
+          "type": "object",
+          "required": ["power", "wealth", "influence", "cohesion", "secrets", "land", "talent"],
+          "properties": {
+            "power": {"type": "integer", "minimum": 1, "maximum": 10},
+            "wealth": {"type": "integer", "minimum": 1, "maximum": 10},
+            "influence": {"type": "integer", "minimum": 1, "maximum": 10},
+            "cohesion": {"type": "integer", "minimum": 1, "maximum": 10},
+            "secrets": {"type": "integer", "minimum": 1, "maximum": 10},
+            "land": {"type": "integer", "minimum": 1, "maximum": 10},
+            "talent": {"type": "integer", "minimum": 1, "maximum": 10}
+          }
+        },
+        "goals": {"type": "array", "items": {"type": "string"}},
+        "assets": {"type": "array", "items": {"type": "string"}},
+        "liabilities": {"type": "array", "items": {"type": "string"}},
+        "clocks": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "Location": {
+      "type": "object",
+      "required": ["id", "name", "region", "description"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "region": {"type": "string"},
+        "description": {"type": "string"},
+        "dangers": {"type": "array", "items": {"type": "string"}},
+        "hooks": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "Clock": {
+      "type": "object",
+      "required": ["id", "name", "segments", "filled", "trigger"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "segments": {"type": "integer", "enum": [4, 6, 8, 12]},
+        "filled": {"type": "integer", "minimum": 0},
+        "trigger": {"type": "string"},
+        "visible": {"type": "boolean"}
+      }
+    },
+    "Quest": {
+      "type": "object",
+      "required": ["id", "title", "status", "stakes"],
+      "properties": {
+        "id": {"type": "string"},
+        "title": {"type": "string"},
+        "status": {"type": "string", "enum": ["active", "done", "failed", "abandoned"]},
+        "stakes": {"type": "string"},
+        "objectives": {"type": "array", "items": {"type": "string"}},
+        "clocks": {"type": "array", "items": {"type": "string"}},
+        "rewards": {"type": "array", "items": {"type": "string"}},
+        "consequences": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "Memory": {
+      "type": "object",
+      "required": ["summary", "facts", "openThreads"],
+      "properties": {
+        "summary": {"type": "string"},
+        "facts": {"type": "array", "items": {"type": "string"}},
+        "openThreads": {"type": "array", "items": {"type": "string"}},
+        "recentTurns": {"type": "array", "items": {"$ref": "#/definitions/LogEntry"}}
+      }
+    },
+    "LogEntry": {
+      "type": "object",
+      "required": ["turn", "playerInput", "outcome", "summary"],
+      "properties": {
+        "turn": {"type": "integer", "minimum": 0},
+        "playerInput": {"type": "string"},
+        "outcome": {"type": "string", "enum": ["success", "partial", "failure", "crit"]},
+        "statePatch": {"type": "object"},
+        "summary": {"type": "string"}
+      }
+    }
+  }
+}

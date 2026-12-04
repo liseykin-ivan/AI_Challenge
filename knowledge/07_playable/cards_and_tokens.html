@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Путь Звёзд: Три Искры — карточки и фишки</title>
+<style>
+  @page { size: A4 portrait; margin: 8mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #e9e4d0; }
+  body { font-family: Georgia, "Times New Roman", serif; color: #2f3a2a; }
+  .toolbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+    padding: 10px 18px; background: #2f4a35; color: #f7f3e3; font-size: 15px;
+  }
+  .toolbar button {
+    font: inherit; padding: 8px 16px; border: 0; border-radius: 8px;
+    background: #f3d27a; color: #3b2a18; cursor: pointer;
+  }
+  .toolbar span { opacity: .92; }
+  .page {
+    width: 194mm; min-height: 281mm; margin: 8mm auto; padding: 0;
+    background: #fff; page-break-after: always; position: relative;
+  }
+  .page:last-child { page-break-after: auto; }
+  .page-title {
+    font-size: 5.2mm; letter-spacing: .3mm; color: #405c3d;
+    border-bottom: .6mm solid #b9a77a; padding-bottom: 2mm; margin: 0 0 4mm;
+  }
+  .grid-heroes {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5mm;
+  }
+  .card {
+    border: .7mm solid #405c3d; border-radius: 4mm;
+    padding: 4mm; background: #fbf7e8; position: relative;
+    break-inside: avoid;
+  }
+  .card::after {
+    content: ""; position: absolute; inset: 2mm; border: .3mm dashed #c9b88a;
+    border-radius: 3mm; pointer-events: none;
+  }
+  .hero-card { min-height: 128mm; }
+  .hero-icon {
+    width: 20mm; height: 20mm; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11mm; background: #e7efda; border: .6mm solid #8aa27a;
+    margin-bottom: 2mm;
+  }
+  .card h2 { font-size: 5.2mm; margin: 0 0 1.5mm; color: #2f4a35; }
+  .card h3 { font-size: 4.2mm; margin: 2.5mm 0 1mm; color: #5b3f28; }
+  .card p { font-size: 3.55mm; line-height: 1.38; margin: 1.2mm 0; }
+  .card .small { font-size: 3.1mm; color: #6b5a3e; }
+  .tag {
+    display: inline-block; padding: .8mm 2mm; border-radius: 2mm;
+    background: #efe3c2; font-size: 3.1mm; color: #5b3f28; margin: .6mm 0;
+  }
+  .tree-card { min-height: 128mm; text-align: center; background: #f4f7e8; }
+  .tree-card h2 { font-size: 6mm; margin-top: 2mm; }
+  .hearts { font-size: 12mm; letter-spacing: 2mm; line-height: 1.2; margin: 3mm 0; color: #c95a4a; }
+  .tree-note { font-size: 3.4mm; text-align: left; line-height: 1.4; }
+  .grid-events { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .event-card { min-height: 61mm; }
+  .event-card .num {
+    position: absolute; top: 2mm; right: 3mm; font-size: 3.2mm; color: #8a7f9b;
+  }
+  .event-card h2 { font-size: 4.4mm; }
+  .event-card p { font-size: 3.4mm; }
+  .event-icon { font-size: 7mm; margin-bottom: 1mm; }
+  .tokens { display: flex; flex-wrap: wrap; gap: 5mm; align-items: center; }
+  .token {
+    width: 30mm; height: 30mm; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 3mm; line-height: 1.1; text-align: center; border: .6mm dashed #8a7f9b; padding: 1.2mm;
+    background: #fff;
+  }
+  .token .big { font-size: 8mm; line-height: 1; margin-bottom: 1mm; }
+  .seed { background: #fbe7ad; border-color: #b8862b; }
+  .blight { background: #e6e1e8; border-color: #6b5f78; }
+  .heart { background: #f7d9d4; border-color: #a84b3f; }
+  .shadow { background: #ddd6e6; border-color: #5b5066; }
+  .round { background: #e7efda; border-color: #5f7a54; }
+  .token-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5mm; justify-items: center; }
+  .legend {
+    margin-top: 4mm; padding: 3mm; border: .4mm solid #b9a77a; border-radius: 3mm;
+    font-size: 3.2mm; line-height: 1.4; background: #fbf7e8;
+  }
+  .two-col { column-count: 2; column-gap: 7mm; }
+  .aid h2 { font-size: 4.6mm; margin: 0 0 1.5mm; color: #2f4a35; }
+  .aid h3 { font-size: 3.8mm; margin: 2.5mm 0 1mm; color: #5b3f28; }
+  .aid p, .aid li { font-size: 3.35mm; line-height: 1.4; margin: .8mm 0; }
+  .aid ul { margin: 0; padding-left: 5mm; }
+  .aid .flow {
+    background: #e7efda; border: .4mm solid #8aa27a; border-radius: 3mm;
+    padding: 2.5mm; font-size: 3.5mm; line-height: 1.45; margin: 2mm 0;
+  }
+  .cut-note { font-size: 2.9mm; color: #8a7f9b; text-align: center; margin-top: 2mm; }
+  @media print {
+    .toolbar { display: none !important; }
+    html, body { background: #fff; }
+    .page { margin: 0; width: auto; min-height: auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="window.print()">Печать / Сохранить в PDF</button>
+    <span>A4, портрет, 100%, поля 8 мм, картон 250–300 г/м². Разрезать по пунктирным линиям.</span>
+  </div>
+
+  <!-- PAGE 1: heroes + tree -->
+  <section class="page">
+    <h1 class="page-title">Путь Звёзд: Три Искры — герои и Древо</h1>
+    <div class="grid-heroes">
+      <article class="card hero-card">
+        <div class="hero-icon">🦊</div>
+        <h2>Сяо Лис, Путь Ветра</h2>
+        <p class="small">Мечта: увидеть Небесные горы.<br>Страх: заблудиться в тумане.</p>
+        <h3>Умение «Порыв ветра»</h3>
+        <p>Один раз за звёздный час передвиньтесь на <b>1 поляну</b> бесплатно.</p>
+        <p class="tag">Подсказка: бери Искра и возвращайся короткой дорогой.</p>
+      </article>
+
+      <article class="card hero-card">
+        <div class="hero-icon">🐰</div>
+        <h2>Юэ, Путь Трав</h2>
+        <p class="small">Мечта: вырастить Небесный лотос.<br>Страх: остаться одной.</p>
+        <h3>Умение «Дыхание трав»</h3>
+        <p>Один раз за звёздный час уберите <b>1 Увядание</b> с своей или соседней поляны бесплатно.</p>
+        <p class="tag">Подсказка: держись рядом с друзьями и очищай Искры.</p>
+      </article>
+
+      <article class="card hero-card">
+        <div class="hero-icon">🦉</div>
+        <h2>Сова, Путь Луны</h2>
+        <p class="small">Мечта: услышать шёпот Неба.<br>Страх: шум и суета.</p>
+        <h3>Умение «Лунный взгляд»</h3>
+        <p>Один раз за звёздный час, после открытия карты Шёпота Неба, уберите её под низ колоды и откройте новую. Первая карта не срабатывает.</p>
+        <p class="tag">Подсказка: если карта плохая — замени её.</p>
+      </article>
+
+      <article class="card tree-card">
+        <h2>Древо Неба</h2>
+        <div class="hearts">❤ ❤ ❤<br>❤ ❤ ❤</div>
+        <p class="tree-note"><b>3 Искры</b> на Древе = победа.<br><b>0 сердец</b> = поражение.</p>
+        <p class="tree-note">Увядания на Древе можно очищать действием «Очистить», если герой на Древе. На Древе максимум 3 Увядания; четвёртая — минус сердце.</p>
+        <p class="small">Если Увяданий больше нет — вместо новой Увядания уберите 1 сердце.</p>
+      </article>
+    </div>
+    <p class="cut-note">Разрезать по внешним линиям. Внутренний пунктир — рамка, не резать.</p>
+  </section>
+
+  <!-- PAGE 2: whispers -->
+  <section class="page">
+    <h1 class="page-title">Карты Шёпота Неба — 8 штук</h1>
+    <div class="grid-events">
+      <article class="card event-card"><span class="num">1</span><div class="event-icon">🌫️</div><h2>Туман</h2><p>Туман идёт на <b>1 поляну дальше</b> к Древу в этот звёздный час.</p></article>
+      <article class="card event-card"><span class="num">2</span><div class="event-icon">🍃</div><h2>Попутный ветер</h2><p>Каждый герой может <b>бесплатно пройти 1 поляну</b> прямо сейчас.</p></article>
+      <article class="card event-card"><span class="num">3</span><div class="event-icon">✨</div><h2>Добрый дух</h2><p>Уберите <b>1 Увядание</b> с любой поляны.</p></article>
+      <article class="card event-card"><span class="num">4</span><div class="event-icon">🪲</div><h2>Светлячки</h2><p>В этот звёздный час Искра можно взять, даже если на поляне есть Увядание (но не Туман).</p></article>
+      <article class="card event-card"><span class="num">5</span><div class="event-icon">🌱</div><h2>Корни шевелятся</h2><p>Положите <b>1 Увядание</b> на поляну, где стоит Туман.</p></article>
+      <article class="card event-card"><span class="num">6</span><div class="event-icon">🌙</div><h2>Тихий час</h2><p>Ничего не происходит. Лес отдыхает.</p></article>
+      <article class="card event-card"><span class="num">7</span><div class="event-icon">🌑</div><h2>Небо темнеет</h2><p>Положите <b>1 Увядание</b> на карточку Древа. Если там уже 3 Увядания — уберите 1 сердце.</p></article>
+      <article class="card event-card"><span class="num">8</span><div class="event-icon">🎁</div><h2>Дар Неба</h2><p>Уберите <b>1 Увядание</b> с Древа. Если Увяданий нет — верните 1 сердце (не больше 6).</p></article>
+    </div>
+    <p class="cut-note">Разрезать по пунктирным линиям. Сложить в колоду.</p>
+  </section>
+
+  <!-- PAGE 3: tokens -->
+  <section class="page">
+    <h1 class="page-title">Фишки — вырезать и играть</h1>
+    <h3 style="font-size:4mm;margin:0 0 2mm;color:#5b3f28;">Искры (3)</h3>
+    <div class="token-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="token seed"><span class="big">🌱</span>Искра</div>
+      <div class="token seed"><span class="big">🌱</span>Искра</div>
+      <div class="token seed"><span class="big">🌱</span>Искра</div>
+    </div>
+    <h3 style="font-size:4mm;margin:5mm 0 2mm;color:#5b3f28;">Увядания (8)</h3>
+    <div class="token-grid">
+      <div class="token blight"><span class="big">💧</span>Увядание</div>
+      <div class="token blight"><span class="big">💧</span>Увядание</div>
+      <div class="token blight"><span class="big">💧</span>Увядание</div>
+      <div class="token blight"><span class="big">💧</span>Увядание</div>
+      <div class="token blight"><span class="big">💧</span>Увядание</div>
+      <div class="token blight"><span class="big">💧</span>Увядание</div>
+      <div class="token blight"><span class="big">💧</span>Увядание</div>
+      <div class="token blight"><span class="big">💧</span>Увядание</div>
+    </div>
+    <h3 style="font-size:4mm;margin:5mm 0 2mm;color:#5b3f28;">Сердца Древа (6)</h3>
+    <div class="token-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="token heart"><span class="big">❤️</span>Сердце</div>
+      <div class="token heart"><span class="big">❤️</span>Сердце</div>
+      <div class="token heart"><span class="big">❤️</span>Сердце</div>
+      <div class="token heart"><span class="big">❤️</span>Сердце</div>
+      <div class="token heart"><span class="big">❤️</span>Сердце</div>
+      <div class="token heart"><span class="big">❤️</span>Сердце</div>
+    </div>
+    <h3 style="font-size:4mm;margin:5mm 0 2mm;color:#5b3f28;">Туман и звёздные часы</h3>
+    <div class="token-grid" style="grid-template-columns:repeat(4,1fr);">
+      <div class="token shadow"><span class="big">🌫️</span>Туман</div>
+      <div class="token round"><span class="big">1</span>час</div>
+      <div class="token round"><span class="big">2</span>час</div>
+      <div class="token round"><span class="big">3</span>час</div>
+      <div class="token round"><span class="big">4</span>час</div>
+      <div class="token round"><span class="big">5</span>час</div>
+      <div class="token round"><span class="big">6</span>час</div>
+    </div>
+    <div class="legend">
+      <b>Как использовать:</b> Искры — на поляны с листом. Увядания — по 1 на каждую поляну с Искрой и 1 на поляну Тумана. Сердца — на карточку Древа. Туман — на поляну с вихрем. Звёздные часы — по одному в конце звёздного часа.
+    </div>
+    <p class="cut-note">Круги резать по внешнему контуру. Если нет картона — наклейте на плотную бумагу.</p>
+  </section>
+
+  <!-- PAGE 4: player aid -->
+  <section class="page aid">
+    <h1 class="page-title">Памятка игрока</h1>
+    <div class="two-col">
+      <h2>Звёздный час</h2>
+      <div class="flow">
+        1. <b>Рассвет:</b> открой карту Шёпота Неба.<br>
+        2. <b>Герои:</b> каждый делает 2 действия (двое — по 3).<br>
+        3. <b>Туман:</b> идёт на 1 поляну к Древу и ставит Увядание.<br>
+        4. <b>Закат:</b> сдвинь звёздный час. Проверь победу/поражение.
+      </div>
+
+      <h2>Действия (2 за час; двое — 3)</h2>
+      <ul>
+        <li><b>🐾 Идти</b> — на соседнюю поляну.</li>
+        <li><b>🍂 Очистить</b> — убрать 1 Увядание у себя.</li>
+        <li><b>🌱 Взять Искру</b> — если нет Увядания и Тумана.</li>
+        <li><b>💨 Отогнать Туман</b> — Туман уходит на 2 поляны от Древа.</li>
+      </ul>
+      <p><b>🤝 Помочь</b> — бесплатно, 1 раз за ход: отдать Искра или убрать Увядание у друга на той же поляне.</p>
+
+      <h2>Особые умения</h2>
+      <ul>
+        <li><b>Сяо Лис:</b> +1 поляна бесплатно за звёздный час.</li>
+        <li><b>Юэ:</b> убрать 1 Увядание у себя/соседа за звёздный час.</li>
+        <li><b>Сова:</b> заменить карту Шёпота Неба за звёздный час.</li>
+      </ul>
+
+      <h2>Победа и поражение</h2>
+      <p><b>Победа:</b> 3 Искры на Древе. <b>Поражение:</b> 0 сердец или кончились звёздные часы (6 на двоих, 5 на троих).</p>
+
+      <h2>Важно</h2>
+      <ul>
+        <li>Искры общие; нельзя отбирать, можно отдавать.</li>
+        <li>На поляне максимум 2 Увядания; третья — на Древо.</li>
+        <li>Туман на Древе убирает 1 сердце в конце каждого звёздного часа.</li>
+        <li>Если Увяданий нет — вместо новой уберите 1 сердце.</li>
+      </ul>
+    </div>
+    <div class="legend">
+      <b>Совет взрослому:</b> читайте карты вслух, спрашивайте «что делает твой герой?», дайте ребёнку двигать Туман и считать сердца. Не играйте за него.
+    </div>
+  </section>
+</body>
+</html>
