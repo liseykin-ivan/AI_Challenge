@@ -1,11 +1,13 @@
-"""День 20. Оркестрация MCP: Мастер игры работает с пятью серверами через один реестр.
+"""День 20. Оркестрация MCP: Мастер игры работает с шестью серверами через один реестр.
 
-Мастер уся-РПГ из Дня 19 (`PipelineAgent`) получает инструменты сразу с пяти MCP-серверов. Между ними стоит
+Мастер уся-РПГ из Дня 19 (`PipelineAgent`) получает инструменты сразу с шести MCP-серверов. Между ними стоит
 `ServerHub` — реестр соединений и маршрутизатор:
 
     guild      — Зал заданий (День 17, свой): find_missions — доска заявок;
     chronicle  — Хроника Девяти Рек (День 18, свой): latest_report — сводка дозорного;
     archive    — Павильон Тысячи Свитков (День 19, свой): search, summarize, save_to_file — цепочка Дня 19;
+    library    — Библиотека Павильона (окно «Павильон в игре», свой, library_server.py): search_library — поиск
+                 по RAG-индексу блока Дней 21–25 с источниками;
     rumors     — Чайная Девяти Рек (День 20, свой, rumors_server.py): search — слухи; имя совпадает с Павильоном;
     sqlite     — Летопись Земель Девяти Рек (чужой: mcp-server-sqlite): read_query, list_tables, describe_table.
 
@@ -21,18 +23,20 @@
 `OrchestraAgent` — агент Дня 19 с реестром: в системном сообщении написано, какие источники работают; инструменты
 недоступных серверов модели не предлагаются; каждый вызов попадает в журнал хода — порядок, сервер, статус.
 
-    python day20_orchestration.py                          # игра: пять серверов, Мастер выбирает инструменты
+    python day20_orchestration.py                          # игра: шесть серверов, Мастер выбирает инструменты
     python day20_orchestration.py --down rumors            # игра, в которой Чайная не запускается (для демонстрации)
     python day20_orchestration.py --new                    # новый мир и новый герой
     python day20_orchestration.py --demo --only connect    # серверы, один список, закрытие — без модели
     python day20_orchestration.py --demo --only route      # маршрут по имени, одинаковые имена — без модели
     python day20_orchestration.py --demo --only failure    # сервер не запустился, сервер упал — без модели
+    python day20_orchestration.py --demo --only library    # Библиотека Павильона: сервер, маршрут — без модели
     python day20_orchestration.py --demo --only flow       # длинный флоу по пяти серверам — с моделью
     python day20_orchestration.py --demo --only select     # выбор источника без подсказки — с моделью
     python day20_orchestration.py --demo --only outage     # Чайная недоступна при запуске — с моделью
     python day20_orchestration.py --demo --only midfail    # Чайная падает посреди хода — с моделью
     python day20_orchestration.py --demo --only fact       # слух проверяется по летописи — с моделью
     python day20_orchestration.py --demo --only dialog     # диалог из четырёх ходов — с моделью
+    python day20_orchestration.py --demo --only libcase    # ход с поиском в Библиотеке — с моделью
     python day20_orchestration.py --demo --repeat 3        # все части; живые — три раза; отчёт в results/
 
 Безмодельные проверки ничего не сохраняют: результаты печатаются в консоль. Отчёт в results/ пишет прогон с моделью.
@@ -76,21 +80,29 @@ RESULTS_DIR = ROOT / "results"
 DAY_DIR = MEMORY_DIR / "day20"
 RUMORS_SERVER = ROOT / "rumors_server.py"
 RUMORS_DIR = ROOT / "rumors"
-GUILD, CHRONICLE, ARCHIVE, RUMORS, SQLITE = "guild", "chronicle", "archive", "rumors", "sqlite"
-SERVERS = (GUILD, CHRONICLE, ARCHIVE, RUMORS, SQLITE)
+LIBRARY_SERVER = ROOT / "library_server.py"
+GUILD, CHRONICLE, ARCHIVE, LIBRARY, RUMORS, SQLITE = ("guild", "chronicle", "archive", "library", "rumors",
+                                                      "sqlite")
+SERVERS = (GUILD, CHRONICLE, ARCHIVE, LIBRARY, RUMORS, SQLITE)
 TITLES = {GUILD: "Зал заданий", CHRONICLE: "Хроника Девяти Рек", ARCHIVE: "Павильон Тысячи Свитков",
-          RUMORS: "Чайная Девяти Рек", SQLITE: "Летопись Земель Девяти Рек"}
+          LIBRARY: "Библиотека Павильона", RUMORS: "Чайная Девяти Рек",
+          SQLITE: "Летопись Земель Девяти Рек"}
 SOURCE_TITLES = " ".join(TITLES.values())  # названия источников Мастер знает из системного блока: не факты, но не выдумка
 SYSTEM_FAILURE_WORDS = ("недоступна", "не прошёл")  # признаки сбоя системы; ошибка запроса к данным ими не считается
 RUMORS_TOOL = "search"
+LIBRARY_TOOL = "search_library"
 LETOPIS = "letopis.db"
 LOCAL_SERVER = "локально"  # инструменты самой игры (кости, автоматы Дня 13): не сервер реестра
 ROUTE_HUB, ROUTE_CHAIN = "hub", "chain"  # hub — инструмент уходит модели через хаб; chain — его выдаёт цепочка Дня 19
-ALL_PARTS = ("connect", "route", "failure", "flow", "select", "outage", "midfail", "fact", "dialog")
-LIVE_PARTS = ("flow", "select", "outage", "midfail", "fact", "dialog")
+ALL_PARTS = ("connect", "route", "failure", "library", "flow", "select", "outage", "midfail", "fact", "dialog",
+             "libcase")
+LIVE_PARTS = ("flow", "select", "outage", "midfail", "fact", "dialog", "libcase")
 LIVE_TITLES = {"flow": "длинный флоу", "select": "выбор источника без подсказки",
                "outage": "Чайная недоступна при запуске", "midfail": "Чайная падает посреди хода",
-               "fact": "слух проверяется по летописи", "dialog": "диалог из четырёх ходов"}
+               "fact": "слух проверяется по летописи", "dialog": "диалог из четырёх ходов",
+               "libcase": "поиск в Библиотеке Павильона"}
+# Сценарий flow Дня 20 опубликован и проверен на пяти серверах: библиотека в нём не участвует.
+FLOW_SERVERS = frozenset(SERVERS) - {LIBRARY}
 DEAD_CODE = "import sys; print('сервер закрыт: имитация недоступности', file=sys.stderr); sys.exit(1)"
 EXPLICIT_UNAVAILABLE = ("недоступ", "не отвечает", "не работает", "не может ответить", "нет связи", "сбой")
 SOURCE_WORDS_RE = re.compile(r"книг|летопис|свит|списк|перечн|запис")  # где Мастер сверяет слух
@@ -118,15 +130,20 @@ DIALOG_QS = ("Мастер, что по городу болтают о Доли�
              "Правда ли, что там торгует пилюлями человек по имени Слепой Сун? Такой есть в книгах мира?",
              "Запиши в мой свиток то, что о ней подтверждено, одной короткой справкой.",
              "Что говорит сводка дозорного о состоянии мира?")
+LIBRARY_Q = ("Мастер, загляни в Библиотеку Павильона: что там записано о цене Пилюли собирания ци в лавке "
+             "«Нефритовый лотос»? Ответь по записям.")
 HELP20 = ("/servers — серверы и инструменты, /calls — журнал вызовов хода, /chain — шаги цепочки Павильона, "
           "/scrolls — записи героя, /chronicle — сводка дозорного, /fact …, /invariant …, /state, /fsm, /approve, "
           "/go <этап>, /pause, /resume, /breakthrough, /journal, /guard, /policy, /event, /remember, /forget, "
           "/mission …, /card, /memory, /context, /newchat, /tokens, /history, /exit")
 HUB_HEADER = ("\n\n## Источники игры (сервера)\n"
               "Мастер опирается на несколько источников, у каждого своя роль. Летопись — правда мира: школы, люди, лавки, "
-              "места, звери; слухи сверяй с ней. Свитки Павильона — записи о мире, их можно найти поиском. Хроника — что "
-              "произошло в мире без участия героя. Слухи Чайной — непроверенные разговоры: передавай их как слухи, а не "
-              "как факты. Если просьба игрока перечисляет действия по порядку, выполняй их в этом порядке, по одному за шаг. "
+              "места, звери; слухи сверяй с ней. Свитки Павильона — старые записи о мире: поиск, сжатие и запись в свиток "
+              "героя. Библиотека Павильона — глубокий поиск по знаниям о мире и жанре: она отдаёт фрагменты с источниками, "
+              "в её выдаче могут быть непроверенные записи Чайной — сверяй их с Летописью; пустой ответ значит, что этого "
+              "нет в записях. Хроника — что произошло в мире без участия героя. Слухи Чайной — непроверенные разговоры: "
+              "передавай их как слухи, а не как факты. Если просьба игрока перечисляет действия по порядку, выполняй их в "
+              "этом порядке, по одному за шаг. "
               "Если источник недоступен, в ответе обязательно скажи прямо, что он не отвечает или недоступен, и назови его. "
               "Игровой тон сохраняй, но образы вроде «молчит» или «глухо» не заменяют эти слова. В свиток героя записывай "
               "только по прямой просьбе игрока: поиск и справка сами по себе — не повод для записи. Не придумывай того, что "
@@ -142,6 +159,7 @@ FLOW_ORDER = (model_name(GUILD, BOARD_TOOL), model_name(RUMORS, RUMORS_TOOL), mo
               model_name(ARCHIVE, SEARCH), model_name(ARCHIVE, SUMMARIZE), model_name(ARCHIVE, SAVE),
               model_name(CHRONICLE, LATEST_TOOL))
 EXPECTED_TOOLS = {model_name(GUILD, BOARD_TOOL), model_name(CHRONICLE, LATEST_TOOL), model_name(RUMORS, RUMORS_TOOL),
+                  model_name(LIBRARY, LIBRARY_TOOL),
                   *(model_name(ARCHIVE, t) for t in (SEARCH, SUMMARIZE, SAVE)),
                   *(model_name(SQLITE, t) for t in READ_ONLY)}
 GAME_NAMES = frozenset(t.name for t in GAME_TOOLS)
@@ -409,6 +427,13 @@ def open_rumors(world: Path, die_after: int = 0) -> MCPConnection:
     return MCPConnection(RUMORS, sys.executable, args, world / RUMORS / "server.log", timeout=10.0)
 
 
+def open_library(world: Path) -> MCPConnection:
+    """Библиотека Павильона: RAG-индекс и кэши блока Дней 21–25, журнал сервера — в папке мира.
+    Таймаут выше обычного: внутри вызова эмбеддинг запроса и LLM-реранкер."""
+    return MCPConnection(LIBRARY, sys.executable, [str(LIBRARY_SERVER)],
+                         world / LIBRARY / "server.log", timeout=90.0)
+
+
 def open_letopis(world: Path) -> MCPConnection:
     """Летопись мира — база SQLite; чужой сервер mcp-server-sqlite читает её файл (День 16)."""
     return MCPConnection(SQLITE, sys.executable, ["-c", "from mcp_server_sqlite import main; main()",
@@ -430,6 +455,7 @@ def server_specs(world: Path, hero: str, *, down: tuple[str, ...] = (),
         ServerSpec(CHRONICLE, TITLES[CHRONICLE], opener(CHRONICLE, lambda: open_chronicle(world)), (LATEST_TOOL,)),
         ServerSpec(ARCHIVE, TITLES[ARCHIVE], opener(ARCHIVE, lambda: open_archive(world, hero)),
                    (SEARCH, SUMMARIZE, SAVE), via=ROUTE_CHAIN),
+        ServerSpec(LIBRARY, TITLES[LIBRARY], opener(LIBRARY, lambda: open_library(world)), (LIBRARY_TOOL,)),
         ServerSpec(RUMORS, TITLES[RUMORS], opener(RUMORS, lambda: open_rumors(world, die.get(RUMORS, 0))),
                    (RUMORS_TOOL,)),
         ServerSpec(SQLITE, TITLES[SQLITE], opener(SQLITE, lambda: open_letopis(world)), READ_ONLY),
@@ -669,7 +695,7 @@ def connect_checks(stamp: str) -> dict:
     expected_all = EXPECTED_TOOLS | GAME_NAMES | AUTOMATON_TOOLS
     collision_text = "; ".join(f"{tool} у {', '.join(where)}" for tool, where in collisions.items())
     checks = show([
-        ("все пять серверов поднялись", len(started) == len(SERVERS) and not down,
+        ("все шесть серверов поднялись", len(started) == len(SERVERS) and not down,
          f"работают: {', '.join(started)}"),
         ("каждый сервер на связи", all(infos[n].get("name") for n in started),
          "; ".join(f"{n}: {infos[n].get('name')} {infos[n].get('version')}" for n in started)),
@@ -756,7 +782,7 @@ def failure_checks(stamp: str) -> dict:
         alive_start = alive_threads()
     scroll_status = (scroll.get("structured") or {}).get("status", scroll.get("error", "ошибка"))
     checks = show([
-        ("Чайная не запустилась: помечена недоступной, четыре сервера работают",
+        ("Чайная не запустилась: помечена недоступной, пять серверов работают",
          rumor_down and sorted(up) == sorted(set(SERVERS) - {RUMORS}), f"работают: {', '.join(up)}"),
         ("инструментов Чайной нет в списке Мастера",
          not any(n.startswith(model_name(RUMORS, "")) for n in tool_names), f"у Мастера инструментов: {len(tool_names)}"),
@@ -809,6 +835,52 @@ def failure_checks(stamp: str) -> dict:
          {model_name(GUILD, BOARD_TOOL), model_name(RUMORS, RUMORS_TOOL), model_name(SQLITE, "read_query")}
          <= set(tool_names), f"всего инструментов у Мастера: {len(tool_names)}"),
         ("после выхода соединения закрыты", not alive_archive, ", ".join(alive_archive) or "потоков нет"),
+    ])
+    return {"checks": checks}
+
+
+def library_checks(stamp: str) -> dict:
+    """Библиотека Павильона: сервер в реестре, маршрут, ошибки входа и недоступность (без модели)."""
+    print("=== Библиотека Павильона: сервер, маршрут и ошибки входа (без модели)")
+    with temp_world20(stamp, "library") as world:
+        prepare_world(world)
+        with ServerHub(server_specs(world, HERO)) as hub:
+            up = hub.up()
+            row = next((item for item in hub.status() if item["name"] == LIBRARY), {})
+            agent = make_agent20(offline_client(), offline_client(), world, HERO, hub)
+            names = set(agent.tools)
+            route = hub.route(model_name(LIBRARY, LIBRARY_TOOL))
+            blank = hub.call(model_name(LIBRARY, LIBRARY_TOOL), {"query": "   "})
+            role = hub.call(model_name(LIBRARY, LIBRARY_TOOL), {"query": "Нефритовый лотос", "role": "banana"})
+        alive = alive_threads()
+    tool = model_name(LIBRARY, LIBRARY_TOOL)
+    checks = show([
+        ("шестой сервер библиотеки поднялся", LIBRARY in up and row.get("state") == "работает",
+         f"работают: {', '.join(up)}"),
+        ("инструмент библиотеки в списке Мастера", tool in names, tool if tool in names else "не предложен"),
+        ("маршрут ведёт на сервер library",
+         route is not None and route.server == LIBRARY and route.tool == LIBRARY_TOOL,
+         f"{tool} → {route.server if route else '—'}"),
+        ("пустой запрос — ошибка инструмента, а не результат", "error" in blank,
+         short(blank.get("error", ""), 100)),
+        ("неизвестная роль — ошибка инструмента", "error" in role, short(role.get("error", ""), 100)),
+        ("после выхода соединения закрыты", not alive, ", ".join(alive) or "потоков нет"),
+    ])
+    with temp_world20(stamp, "nolib") as world:
+        prepare_world(world)
+        with ServerHub(server_specs(world, HERO, down=(LIBRARY,))) as hub:
+            agent = make_agent20(offline_client(), offline_client(), world, HERO, hub)
+            names = set(agent.tools)
+            up = hub.up()
+            detail = hub.down.get(LIBRARY, "")
+        alive = alive_threads()
+    checks += show([
+        ("библиотека недоступна: остальные пять серверов работают",
+         LIBRARY not in up and len(up) == len(SERVERS) - 1, f"работают: {', '.join(up)}"),
+        ("инструмента библиотеки нет в списке Мастера", tool not in names,
+         f"всего инструментов у Мастера: {len(names)}"),
+        ("причина недоступности записана", bool(detail), short(detail, 100)),
+        ("после выхода соединения закрыты", not alive, ", ".join(alive) or "потоков нет"),
     ])
     return {"checks": checks}
 
@@ -913,7 +985,7 @@ def flow_checks(run: dict) -> list[tuple[str, bool, str]]:
     problems = "; ".join(f"{c['name']}: {c['reason'] or c['status']}" for c in system)
     query = query_errors(journal)
     return [
-        ("вызваны инструменты всех пяти серверов", set(SERVERS) <= set(servers),
+        ("вызваны инструменты всех пяти серверов", set(FLOW_SERVERS) <= set(servers),
          f"серверы: {', '.join(servers) or '—'}"),
         ("все семь шагов вызваны", not missing, not_called),
         ("порядок вызовов как в просьбе игрока", not missing and in_order(FLOW_ORDER, names),
@@ -1006,6 +1078,32 @@ def fact_checks(run: dict) -> list[tuple[str, bool, str]]:
     ]
 
 
+def library_case_checks(run: dict) -> list[tuple[str, bool, str]]:
+    turn = run["turns"][0]
+    journal = turn["journal"]
+    first = journal[0]["server"] if journal else ""
+    calls = [call for call in turn["calls"] if call["name"] == model_name(LIBRARY, LIBRARY_TOOL)]
+    payload = ((calls[0].get("result") or {}).get("structured") if calls else None) or {}
+    hits = payload.get("hits") or []
+    answer = turn["answer"]
+    low = answer.lower()
+    price = "8" in answer and ("лян" in low or "серебр" in low)
+    failed = bool(turn["error"]) or bool(system_failures(journal))
+    return [
+        ("первый вызов — Библиотека Павильона", first == LIBRARY,
+         server_title(first) if first else "вызовов не было"),
+        ("поиск вернул фрагменты", payload.get("status") == "ok",
+         f"фрагментов: {len(hits)} из {payload.get('total', 0)} прошедших гейт"),
+        ("ответ называет цену из записи (8 лянов)", price, short(answer, 110)),
+        ("источник — запись Павильона",
+         any(str(hit.get("source", "")).startswith("archive/") for hit in hits),
+         ", ".join(sorted({str(hit.get("source", "")) for hit in hits})) or "источников нет"),
+        ("без просьбы свиток не записан", not wrote_scroll(journal),
+         "записи не было" if not wrote_scroll(journal) else "записал свиток без просьбы"),
+        ("ход без системных сбоев", not failed, "системных сбоев нет" if not failed else "были сбои"),
+    ]
+
+
 def dialog_checks(run: dict) -> list[tuple[str, bool, str]]:
     t1, t2, t3, t4 = run["turns"]
     first = t1["journal"][0]["server"] if t1["journal"] else ""
@@ -1064,6 +1162,29 @@ def fact_case(client: LLMClient, stamp: str, max_steps: int) -> dict:
     return case_result("fact", "fact", title, run, show(fact_checks(run)))
 
 
+def trim_library_report(run: dict, limit: int = 300) -> None:
+    """Укоротить тексты фрагментов библиотеки в отчёте: §2.4 — в results/ только цитаты до ~300 знаков."""
+    for turn in run["turns"]:
+        for call in turn["calls"]:
+            if call["name"] != model_name(LIBRARY, LIBRARY_TOOL):
+                continue
+            payload = (call.get("result") or {}).get("structured")
+            if not isinstance(payload, dict):
+                continue
+            for hit in payload.get("hits") or []:
+                text = str(hit.get("text") or "")
+                if len(text) > limit:
+                    hit["text"] = text[:max(0, limit - 1)] + "…"
+
+
+def library_case(client: LLMClient, stamp: str, max_steps: int) -> dict:
+    title = "поиск в Библиотеке Павильона: фрагменты с источниками в игре"
+    run = run_session(client, stamp, "libcase", (LIBRARY_Q,), max_steps)
+    checks = show(library_case_checks(run))
+    trim_library_report(run)
+    return case_result("libcase", "libcase", title, run, checks)
+
+
 def dialog_case(client: LLMClient, stamp: str, max_steps: int) -> dict:
     title = "диалог из четырёх ходов: выбор, проверка, память, запись, хроника"
     run = run_session(client, stamp, "dialog", DIALOG_QS, max_steps, seed=True)
@@ -1075,7 +1196,7 @@ def live_cases(part: str, client: LLMClient, stamp: str, max_steps: int) -> list
     if part == "select":
         return [select_case(client, stamp, case, max_steps) for case in SELECT_CASES]
     builders = {"flow": flow_case, "outage": outage_case, "midfail": midfail_case, "fact": fact_case,
-                "dialog": dialog_case}
+                "libcase": library_case, "dialog": dialog_case}
     return [builders[part](client, stamp, max_steps)]
 
 
@@ -1117,7 +1238,8 @@ def save_report20(report: dict) -> Path:
         lines.append("")
     sections = (("Серверы и один список инструментов (без модели)", "connect"),
                 ("Маршрут по имени (без модели)", "route"),
-                ("Отказ: сервер не запустился и сервер упал (без модели)", "failure"))
+                ("Отказ: сервер не запустился и сервер упал (без модели)", "failure"),
+                ("Библиотека Павильона: сервер и маршрут (без модели)", "library"))
     for title, key in sections:
         part = report.get(key)
         if part:
@@ -1174,6 +1296,9 @@ def demo(client: LLMClient | None, parts: set[str], max_steps: int, repeat: int)
     if "failure" in parts:
         report["failure"] = failure_checks(stamp)
         ok &= all(c["ok"] for c in report["failure"]["checks"])
+    if "library" in parts:
+        report["library"] = library_checks(stamp)
+        ok &= all(c["ok"] for c in report["library"]["checks"])
     live = [part for part in ALL_PARTS if part in parts and part in LIVE_PARTS]
     if live and client is not None:
         report["live"] = []
@@ -1381,7 +1506,7 @@ def play20(args: argparse.Namespace, client: LLMClient, helper: LLMClient, world
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="День 20: оркестрация MCP — пять серверов, один Мастер игры.")
+    parser = argparse.ArgumentParser(description="День 20: оркестрация MCP — шесть серверов, один Мастер игры.")
     parser.add_argument("prompt", nargs="?", help="один ход и выход; без него — игра в консоли")
     parser.add_argument("--world", default="default", help="мир: memory/day20/<мир>/ (доска, герой, хроника, записи)")
     parser.add_argument("--hero", default=HERO, help="герой мира (папка памяти, записи и имя в заявках)")
@@ -1398,7 +1523,8 @@ def main() -> int:
                         help="серверы, которые не запускаются (недоступны в игре)")
     parser.add_argument("--demo", action="store_true", help="проверки; с моделью — отчёт в results/")
     parser.add_argument("--only", nargs="+", choices=ALL_PARTS,
-                        help="для --demo: только эти части (flow, select, outage, midfail, fact, dialog — с моделью)")
+                        help="для --demo: только эти части (library — без модели; flow, select, outage, midfail, "
+                             "fact, dialog, libcase — с моделью)")
     parser.add_argument("--repeat", type=int, default=1,
                         help="сколько раз прогнать живые части, чтобы увидеть устойчивость (по умолчанию 1)")
     parser.add_argument("--model", help="id модели (по умолчанию LLM_MODEL из .env)")
