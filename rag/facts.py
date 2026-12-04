@@ -208,6 +208,15 @@ def _words(text: str) -> list[str]:
     return words
 
 
+def significant_words(text: str) -> list[str]:
+    """Значимые основы текста: без стоп-слов, чисел и односимвольного шума.
+
+    Открытая обёртка над той же разборкой, что и у `check_facts`: ею
+    сравниваются формулировки цели задачи в отчёте Дня 25.
+    """
+    return _words(text)
+
+
 def check_facts(answer: str, facts: Sequence[str]) -> dict:
     """{"correct": bool, "found": [str], "missing": [str]} по §7.
 

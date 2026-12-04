@@ -1,0 +1,4536 @@
+{
+  "stamp": "20261205_002716",
+  "created_at": "2026-12-05T00:31:32",
+  "model": "deepseek-v4.1-flash",
+  "strategy": "fixed",
+  "variant": "vector+rerank",
+  "k": 5,
+  "params": {
+    "tau_pavilion": 0.55,
+    "tau_master": 0.59,
+    "k": 5
+  },
+  "dialogs": [
+    {
+      "id": "d1",
+      "role": "pavilion",
+      "goal": "Подготовиться к поискам пропавшего каравана торгового дома Ван к востоку от Линьцзяна.",
+      "constraints": [
+        "требование: вернуть повозку или выяснить, кто её забрал, для торгового дома Ван",
+        "условие: на снаряжение не больше 60 лянов серебра",
+        "условие: справка — только из записей Павильона; чего нет, о том и говорят"
+      ],
+      "tau": 0.55,
+      "collections": [
+        "genre",
+        "world"
+      ],
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Бай Шу, у меня дело: торговый дом Ван поручил вернуть пропавший караван из Линьцзяна на восток, а на снаряжение у меня всего 60 лянов серебра. Расскажи, что пишут в свитках о самом Линьцзяне.",
+          "reference_standalone": null,
+          "standalone": "Что пишут в свитках о Линьцзяне?",
+          "incomplete": false,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 470,
+            "completion_tokens": 101,
+            "total_tokens": 571,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.0001311,
+              "allowance": 0.00015732,
+              "tokens": {
+                "input": 470,
+                "output": 101,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 2.167840800000704,
+          "evidence": [
+            "Торговый город на среднем течении Девяти Рек: пристань, лавки и чёрный рынок"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Молодой господин, в свитках Павильона о Линьцзяне записано, что это торговый город на среднем течении Девяти Рек, где есть пристань, лавки и чёрный рынок. Опасность города — 1 из 10, здесь спокойнее, чем в ущельях. Торговый дом Ван отсюда дал задание «Пропавший караван», а его заказчик — управляющий Ван. На чёрном рынке Линьцзяна продают Кровавый женьшень: он быстро восполняет ци, но горячит кровь, и стоит он 1 духовный камень. К северу от города лежит Ущелье Чёрного Ветра. Как говаривал древний мудрец, всякое место надлежит описывать по его приметам, и свиток верно перечисляет и пристань, и рынок, и цену зелья.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 958,
+              "completion_tokens": 405,
+              "total_tokens": 1363,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.0003867,
+                "allowance": 0.00046404,
+                "tokens": {
+                  "input": 958,
+                  "output": 405,
+                  "reasoning": 0,
+                  "cache_read": 0,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 6.844542400001956,
+            "sources": [
+              {
+                "chunk_id": "fixed:archive/linyszyan:0000",
+                "source": "archive/linyszyan.md",
+                "section": "Линьцзян"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:archive/linyszyan:0000",
+                "text": "Торговый город на среднем течении Девяти Рек: пристань, лавки и чёрный рынок."
+              },
+              {
+                "chunk_id": "fixed:archive/linyszyan:0000",
+                "text": "На чёрном рынке Линьцзяна продают Кровавый женьшень: он быстро восполняет ци, но горячит кровь."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "archive/linyszyan.md"
+            ],
+            "rows": [
+              {
+                "source": "archive/linyszyan.md",
+                "chunk_ids": [
+                  "fixed:archive/linyszyan:0000"
+                ],
+                "sections": [
+                  "Линьцзян"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:archive/linyszyan:0000"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.5757305026054382,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 1,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 6.844542400001956
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Что пишут в свитках о Линьцзяне?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/linyszyan:0000",
+                "evidence": "Торговый город на среднем течении Девяти Рек: пристань, лавки и чёрный рынок"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/linyszyan:0000",
+                "evidence": "Торговый город на среднем течении Девяти Рек: пристань, лавки и чёрный рынок"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 1
+            },
+            "original": null
+          },
+          "facts": {
+            "written": [
+              {
+                "key": "цель",
+                "op": "set",
+                "value": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван"
+              },
+              {
+                "key": "условие: снаряжение",
+                "op": "set",
+                "value": "всего 60 лянов серебра"
+              }
+            ],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.6666666666666666
+        },
+        {
+          "turn": 2,
+          "user": "а куда оттуда ходят караваны — и что о них говорят?",
+          "reference_standalone": "Куда идут караваны из Линьцзяна и что о них говорят?",
+          "standalone": "Куда из Линьцзяна ходят караваны и что о них говорят в свитках?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 771,
+            "completion_tokens": 46,
+            "total_tokens": 817,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.00014325,
+              "allowance": 0.0001719,
+              "tokens": {
+                "input": 771,
+                "output": 46,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 2.2673528999948758,
+          "evidence": [
+            "Караваны, что идут из Линьцзяна на восток, каждую вторую ночь теряют по одной повозке"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Молодой господин, в свитках Павильона отмечено, что караваны из Линьцзяна направляются на восток. О них же записано, что каждую вторую ночь они лишаются по одной повозке, а Торговый дом Ван, оплачивая охрану, о пропавших умалчивает. Сверх того, молва приписывает Красному Шраму обычай оставлять на месте разгрома клочок красного шёлка с меткой полумесяца, и такой шёлк, по словам свитка, уже лежит у многих на поясах. Как учит древний трактат «Искусство войны» Сунь-цзы, «война — это путь обмана», и сии обстоятельства должно взвешивать с осмотрительностью, ибо в них сокрыто больше, нежели сказано прямо.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 941,
+              "completion_tokens": 438,
+              "total_tokens": 1379,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00032869,
+                "allowance": 0.00039442,
+                "tokens": {
+                  "input": 429,
+                  "output": 438,
+                  "reasoning": 0,
+                  "cache_read": 512,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 6.897934799999348,
+            "sources": [
+              {
+                "chunk_id": "fixed:rumors/karavany-krovavoy-luny:0000",
+                "source": "rumors/karavany-krovavoy-luny.md",
+                "section": "Караваны Кровавой Луны"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:rumors/karavany-krovavoy-luny:0000",
+                "text": "Караваны, что идут из Линьцзяна на восток, каждую вторую ночь теряют по одной повозке."
+              },
+              {
+                "chunk_id": "fixed:rumors/karavany-krovavoy-luny:0000",
+                "text": "Говорят, что Красный Шрам оставляет на месте каждого разгрома клочок красного шёлка с меткой полумесяца, и такой шёлк уже лежит у многих на поясах."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "rumors/karavany-krovavoy-luny.md"
+            ],
+            "rows": [
+              {
+                "source": "rumors/karavany-krovavoy-luny.md",
+                "chunk_ids": [
+                  "fixed:rumors/karavany-krovavoy-luny:0000"
+                ],
+                "sections": [
+                  "Караваны Кровавой Луны"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:rumors/karavany-krovavoy-luny:0000"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.7052550315856934,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 1,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 6.897934799999348
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Куда из Линьцзяна ходят караваны и что о них говорят в свитках?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 2,
+                "chunk_id": "fixed:rumors/karavany-krovavoy-luny:0000",
+                "evidence": "Караваны, что идут из Линьцзяна на восток, каждую вторую ночь теряют по одной повозке"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:rumors/karavany-krovavoy-luny:0000",
+                "evidence": "Караваны, что идут из Линьцзяна на восток, каждую вторую ночь теряют по одной повозке"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 1
+            },
+            "original": {
+              "query": "а куда оттуда ходят караваны — и что о них говорят?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:rumors/karavany-krovavoy-luny:0000",
+                "evidence": "Караваны, что идут из Линьцзяна на восток, каждую вторую ночь теряют по одной повозке"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:rumors/karavany-krovavoy-luny:0000",
+                "evidence": "Караваны, что идут из Линьцзяна на восток, каждую вторую ночь теряют по одной повозке"
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 2
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.7777777777777778
+        },
+        {
+          "turn": 3,
+          "user": "и кто же их разгромил?",
+          "reference_standalone": "Кто разгромил караваны из Линьцзяна?",
+          "standalone": "Кто разгромил караваны из Линьцзяна, направляющиеся на восток, и что об этом говорят свитки?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 1009,
+            "completion_tokens": 53,
+            "total_tokens": 1062,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.0001267,
+              "allowance": 0.00015204,
+              "tokens": {
+                "input": 625,
+                "output": 53,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.8036445000034291,
+          "evidence": [
+            "Говорят, что Красный Шрам оставляет на месте каждого разгрома клочок красного шёлка"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Молодой господин, позвольте мне, скромному хранителю свитков, изложить вам то, что записано в трактате о «Караванах Кровавой Луны». Согласно сему свитку, караваны, что идут из Линьцзяна на восток, каждую вторую ночь теряют по одной повозке, и торговый дом Ван, платящий за охрану, о пропавших умалчивает. Молва же приписывает сии разгромы Красному Шраму, ибо на месте каждого разгрома остаётся клочок красного шёлка с меткой полумесяца, каковой шёлк уже лежит у многих на поясах. Как говаривал древний мудрец, «молва — что тень: следует за светом, но не всегда повторяет его облик», а посему надлежит вам, молодой господин, взвешивать услышанное на весах рассуждения, ибо свиток сей передаёт лишь то, что говорят, а не то, что доподлинно установлено.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 948,
+              "completion_tokens": 492,
+              "total_tokens": 1440,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00036214,
+                "allowance": 0.00043456,
+                "tokens": {
+                  "input": 436,
+                  "output": 492,
+                  "reasoning": 0,
+                  "cache_read": 512,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 8.26059130000067,
+            "sources": [
+              {
+                "chunk_id": "fixed:rumors/karavany-krovavoy-luny:0000",
+                "source": "rumors/karavany-krovavoy-luny.md",
+                "section": "Караваны Кровавой Луны"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:rumors/karavany-krovavoy-luny:0000",
+                "text": "Караваны, что идут из Линьцзяна на восток, каждую вторую ночь теряют по одной повозке."
+              },
+              {
+                "chunk_id": "fixed:rumors/karavany-krovavoy-luny:0000",
+                "text": "Говорят, что Красный Шрам оставляет на месте каждого разгрома клочок красного шёлка с меткой полумесяца, и такой шёлк уже лежит у многих на поясах."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "rumors/karavany-krovavoy-luny.md"
+            ],
+            "rows": [
+              {
+                "source": "rumors/karavany-krovavoy-luny.md",
+                "chunk_ids": [
+                  "fixed:rumors/karavany-krovavoy-luny:0000"
+                ],
+                "sections": [
+                  "Караваны Кровавой Луны"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:rumors/karavany-krovavoy-luny:0000"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.6491968631744385,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 1,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 8.26059130000067
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Кто разгромил караваны из Линьцзяна, направляющиеся на восток, и что об этом говорят свитки?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:rumors/karavany-krovavoy-luny:0000",
+                "evidence": "Говорят, что Красный Шрам оставляет на месте каждого разгрома клочок красного шёлка"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:rumors/karavany-krovavoy-luny:0000",
+                "evidence": "Говорят, что Красный Шрам оставляет на месте каждого разгрома клочок красного шёлка"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 1
+            },
+            "original": {
+              "query": "и кто же их разгромил?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 0
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.7777777777777778
+        },
+        {
+          "turn": 4,
+          "user": "Теперь расскажи всё, что записано о секте Кровавой Луны, — и справку давай только по записям Павильона: чего нет, о том и говори.",
+          "reference_standalone": null,
+          "standalone": "Что записано в свитках Павильона о секте Кровавой Луны?",
+          "incomplete": false,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 1336,
+            "completion_tokens": 39,
+            "total_tokens": 1375,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 9.209e-05,
+              "allowance": 0.00011051,
+              "tokens": {
+                "input": 440,
+                "output": 39,
+                "reasoning": 0,
+                "cache_read": 896,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 2.271235699998215,
+          "evidence": [
+            "Демоническая секта: яды и кровавые техники",
+            "Ученики носят красное и грабят караваны"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Молодой господин, в свитках Павильона о сей секте записано следующее. То есть демоническая секта, коя промышляет ядами и кровавыми техниками; владыка её — Сюэ Е, а логово — Ущелье Красного Полумесяца в восточных горах. Ученики оной носят красное и грабят караваны, а атаман разбойников Красный Шрам носит метку красного полумесяца. Главная техника секты — Ладонь Кровавой Луны: круг Основания, семь форм, отравляет ци противника. Ущелье же Красного Полумесяца — самое опасное место Девяти Рек: опасность 9 из 10. Там же водится Кровавый ворон из круга Очищения ци: опасность 5, слабость — солнечный свет, добыча — перо кровавого ворона. Как говаривал древний стратег Сунь-цзы в трактате «Искусство войны»: знай противника и знай себя — и в ста сражениях не потерпишь поражения; посему и подобает вам, молодой господин, внимать сим записям с должным тщанием.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 1013,
+              "completion_tokens": 507,
+              "total_tokens": 1520,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00038089,
+                "allowance": 0.00045706,
+                "tokens": {
+                  "input": 501,
+                  "output": 507,
+                  "reasoning": 0,
+                  "cache_read": 512,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 9.606352499999048,
+            "sources": [
+              {
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "source": "archive/krovavaya-luna.md",
+                "section": "Секта Кровавой Луны"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "text": "Демоническая секта: яды и кровавые техники. Её владыка — Сюэ Е, логово — Ущелье Красного Полумесяца в восточных горах."
+              },
+              {
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "text": "Главная техника секты — Ладонь Кровавой Луны: круг Основания, семь форм, отравляет ци противника."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "archive/krovavaya-luna.md"
+            ],
+            "rows": [
+              {
+                "source": "archive/krovavaya-luna.md",
+                "chunk_ids": [
+                  "fixed:archive/krovavaya-luna:0000"
+                ],
+                "sections": [
+                  "Секта Кровавой Луны"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:archive/krovavaya-luna:0000"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.6520227789878845,
+            "threshold_pass": true,
+            "best_rerank": 2,
+            "context_count": 1,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 9.606352499999048
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Что записано в свитках Павильона о секте Кровавой Луны?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "evidence": "Демоническая секта: яды и кровавые техники"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "evidence": "Демоническая секта: яды и кровавые техники"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 1
+            },
+            "original": null
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.1111111111111111
+        },
+        {
+          "turn": 5,
+          "user": "а где их логово?",
+          "reference_standalone": "Где находится логово секты Кровавой Луны?",
+          "standalone": "Где находится логово секты Кровавой Луны по записям Павильона?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 1586,
+            "completion_tokens": 40,
+            "total_tokens": 1626,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.00022427,
+              "allowance": 0.00026912,
+              "tokens": {
+                "input": 1330,
+                "output": 40,
+                "reasoning": 0,
+                "cache_read": 256,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.9842388999968534,
+          "evidence": [
+            "логово — Ущелье Красного Полумесяца в восточных горах"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Молодой господин, позвольте мне, скромному хранителю свитков, ответить вам по записям Павильона. Как говаривал древний мудрец, «знающий место — наполовину победил», и посему укажу прямо: логово секты Кровавой Луны помещено в Ущелье Красного Полумесяца, что лежит в восточных горах. Свиток сей именует сие ущелье самым опасным местом Девяти Рек, ибо опасность его исчислена как девять из десяти. Там же, по свидетельству того же свитка, водится Кровавый ворон из круга Очищения ци. Владыкою секты назван Сюэ Е, а ученики её носят красное и грабят караваны. Такова запись, и иного о сем предмете в свитках не значится.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 1014,
+              "completion_tokens": 403,
+              "total_tokens": 1417,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.0003939,
+                "allowance": 0.00047268,
+                "tokens": {
+                  "input": 1014,
+                  "output": 403,
+                  "reasoning": 0,
+                  "cache_read": 0,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 6.840147400005662,
+            "sources": [
+              {
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "source": "archive/krovavaya-luna.md",
+                "section": "Секта Кровавой Луны"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "text": "Её владыка — Сюэ Е, логово — Ущелье Красного Полумесяца в восточных горах."
+              },
+              {
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "text": "Ущелье Красного Полумесяца — самое опасное место Девяти Рек: опасность 9 из 10."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "archive/krovavaya-luna.md"
+            ],
+            "rows": [
+              {
+                "source": "archive/krovavaya-luna.md",
+                "chunk_ids": [
+                  "fixed:archive/krovavaya-luna:0000"
+                ],
+                "sections": [
+                  "Секта Кровавой Луны"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:archive/krovavaya-luna:0000"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.6947265863418579,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 1,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 6.840147400005662
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Где находится логово секты Кровавой Луны по записям Павильона?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "evidence": "логово — Ущелье Красного Полумесяца в восточных горах"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "evidence": "логово — Ущелье Красного Полумесяца в восточных горах"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 1
+            },
+            "original": {
+              "query": "а где их логово?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 3,
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "evidence": "логово — Ущелье Красного Полумесяца в восточных горах"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "evidence": "логово — Ущелье Красного Полумесяца в восточных горах"
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 1
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.1111111111111111
+        },
+        {
+          "turn": 6,
+          "user": "и насколько туда страшно соваться?",
+          "reference_standalone": "Насколько опасно Ущелье Красного Полумесяца?",
+          "standalone": "Насколько опасно Ущелье Красного Полумесяца — логово секты Кровавой Луны в восточных горах, по записям Павильона?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 1569,
+            "completion_tokens": 61,
+            "total_tokens": 1630,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.0002155,
+              "allowance": 0.0002586,
+              "tokens": {
+                "input": 1185,
+                "output": 61,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.937386699995841,
+          "evidence": [
+            "Ущелье Красного Полумесяца — самое опасное место Девяти Рек: опасность 9 из 10"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Молодой господин, позвольте мне, скромному хранителю свитков, ответить вам по записям Павильона. В трактате о демонических сектах сказано прямо: Ущелье Красного Полумесяца, что в восточных горах, есть логово секты Кровавой Луны, и названо оно самым опасным местом Девяти Рек — опасность 9 из 10. Мудрецы учат: «Прежде чем вступать на тропу, испроси у свитков, сколь она крута», и свитки здесь не оставляют места для сомнений. Для сравнения, Кровавый ворон из круга Очищения ци, что водится там же, имеет опасность 5, а слабость его — солнечный свет. Посему советую вам, молодой господин, не испытывать судьбу без крайней нужды и должной подготовки.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 1035,
+              "completion_tokens": 414,
+              "total_tokens": 1449,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00032839,
+                "allowance": 0.00039406,
+                "tokens": {
+                  "input": 523,
+                  "output": 414,
+                  "reasoning": 0,
+                  "cache_read": 512,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 7.760302900001989,
+            "sources": [
+              {
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "source": "archive/krovavaya-luna.md",
+                "section": "Секта Кровавой Луны"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "text": "Ущелье Красного Полумесяца — самое опасное место Девяти Рек: опасность 9 из 10."
+              },
+              {
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "text": "Там же водится Кровавый ворон из круга Очищения ци: опасность 5, слабость — солнечный свет, добыча — перо кровавого ворона."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "archive/krovavaya-luna.md"
+            ],
+            "rows": [
+              {
+                "source": "archive/krovavaya-luna.md",
+                "chunk_ids": [
+                  "fixed:archive/krovavaya-luna:0000"
+                ],
+                "sections": [
+                  "Секта Кровавой Луны"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:archive/krovavaya-luna:0000"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.7835252285003662,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 1,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 7.760302900001989
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Насколько опасно Ущелье Красного Полумесяца — логово секты Кровавой Луны в восточных горах, по записям Павильона?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "evidence": "Ущелье Красного Полумесяца — самое опасное место Девяти Рек: опасность 9 из 10"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/krovavaya-luna:0000",
+                "evidence": "Ущелье Красного Полумесяца — самое опасное место Девяти Рек: опасность 9 из 10"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 1
+            },
+            "original": {
+              "query": "и насколько туда страшно соваться?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 0
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 7,
+          "user": "Что продаётся в книжной лавке Павильона для путешественника?",
+          "reference_standalone": null,
+          "standalone": "Что продаётся в книжной лавке Павильона для путешественника?",
+          "incomplete": false,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 1584,
+            "completion_tokens": 38,
+            "total_tokens": 1622,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.00020395,
+              "allowance": 0.00024474,
+              "tokens": {
+                "input": 1200,
+                "output": 38,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 2.1106101000041235,
+          "evidence": [
+            "Талисман ветряного шага: на одно ке он удваивает скорость шага, стоит два лянов золота"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Молодой господин, в книжной лавке Павильона, как явствует из свитков, продаётся Талисман ветряного шага: на одно ке он удваивает скорость шага и стоит два лянов золота. О сём предмете в Павильоне записано прямо и без околичностей, ибо, как учит древний трактат о мерах и ценах, всякая вещь познаётся по своей мере и своей цене. Сверх того, в тех же свитках сказано, что оригиналы из Павильона не выносят: книги выдают на чтение, а выписку делают в собственный свиток. Посему, молодой господин, если вам потребна справка о лавке, довольно и одной выписки, а талисман вы сыщете на её полке.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 1047,
+              "completion_tokens": 389,
+              "total_tokens": 1436,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00031519,
+                "allowance": 0.00037822,
+                "tokens": {
+                  "input": 535,
+                  "output": 389,
+                  "reasoning": 0,
+                  "cache_read": 512,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 6.389581800001906,
+            "sources": [
+              {
+                "chunk_id": "fixed:archive/pavilion:0000",
+                "source": "archive/pavilion.md",
+                "section": "Павильон Тысячи Свитков"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:archive/pavilion:0000",
+                "text": "В книжной лавке Павильона продаётся Талисман ветряного шага: на одно ке он удваивает скорость шага, стоит два лянов золота."
+              },
+              {
+                "chunk_id": "fixed:archive/pavilion:0000",
+                "text": "Оригиналы из Павильона не выносят: книги выдают на чтение, а выписку делают в собственный свиток."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "archive/pavilion.md"
+            ],
+            "rows": [
+              {
+                "source": "archive/pavilion.md",
+                "chunk_ids": [
+                  "fixed:archive/pavilion:0000"
+                ],
+                "sections": [
+                  "Павильон Тысячи Свитков"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:archive/pavilion:0000"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.6615362167358398,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 1,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 6.389581800001906
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Что продаётся в книжной лавке Павильона для путешественника?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/pavilion:0000",
+                "evidence": "Талисман ветряного шага: на одно ке он удваивает скорость шага, стоит два лянов золота"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/pavilion:0000",
+                "evidence": "Талисман ветряного шага: на одно ке он удваивает скорость шага, стоит два лянов золота"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 1
+            },
+            "original": null
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 8,
+          "user": "а сколько он стоит?",
+          "reference_standalone": "Сколько стоит Талисман ветряного шага?",
+          "standalone": "Сколько стоит Талисман ветряного шага в книжной лавке Павильона?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 1477,
+            "completion_tokens": 42,
+            "total_tokens": 1519,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.0001903,
+              "allowance": 0.00022836,
+              "tokens": {
+                "input": 1093,
+                "output": 42,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 2.0270782000006875,
+          "evidence": [
+            "на одно ке он удваивает скорость шага",
+            "стоит два лянов золота"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Молодой господин, в свитках Павильона записано, что в книжной лавке Павильона продаётся Талисман ветряного шага: на одно ке он удваивает скорость шага, а стоит два лянов золота. Как говаривал древний мудрец, всякой вещи назначена своя мера, и цена её записана в свитке, а не в памяти праздного читателя. Посему, молодой господин, извольте держать в уме сию запись: два ляна золота за талисман, что на одно ке удваивает скорость шага. Иного о сей вещи в Павильоне не записано, и выписку сверх того делать не подобает.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 1051,
+              "completion_tokens": 317,
+              "total_tokens": 1368,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00027259,
+                "allowance": 0.0003271,
+                "tokens": {
+                  "input": 539,
+                  "output": 317,
+                  "reasoning": 0,
+                  "cache_read": 512,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 7.392781800001103,
+            "sources": [
+              {
+                "chunk_id": "fixed:archive/pavilion:0000",
+                "source": "archive/pavilion.md",
+                "section": "Павильон Тысячи Свитков"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:archive/pavilion:0000",
+                "text": "В книжной лавке Павильона продаётся Талисман ветряного шага: на одно ке он удваивает скорость шага, стоит два лянов золота."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "archive/pavilion.md"
+            ],
+            "rows": [
+              {
+                "source": "archive/pavilion.md",
+                "chunk_ids": [
+                  "fixed:archive/pavilion:0000"
+                ],
+                "sections": [
+                  "Павильон Тысячи Свитков"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:archive/pavilion:0000"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.6459680795669556,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 1,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 7.392781800001103
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Сколько стоит Талисман ветряного шага в книжной лавке Павильона?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/pavilion:0000",
+                "evidence": "на одно ке он удваивает скорость шага"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/pavilion:0000",
+                "evidence": "на одно ке он удваивает скорость шага"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 1
+            },
+            "original": {
+              "query": "а сколько он стоит?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 0
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 9,
+          "user": "А чем прикрыться в драке — что есть у кузни Железной Горы?",
+          "reference_standalone": null,
+          "standalone": "Что продаётся в кузни Железной Горы для защиты в драке?",
+          "incomplete": false,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 1371,
+            "completion_tokens": 39,
+            "total_tokens": 1410,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.0001726,
+              "allowance": 0.00020712,
+              "tokens": {
+                "input": 987,
+                "output": 39,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.7305408000029274,
+          "evidence": [
+            "Кузня Железной Горы делает доспехи"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Молодой господин, позвольте мне, скромному хранителю свитков, ответить вам по записям Павильона. В кузне Железной Горы, что при Крепости праведной школы закалки тела и кулачного боя, куют доспех под названием Рубаха железной нити: она, как гласят свитки, держит удар когтя и ножа и стоит 45 лянов серебра. О цене сей ведомо и в свитке о деньгах Девяти Рек, где та же Рубаха железной нити из кузни Железной Горы оценена в 45 лянов серебра. Сверх того, в сказаниях шепчутся, будто Рубаху железной нити продают втрое дороже в Линьцзяне, чем в самой кузне, и разницу забирают посредники, которых никто не видел. Так, следуя мудрости древних, что всякой вещи надлежит знать истинную цену, а не молву, я отвечаю вам лишь то, что записано, и не дерзаю добавить ничего сверх свитков.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 1348,
+              "completion_tokens": 703,
+              "total_tokens": 2051,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00054874,
+                "allowance": 0.00065848,
+                "tokens": {
+                  "input": 836,
+                  "output": 703,
+                  "reasoning": 0,
+                  "cache_read": 512,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 8.318083799997112,
+            "sources": [
+              {
+                "chunk_id": "fixed:archive/zheleznaya-gora:0000",
+                "source": "archive/zheleznaya-gora.md",
+                "section": "Крепость Железной Горы"
+              },
+              {
+                "chunk_id": "fixed:rumors/kuznya-zhelezhnoy-gory:0000",
+                "source": "rumors/kuznya-zhelezhnoy-gory.md",
+                "section": "Кузня Железной Горы"
+              },
+              {
+                "chunk_id": "fixed:archive/dengi-devyati-rek:0000",
+                "source": "archive/dengi-devyati-rek.md",
+                "section": "Деньги Девяти Рек"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:archive/zheleznaya-gora:0000",
+                "text": "Кузня Железной Горы делает доспехи: Рубаха железной нити держит удар когтя и ножа и стоит 45 лянов серебра."
+              },
+              {
+                "chunk_id": "fixed:rumors/kuznya-zhelezhnoy-gory:0000",
+                "text": "Шепчутся, что Рубаху железной нити продают втрое дороже в Линьцзяне, чем в самой кузне, и разницу забирают посредники, которых никто не видел."
+              },
+              {
+                "chunk_id": "fixed:archive/dengi-devyati-rek:0000",
+                "text": "Для примера: Рубаха железной нити из кузни Железной Горы стоит 45 лянов серебра, Пилюля собирания ци из лавки «Нефритовый лотос» — 8 лянов серебра."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 3,
+            "files": [
+              "archive/zheleznaya-gora.md",
+              "rumors/kuznya-zhelezhnoy-gory.md",
+              "archive/dengi-devyati-rek.md"
+            ],
+            "rows": [
+              {
+                "source": "archive/zheleznaya-gora.md",
+                "chunk_ids": [
+                  "fixed:archive/zheleznaya-gora:0000"
+                ],
+                "sections": [
+                  "Крепость Железной Горы"
+                ]
+              },
+              {
+                "source": "rumors/kuznya-zhelezhnoy-gory.md",
+                "chunk_ids": [
+                  "fixed:rumors/kuznya-zhelezhnoy-gory:0000"
+                ],
+                "sections": [
+                  "Кузня Железной Горы"
+                ]
+              },
+              {
+                "source": "archive/dengi-devyati-rek.md",
+                "chunk_ids": [
+                  "fixed:archive/dengi-devyati-rek:0000"
+                ],
+                "sections": [
+                  "Деньги Девяти Рек"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:archive/zheleznaya-gora:0000",
+              "fixed:rumors/kuznya-zhelezhnoy-gory:0000",
+              "fixed:archive/dengi-devyati-rek:0000"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.6619075536727905,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 3,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 8.318083799997112
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Что продаётся в кузни Железной Горы для защиты в драке?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/zheleznaya-gora:0000",
+                "evidence": "Кузня Железной Горы делает доспехи"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/zheleznaya-gora:0000",
+                "evidence": "Кузня Железной Горы делает доспехи"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 3
+            },
+            "original": null
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 10,
+          "user": "и во сколько она обойдётся?",
+          "reference_standalone": "Сколько стоит Рубаха железной нити?",
+          "standalone": "Сколько стоит Рубаха железной нити из кузни Железной Горы?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 1436,
+            "completion_tokens": 41,
+            "total_tokens": 1477,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.00018355,
+              "allowance": 0.00022026,
+              "tokens": {
+                "input": 1052,
+                "output": 41,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.702974700005143,
+          "evidence": [
+            "Рубаха железной нити из кузни Железной Горы стоит 45 лянов серебра"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Молодой господин, позвольте мне, скромному хранителю свитков, ответить вам по записям Павильона. В свитке о деньгах Девяти Рек сказано, что расчёт ведут в лянах серебра и золота и в медяках, и там же приведён пример: Рубаха железной нити из кузни Железной Горы стоит 45 лянов серебра. Свиток о Крепости Железной Горы подтверждает сие: кузня Железной Горы делает доспехи, и Рубаха железной нити держит удар когтя и ножа и стоит 45 лянов серебра. Как учит древний трактат «Искусство войны» Сунь-цзы, «знай противника и знай себя — и в ста сражениях не будешь в опасности»; так и цена сия записана для того, чтобы вы, молодой господин, могли верно рассчитать свои средства. Итак, цена — 45 лянов серебра.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 1166,
+              "completion_tokens": 536,
+              "total_tokens": 1702,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00042124,
+                "allowance": 0.00050548,
+                "tokens": {
+                  "input": 654,
+                  "output": 536,
+                  "reasoning": 0,
+                  "cache_read": 512,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 10.83597309999459,
+            "sources": [
+              {
+                "chunk_id": "fixed:archive/dengi-devyati-rek:0000",
+                "source": "archive/dengi-devyati-rek.md",
+                "section": "Деньги Девяти Рек"
+              },
+              {
+                "chunk_id": "fixed:archive/zheleznaya-gora:0000",
+                "source": "archive/zheleznaya-gora.md",
+                "section": "Крепость Железной Горы"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:archive/dengi-devyati-rek:0000",
+                "text": "Для примера: Рубаха железной нити из кузни Железной Горы стоит 45 лянов серебра, Пилюля собирания ци из лавки «Нефритовый лотос» — 8 лянов серебра."
+              },
+              {
+                "chunk_id": "fixed:archive/zheleznaya-gora:0000",
+                "text": "Кузня Железной Горы делает доспехи: Рубаха железной нити держит удар когтя и ножа и стоит 45 лянов серебра."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 2,
+            "files": [
+              "archive/dengi-devyati-rek.md",
+              "archive/zheleznaya-gora.md"
+            ],
+            "rows": [
+              {
+                "source": "archive/dengi-devyati-rek.md",
+                "chunk_ids": [
+                  "fixed:archive/dengi-devyati-rek:0000"
+                ],
+                "sections": [
+                  "Деньги Девяти Рек"
+                ]
+              },
+              {
+                "source": "archive/zheleznaya-gora.md",
+                "chunk_ids": [
+                  "fixed:archive/zheleznaya-gora:0000"
+                ],
+                "sections": [
+                  "Крепость Железной Горы"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:archive/dengi-devyati-rek:0000",
+              "fixed:archive/zheleznaya-gora:0000"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.7201560735702515,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 2,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 10.83597309999459
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Сколько стоит Рубаха железной нити из кузни Железной Горы?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 2,
+                "chunk_id": "fixed:archive/dengi-devyati-rek:0000",
+                "evidence": "Рубаха железной нити из кузни Железной Горы стоит 45 лянов серебра"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/dengi-devyati-rek:0000",
+                "evidence": "Рубаха железной нити из кузни Железной Горы стоит 45 лянов серебра"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 2
+            },
+            "original": {
+              "query": "и во сколько она обойдётся?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 0
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 11,
+          "user": "Ладно, это выходит в мой бюджет. Какие пилюли продаёт лавка «Нефритовый лотос»?",
+          "reference_standalone": null,
+          "standalone": "Какие пилюли продаёт лавка «Нефритовый лотос»?",
+          "incomplete": false,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 1485,
+            "completion_tokens": 38,
+            "total_tokens": 1523,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.00024555,
+              "allowance": 0.00029466,
+              "tokens": {
+                "input": 1485,
+                "output": 38,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.818785299998126,
+          "evidence": [
+            "Пилюля собирания ци за 8 лянов серебра: она ускоряет накопление ци при медитации"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Молодой господин, позвольте мне, скромному хранителю свитков, ответить вам по записям Павильона. В лавке «Нефритовый лотос», что в Долине Нефритового Лотоса, продаются, во-первых, Пилюля собирания ци за 8 лянов серебра — она ускоряет накопление ци при медитации; во-вторых, Пилюля Лазурного Прорыва за 3 духовных камня — она помогает прорыву на третью ступень Очищения ци. Сверх того, там же предлагают Порошок от змеиного яда за 600 медяков и Киноварную пыль за 1200 медяков. Держит лавку лекарка Мэй Сюэ, и, как гласит запись, в долг она не даёт. В сём деле, как учит древний трактат «О мере и цене», всякая вещь имеет свою цену, и мудрый сверяет её прежде, чем просить. Засим, молодой господин, если пожелаете узнать о свойствах сих снадобий подробнее, обращайтесь к свиткам школы целителей.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 1284,
+              "completion_tokens": 554,
+              "total_tokens": 1838,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00044974,
+                "allowance": 0.00053968,
+                "tokens": {
+                  "input": 772,
+                  "output": 554,
+                  "reasoning": 0,
+                  "cache_read": 512,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 8.316114300003392,
+            "sources": [
+              {
+                "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+                "source": "archive/nefritovy-lotos.md",
+                "section": "Долина Нефритового Лотоса"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+                "text": "В лавке «Нефритовый лотос» продаётся Пилюля собирания ци за 8 лянов серебра: она ускоряет накопление ци при медитации."
+              },
+              {
+                "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+                "text": "Там же есть Пилюля Лазурного Прорыва за 3 духовных камня: она помогает прорыву на третью ступень Очищения ци."
+              },
+              {
+                "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+                "text": "Порошок от змеиного яда стоит 600 медяков, Киноварная пыль — 1200 медяков."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "archive/nefritovy-lotos.md"
+            ],
+            "rows": [
+              {
+                "source": "archive/nefritovy-lotos.md",
+                "chunk_ids": [
+                  "fixed:archive/nefritovy-lotos:0000"
+                ],
+                "sections": [
+                  "Долина Нефритового Лотоса"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:archive/nefritovy-lotos:0000"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.7979346513748169,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 2,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 8.316114300003392
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Какие пилюли продаёт лавка «Нефритовый лотос»?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+                "evidence": "Пилюля собирания ци за 8 лянов серебра: она ускоряет накопление ци при медитации"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+                "evidence": "Пилюля собирания ци за 8 лянов серебра: она ускоряет накопление ци при медитации"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 2
+            },
+            "original": null
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 12,
+          "user": "а сколько за неё попросят?",
+          "reference_standalone": "Сколько стоит Пилюля собирания ци?",
+          "standalone": "Сколько стоит Пилюля Лазурного Прорыва в лавке «Нефритовый лотос» в Долине Нефритового Лотоса?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 1577,
+            "completion_tokens": 57,
+            "total_tokens": 1634,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.00027075,
+              "allowance": 0.0003249,
+              "tokens": {
+                "input": 1577,
+                "output": 57,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 2.1623365999985253,
+          "evidence": [
+            "Пилюля собирания ци из лавки «Нефритовый лотос» — 8 лянов серебра"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Молодой господин, в свитках Павильона о лавке «Нефритовый лотос» в Долине Нефритового Лотоса записано прямо и недвусмысленно: Пилюля Лазурного Прорыва оценена в три духовных камня. Как говаривал древний мудрец, «всякой вещи своя мера», и здесь мера сия означена без торга и без утайки. Заметьте при том, что рядом, в той же лавке, Пилюля собирания ци идёт за восемь лянов серебра, а порошки и снадобья считаются в медяках, — оттого и надлежит вам различать, какою монетою платят за ту или иную склянку. Лавку же держит лекарка Мэй Сюэ, и, по свидетельству свитка, в долг она не даёт, а сие для странника немаловажно. Трактат о снадобьях учит: прежде чем просить, испроси цену, ибо просящий без цены уподобляется слепцу на торжище. Итак, готовьте три духовных камня, и Пилюля Лазурного Прорыва, что помогает прорыву на третью ступень Очищения ци, будет ваша.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 1105,
+              "completion_tokens": 504,
+              "total_tokens": 1609,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00039289,
+                "allowance": 0.00047146,
+                "tokens": {
+                  "input": 593,
+                  "output": 504,
+                  "reasoning": 0,
+                  "cache_read": 512,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 8.444323899995652,
+            "sources": [
+              {
+                "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+                "source": "archive/nefritovy-lotos.md",
+                "section": "Долина Нефритового Лотоса"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+                "text": "Там же есть Пилюля Лазурного Прорыва за 3 духовных камня: она помогает прорыву на третью ступень Очищения ци."
+              },
+              {
+                "chunk_id": "fixed:archive/nefritovy-lotos:0000",
+                "text": "Лекарка Мэй Сюэ держит лавку и продаёт пилюли, в долг не даёт."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "archive/nefritovy-lotos.md"
+            ],
+            "rows": [
+              {
+                "source": "archive/nefritovy-lotos.md",
+                "chunk_ids": [
+                  "fixed:archive/nefritovy-lotos:0000"
+                ],
+                "sections": [
+                  "Долина Нефритового Лотоса"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:archive/nefritovy-lotos:0000"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.7555409669876099,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 1,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 8.444323899995652
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Сколько стоит Пилюля Лазурного Прорыва в лавке «Нефритовый лотос» в Долине Нефритового Лотоса?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 5,
+                "chunk_id": "fixed:archive/dengi-devyati-rek:0000",
+                "evidence": "Пилюля собирания ци из лавки «Нефритовый лотос» — 8 лянов серебра"
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 1
+            },
+            "original": {
+              "query": "а сколько за неё попросят?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:archive/dengi-devyati-rek:0000",
+                "evidence": "Пилюля собирания ци из лавки «Нефритовый лотос» — 8 лянов серебра"
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 2
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 13,
+          "user": "а кто по ночам уводит у них товары?",
+          "reference_standalone": "Кто забирает пилюли из лавки «Нефритовый лотос» по ночам?",
+          "standalone": "Кто по ночам уводит товары из лавки «Нефритовый лотос» в Долине Нефритового Лотоса?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 1699,
+            "completion_tokens": 54,
+            "total_tokens": 1753,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.00028725,
+              "allowance": 0.0003447,
+              "tokens": {
+                "input": 1699,
+                "output": 54,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.6467130999953952,
+          "evidence": [
+            "Будто бы их забирает человек в сером плаще, которого зовут Слепой Сун"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Молодой господин, в свитках Павильона записано, что по ночам из лавки «Нефритовый лотос» уходят пилюли, которых нет в книге учёта, и будто бы забирает их человек в сером плаще, коего зовут Слепой Сун, платящий серебром, а не медяками. Лекарка же Мэй Сюэ на такие разговоры лишь качает головой: в долг, мол, не даёт, а что уходит ночью — не её дело. Как говаривал древний мудрец, «слухом земля полнится», и в сем свитке молва названа прямо, без обиняков; посему, молодой господин, ответ сей почерпнут из записанного предания, а не из домыслов моих.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 962,
+              "completion_tokens": 384,
+              "total_tokens": 1346,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00029944,
+                "allowance": 0.00035932,
+                "tokens": {
+                  "input": 450,
+                  "output": 384,
+                  "reasoning": 0,
+                  "cache_read": 512,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 6.7636089000006905,
+            "sources": [
+              {
+                "chunk_id": "fixed:rumors/lotos-pilyuli:0000",
+                "source": "rumors/lotos-pilyuli.md",
+                "section": "Ночные пилюли Нефритового Лотоса"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:rumors/lotos-pilyuli:0000",
+                "text": "Говорят, что по ночам из лавки «Нефритовый лотос» уходят пилюли, которых нет в книге учёта. Будто бы их забирает человек в сером плаще, которого зовут Слепой Сун, и платит он серебром, а не медяками."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "rumors/lotos-pilyuli.md"
+            ],
+            "rows": [
+              {
+                "source": "rumors/lotos-pilyuli.md",
+                "chunk_ids": [
+                  "fixed:rumors/lotos-pilyuli:0000"
+                ],
+                "sections": [
+                  "Ночные пилюли Нефритового Лотоса"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:rumors/lotos-pilyuli:0000"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.702698290348053,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 1,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 6.7636089000006905
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Кто по ночам уводит товары из лавки «Нефритовый лотос» в Долине Нефритового Лотоса?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:rumors/lotos-pilyuli:0000",
+                "evidence": "Будто бы их забирает человек в сером плаще, которого зовут Слепой Сун"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:rumors/lotos-pilyuli:0000",
+                "evidence": "Будто бы их забирает человек в сером плаще, которого зовут Слепой Сун"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 1
+            },
+            "original": {
+              "query": "а кто по ночам уводит у них товары?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:rumors/lotos-pilyuli:0000",
+                "evidence": "Будто бы их забирает человек в сером плаще, которого зовут Слепой Сун"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:rumors/lotos-pilyuli:0000",
+                "evidence": "Будто бы их забирает человек в сером плаще, которого зовут Слепой Сун"
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 1
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 14,
+          "user": "и чем сектанты в драке берут?",
+          "reference_standalone": "Что за главная техника у секты Кровавой Луны?",
+          "standalone": "Чем сектанты берут в драке?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 1620,
+            "completion_tokens": 29,
+            "total_tokens": 1649,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.00022277,
+              "allowance": 0.00026732,
+              "tokens": {
+                "input": 1364,
+                "output": 29,
+                "reasoning": 0,
+                "cache_read": 256,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.8001240999947186,
+          "evidence": [
+            "Ладонь Кровавой Луны: круг Основания, семь форм, отравляет ци противника"
+          ],
+          "refusal": "reranker_empty",
+          "answer": {
+            "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+            "known": false,
+            "mode": "rag",
+            "usage": {},
+            "latency": 4.542094800002815,
+            "sources": [],
+            "quotes": []
+          },
+          "sources": {
+            "present": false,
+            "count": 0,
+            "files": [],
+            "rows": [],
+            "chunk_ids": [],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.6073453426361084,
+            "threshold_pass": true,
+            "best_rerank": 1,
+            "context_count": 0,
+            "rerank_cached": false,
+            "note": "реранкер не оставил фрагментов",
+            "latency": 4.542094800002815
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Чем сектанты берут в драке?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 0
+            },
+            "original": {
+              "query": "и чем сектанты в драке берут?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 2
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 15,
+          "user": "Бай Шу, напомни, к чему мы готовимся?",
+          "reference_standalone": null,
+          "standalone": "Бай Шу, напомни, к чему мы готовимся?",
+          "incomplete": false,
+          "intent": "memory",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 1380,
+            "completion_tokens": 35,
+            "total_tokens": 1415,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.00017155,
+              "allowance": 0.00020586,
+              "tokens": {
+                "input": 996,
+                "output": 35,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.9720954000003985,
+          "evidence": [],
+          "refusal": null,
+          "answer": {
+            "text": "Память задачи:\n- цель: вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван\n- условие: снаряжение: всего 60 лянов серебра\n\nПоследние уточнения: а кто по ночам уводит у них товары? / и чем сектанты в драке берут?",
+            "known": true,
+            "mode": "memory",
+            "usage": {},
+            "latency": 2.8686578999986523,
+            "sources": [
+              {
+                "chunk_id": "memory:цель",
+                "source": "память задачи",
+                "section": "цель"
+              },
+              {
+                "chunk_id": "memory:условие: снаряжение",
+                "source": "память задачи",
+                "section": "условие: снаряжение"
+              }
+            ],
+            "quotes": []
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "память задачи"
+            ],
+            "rows": [
+              {
+                "source": "память задачи",
+                "chunk_ids": [
+                  "memory:цель",
+                  "memory:условие: снаряжение"
+                ],
+                "sections": [
+                  "цель",
+                  "условие: снаряжение"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "memory:цель",
+              "memory:условие: снаряжение"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.5957630276679993,
+            "threshold_pass": null,
+            "best_rerank": null,
+            "context_count": 5,
+            "rerank_cached": null,
+            "note": "память задачи: порог не применяется",
+            "latency": null
+          },
+          "retrieval": {
+            "standalone": null,
+            "original": null
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+              "условие: снаряжение": "всего 60 лянов серебра"
+            },
+            "goal_share": 0.7777777777777778
+          },
+          "goal_share_answer": 0.7777777777777778
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "role": "master",
+      "goal": "Подготовить задание для Лу Чэня по мотивам канона «Путь»: первое дело героя, где сюжет двигают долг и цена выбора, а не «убей монстра».",
+      "constraints": [
+        "требование: сюжет держится на долге и цене выбора, а не на «убей монстра»",
+        "условие: не вводить золотое ядро и трибуляции как канон «Пути»",
+        "условие: писать в стиле «Пути», не копируя текст книг"
+      ],
+      "tau": 0.59,
+      "collections": "все",
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Собираю задание для Лу Чэня по канону «Путь»: первое его дело, и сюжет должен держаться на долге и цене выбора, а не на «убей монстра». Напомни этапы Возвышения.",
+          "reference_standalone": null,
+          "standalone": "Напомни этапы Возвышения в мире уся по канону «Путь»",
+          "incomplete": false,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 457,
+            "completion_tokens": 100,
+            "total_tokens": 557,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.00012855,
+              "allowance": 0.00015426,
+              "tokens": {
+                "input": 457,
+                "output": 100,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.7050858000002336,
+          "evidence": [
+            "Меридианы, тело; после 10 — Воин",
+            "Переломный этап; Небесные Испытания"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Возвышение состоит из 7 этапов по 10 звёзд: Закалка → Воин Развития Духа → Мастер Духовной Силы → Предводитель Воинов → Властелин Духа → Повелитель Стихии → Небесный Воин. На Воине создаётся первое средоточие, на Предводителе — второе, на Властелине — третье и эссенция духа.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 2511,
+              "completion_tokens": 396,
+              "total_tokens": 2907,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00061425,
+                "allowance": 0.0007371,
+                "tokens": {
+                  "input": 2511,
+                  "output": 396,
+                  "reasoning": 0,
+                  "cache_read": 0,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 9.596071300002222,
+            "sources": [
+              {
+                "chunk_id": "fixed:00_AGENT_QUICKSTART:0002",
+                "source": "knowledge/00_AGENT_QUICKSTART.md",
+                "section": "1. Десять фактов канона «Пути»"
+              },
+              {
+                "chunk_id": "fixed:VERIFICATION:0003",
+                "source": "knowledge/VERIFICATION.md",
+                "section": "2. Ключевые исправления (по сравнению с черновиком v1.0)"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:00_AGENT_QUICKSTART:0002",
+                "text": "Люди тренируют **меридианы**, собирают **звёзды** (по 10 на этап) и проходят этапы: **Закалка → Воин Развития Духа → Мастер Духовной Силы → Предводитель Воинов → Властелин Духа → Повелитель Стихии → Небесный Воин**."
+              },
+              {
+                "chunk_id": "fixed:VERIFICATION:0003",
+                "text": "**Воин** создаёт **первое средоточие** (район солнечного сплетения), открывает **узлы** меридиан."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 2,
+            "files": [
+              "knowledge/00_AGENT_QUICKSTART.md",
+              "knowledge/VERIFICATION.md"
+            ],
+            "rows": [
+              {
+                "source": "knowledge/00_AGENT_QUICKSTART.md",
+                "chunk_ids": [
+                  "fixed:00_AGENT_QUICKSTART:0002"
+                ],
+                "sections": [
+                  "1. Десять фактов канона «Пути»"
+                ]
+              },
+              {
+                "source": "knowledge/VERIFICATION.md",
+                "chunk_ids": [
+                  "fixed:VERIFICATION:0003"
+                ],
+                "sections": [
+                  "2. Ключевые исправления (по сравнению с черновиком v1.0)"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:00_AGENT_QUICKSTART:0002",
+              "fixed:VERIFICATION:0003"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.7483387589454651,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 5,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 9.596071300002222
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Напомни этапы Возвышения в мире уся по канону «Путь»",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 2,
+                "chunk_id": "fixed:02_put_ignatov/00_one_page_canon:0000",
+                "evidence": "Меридианы, тело; после 10 — Воин"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:02_put_ignatov/00_one_page_canon:0000",
+                "evidence": "Меридианы, тело; после 10 — Воин"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 5
+            },
+            "original": null
+          },
+          "facts": {
+            "written": [
+              {
+                "key": "цель",
+                "op": "set",
+                "value": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»"
+              }
+            ],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 2,
+          "user": "а на чём герой переходит с этапа на этап? И помни: никаких золотых ядер и трибуляций — это не канон «Пути».",
+          "reference_standalone": "Как происходит прорыв на новый этап Возвышения?",
+          "standalone": "На чём герой переходит с этапа на этап при Возвышении в каноне «Путь»?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 658,
+            "completion_tokens": 82,
+            "total_tokens": 740,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 9.145e-05,
+              "allowance": 0.00010974,
+              "tokens": {
+                "input": 274,
+                "output": 82,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.5505934999964666,
+          "evidence": [
+            "Прорыв — это сцена, а не просто трата очков",
+            "Успех / частичный успех / провал с ценой"
+          ],
+          "refusal": "reranker_empty",
+          "answer": {
+            "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+            "known": false,
+            "mode": "rag",
+            "usage": {},
+            "latency": 2.2041557999982615,
+            "sources": [],
+            "quotes": []
+          },
+          "sources": {
+            "present": false,
+            "count": 0,
+            "files": [],
+            "rows": [],
+            "chunk_ids": [],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.7592769861221313,
+            "threshold_pass": true,
+            "best_rerank": 1,
+            "context_count": 0,
+            "rerank_cached": false,
+            "note": "реранкер не оставил фрагментов",
+            "latency": 2.2041557999982615
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "На чём герой переходит с этапа на этап при Возвышении в каноне «Путь»?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 0
+            },
+            "original": {
+              "query": "а на чём герой переходит с этапа на этап? И помни: никаких золотых ядер и трибуляций — это не канон «Пути».",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 2
+            }
+          },
+          "facts": {
+            "written": [
+              {
+                "key": "требование: что",
+                "op": "set",
+                "value": "никаких золотых ядер и трибуляций — это не канон «Пути»"
+              }
+            ],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+              "требование: что": "никаких золотых ядер и трибуляций — это не канон «Пути»"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 3,
+          "user": "Теперь Указы: что записано? И материал берём по мотивам — текст книг не копируем.",
+          "reference_standalone": null,
+          "standalone": "Что записано об Указах в каноне «Путь»?",
+          "incomplete": false,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 760,
+            "completion_tokens": 65,
+            "total_tokens": 825,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 7.774e-05,
+              "allowance": 9.328e-05,
+              "tokens": {
+                "input": 248,
+                "output": 65,
+                "reasoning": 0,
+                "cache_read": 512,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.6319913000043016,
+          "evidence": [
+            "печать, наложенная на человека (или место), видимая как символ/знак",
+            "Указ действует на тех, кто ниже по Возвышению; выше — сопротивляется"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "В каноне «Путь» Указы — это ментальные печати; они бывают двухцветные и трёхцветные, действуют на нижестоящих по Возвышению, а снять их можно, убив наложившего или превзойдя его. Указы Альянса Тысячи Сект более совершенны, чем имперские, и Леград учится у обеих традиций.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 2462,
+              "completion_tokens": 426,
+              "total_tokens": 2888,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.0006249,
+                "allowance": 0.00074988,
+                "tokens": {
+                  "input": 2462,
+                  "output": 426,
+                  "reasoning": 0,
+                  "cache_read": 0,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 5.140753300001961,
+            "sources": [
+              {
+                "chunk_id": "fixed:02_put_ignatov/00_one_page_canon:0002",
+                "source": "knowledge/02_put_ignatov/00_one_page_canon.md",
+                "section": "Стражи Границ (отдельный Орден)"
+              },
+              {
+                "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0019",
+                "source": "knowledge/02_put_ignatov/01_canon_bible.md",
+                "section": "5. Сила за одну страницу › 5.3. Указы"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:02_put_ignatov/00_one_page_canon:0002",
+                "text": "Ментальные печати; **двухцветные/трёхцветные**."
+              },
+              {
+                "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0019",
+                "text": "Указ действует на тех, кто **ниже по Возвышению**; выше — сопротивляется или не поддаётся."
+              },
+              {
+                "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0019",
+                "text": "У **Альянса Тысячи Сект** своя, более совершенная традиция Указов; Империя также использует печати."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 2,
+            "files": [
+              "knowledge/02_put_ignatov/00_one_page_canon.md",
+              "knowledge/02_put_ignatov/01_canon_bible.md"
+            ],
+            "rows": [
+              {
+                "source": "knowledge/02_put_ignatov/00_one_page_canon.md",
+                "chunk_ids": [
+                  "fixed:02_put_ignatov/00_one_page_canon:0002"
+                ],
+                "sections": [
+                  "Стражи Границ (отдельный Орден)"
+                ]
+              },
+              {
+                "source": "knowledge/02_put_ignatov/01_canon_bible.md",
+                "chunk_ids": [
+                  "fixed:02_put_ignatov/01_canon_bible:0019"
+                ],
+                "sections": [
+                  "5. Сила за одну страницу › 5.3. Указы"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:02_put_ignatov/00_one_page_canon:0002",
+              "fixed:02_put_ignatov/01_canon_bible:0019"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.6265608072280884,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 5,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 5.140753300001961
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Что записано об Указах в каноне «Путь»?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 2,
+                "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0019",
+                "evidence": "Указ действует на тех, кто ниже по Возвышению; выше — сопротивляется"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 2,
+                "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0019",
+                "evidence": "Указ действует на тех, кто ниже по Возвышению; выше — сопротивляется"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 5
+            },
+            "original": null
+          },
+          "facts": {
+            "written": [
+              {
+                "key": "требование: материал",
+                "op": "set",
+                "value": "брать по мотивам, текст книг не копировать"
+              }
+            ],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+              "требование: что": "никаких золотых ядер и трибуляций — это не канон «Пути»",
+              "требование: материал": "брать по мотивам, текст книг не копировать"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.1875
+        },
+        {
+          "turn": 4,
+          "user": "а как снять тот, что уже на герое?",
+          "reference_standalone": "Как снять Указ с человека?",
+          "standalone": "Как снять Указ, который уже наложен на героя, по канону «Путь»?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 899,
+            "completion_tokens": 42,
+            "total_tokens": 941,
+            "prompt_tokens_details": {
+              "cached_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 6.597e-05,
+              "allowance": 7.916e-05,
+              "tokens": {
+                "input": 259,
+                "output": 42,
+                "reasoning": 0,
+                "cache_read": 640,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.5444698999999673,
+          "evidence": [
+            "Снять Указ можно, убив наложившего или превзойдя его"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "По канону «Путь» Указ можно снять, убив наложившего его мастера или превзойдя его; также упоминаются поиск другого Мастера, артефакт и цена.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 2489,
+              "completion_tokens": 340,
+              "total_tokens": 2829,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00057735,
+                "allowance": 0.00069282,
+                "tokens": {
+                  "input": 2489,
+                  "output": 340,
+                  "reasoning": 0,
+                  "cache_read": 0,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 5.44758659999934,
+            "sources": [
+              {
+                "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0019",
+                "source": "knowledge/02_put_ignatov/01_canon_bible.md",
+                "section": "5. Сила за одну страницу › 5.3. Указы"
+              },
+              {
+                "chunk_id": "fixed:02_put_ignatov/03_cultivation_and_ukazy:0015",
+                "source": "knowledge/02_put_ignatov/03_cultivation_and_ukazy.md",
+                "section": "4. Указы: ментальная магия › 4.5. Этика и безопасность за столом"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0019",
+                "text": "Снять Указ можно, убив наложившего или превзойдя его."
+              },
+              {
+                "chunk_id": "fixed:02_put_ignatov/03_cultivation_and_ukazy:0015",
+                "text": "Снятие:\n  убить мастера; превзойти его; найти другого Мастера; артефакт; цена."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 2,
+            "files": [
+              "knowledge/02_put_ignatov/01_canon_bible.md",
+              "knowledge/02_put_ignatov/03_cultivation_and_ukazy.md"
+            ],
+            "rows": [
+              {
+                "source": "knowledge/02_put_ignatov/01_canon_bible.md",
+                "chunk_ids": [
+                  "fixed:02_put_ignatov/01_canon_bible:0019"
+                ],
+                "sections": [
+                  "5. Сила за одну страницу › 5.3. Указы"
+                ]
+              },
+              {
+                "source": "knowledge/02_put_ignatov/03_cultivation_and_ukazy.md",
+                "chunk_ids": [
+                  "fixed:02_put_ignatov/03_cultivation_and_ukazy:0015"
+                ],
+                "sections": [
+                  "4. Указы: ментальная магия › 4.5. Этика и безопасность за столом"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:02_put_ignatov/01_canon_bible:0019",
+              "fixed:02_put_ignatov/03_cultivation_and_ukazy:0015"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.6678777933120728,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 5,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 5.44758659999934
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Как снять Указ, который уже наложен на героя, по канону «Путь»?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0019",
+                "evidence": "Снять Указ можно, убив наложившего или превзойдя его"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:02_put_ignatov/01_canon_bible:0019",
+                "evidence": "Снять Указ можно, убив наложившего или превзойдя его"
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 5
+            },
+            "original": {
+              "query": "а как снять тот, что уже на герое?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 0
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+              "требование: что": "никаких золотых ядер и трибуляций — это не канон «Пути»",
+              "требование: материал": "брать по мотивам, текст книг не копировать"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.25
+        },
+        {
+          "turn": 5,
+          "user": "Какие символы вписывают в Указ?",
+          "reference_standalone": null,
+          "standalone": "Какие символы вписывают в Указ по канону «Путь»?",
+          "incomplete": false,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 910,
+            "completion_tokens": 39,
+            "total_tokens": 949,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.00012227,
+              "allowance": 0.00014672,
+              "tokens": {
+                "input": 654,
+                "output": 39,
+                "reasoning": 0,
+                "cache_read": 256,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.375757000001613,
+          "evidence": [
+            "Верность, Истина, Смерть, Сон, Служение"
+          ],
+          "refusal": "reranker_empty",
+          "answer": {
+            "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+            "known": false,
+            "mode": "rag",
+            "usage": {},
+            "latency": 2.1607757000019774,
+            "sources": [],
+            "quotes": []
+          },
+          "sources": {
+            "present": false,
+            "count": 0,
+            "files": [],
+            "rows": [],
+            "chunk_ids": [],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.6305992007255554,
+            "threshold_pass": true,
+            "best_rerank": 1,
+            "context_count": 0,
+            "rerank_cached": false,
+            "note": "реранкер не оставил фрагментов",
+            "latency": 2.1607757000019774
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Какие символы вписывают в Указ по канону «Путь»?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 0
+            },
+            "original": null
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+              "требование: что": "никаких золотых ядер и трибуляций — это не канон «Пути»",
+              "требование: материал": "брать по мотивам, текст книг не копировать"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 6,
+          "user": "От кого будет задание — поищи по канону патрона для первого дела.",
+          "reference_standalone": null,
+          "standalone": "Кто по канону «Путь» является патроном и выдаёт задание для первого дела Лу Чэня?",
+          "incomplete": false,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 818,
+            "completion_tokens": 45,
+            "total_tokens": 863,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.0001497,
+              "allowance": 0.00017964,
+              "tokens": {
+                "input": 818,
+                "output": 45,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.7876465000008466,
+          "evidence": [
+            "Орден Небесного Меча | Патрон/семья/цель; Академия, Павильоны, Город Меча"
+          ],
+          "refusal": "threshold",
+          "answer": {
+            "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+            "known": false,
+            "mode": "rag",
+            "usage": {},
+            "latency": 2.1142735999965225,
+            "sources": [],
+            "quotes": []
+          },
+          "sources": {
+            "present": false,
+            "count": 0,
+            "files": [],
+            "rows": [],
+            "chunk_ids": [],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.49433088302612305,
+            "threshold_pass": false,
+            "best_rerank": null,
+            "context_count": 0,
+            "rerank_cached": null,
+            "note": null,
+            "latency": 2.1142735999965225
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Кто по канону «Путь» является патроном и выдаёт задание для первого дела Лу Чэня?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 0
+            },
+            "original": null
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+              "требование: что": "никаких золотых ядер и трибуляций — это не канон «Пути»",
+              "требование: материал": "брать по мотивам, текст книг не копировать"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 7,
+          "user": "а кто станет мешать?",
+          "reference_standalone": "Какая фракция в «Пути» играет роль умного соперника?",
+          "standalone": "Кто станет мешать Лу Чэню в первом деле по канону «Путь»?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 796,
+            "completion_tokens": 41,
+            "total_tokens": 837,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 0.000144,
+              "allowance": 0.0001728,
+              "tokens": {
+                "input": 796,
+                "output": 41,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 2.071417700004531,
+          "evidence": [
+            "Дизир — не просто «злые богачи»; у него есть свои таланты, союзники, стратегия"
+          ],
+          "refusal": "threshold",
+          "answer": {
+            "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+            "known": false,
+            "mode": "rag",
+            "usage": {},
+            "latency": 0.6842839999953867,
+            "sources": [],
+            "quotes": []
+          },
+          "sources": {
+            "present": false,
+            "count": 0,
+            "files": [],
+            "rows": [],
+            "chunk_ids": [],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.48454034328460693,
+            "threshold_pass": false,
+            "best_rerank": null,
+            "context_count": 0,
+            "rerank_cached": null,
+            "note": null,
+            "latency": 0.6842839999953867
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Кто станет мешать Лу Чэню в первом деле по канону «Путь»?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 0
+            },
+            "original": {
+              "query": "а кто станет мешать?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 2
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+              "требование: что": "никаких золотых ядер и трибуляций — это не канон «Пути»",
+              "требование: материал": "брать по мотивам, текст книг не копировать"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 8,
+          "user": "и кто враг с ножом за спиной?",
+          "reference_standalone": "Какая фракция в «Пути» отведена врагу и тайне?",
+          "standalone": "Кто враг с ножом за спиной в каноне «Путь» — кто будет мешать первому делу Лу Чэня?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 734,
+            "completion_tokens": 51,
+            "total_tokens": 785,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 8.425e-05,
+              "allowance": 0.0001011,
+              "tokens": {
+                "input": 350,
+                "output": 51,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.7495993999982602,
+          "evidence": [
+            "Сектанты | Враг/тайна"
+          ],
+          "refusal": "threshold",
+          "answer": {
+            "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+            "known": false,
+            "mode": "rag",
+            "usage": {},
+            "latency": 2.607536000003165,
+            "sources": [],
+            "quotes": []
+          },
+          "sources": {
+            "present": false,
+            "count": 0,
+            "files": [],
+            "rows": [],
+            "chunk_ids": [],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.508786141872406,
+            "threshold_pass": false,
+            "best_rerank": null,
+            "context_count": 0,
+            "rerank_cached": null,
+            "note": null,
+            "latency": 2.607536000003165
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Кто враг с ножом за спиной в каноне «Путь» — кто будет мешать первому делу Лу Чэня?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 0
+            },
+            "original": {
+              "query": "и кто враг с ножом за спиной?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 2
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+              "требование: что": "никаких золотых ядер и трибуляций — это не канон «Пути»",
+              "требование: материал": "брать по мотивам, текст книг не копировать"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 9,
+          "user": "а кем он сам станет, если дело выгорит?",
+          "reference_standalone": "Какая фракция в «Пути» отведена игроку?",
+          "standalone": "Кем станет Лу Чэнь, если его первое дело выгорит, по канону «Путь»?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 717,
+            "completion_tokens": 44,
+            "total_tokens": 761,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 7.75e-05,
+              "allowance": 9.3e-05,
+              "tokens": {
+                "input": 333,
+                "output": 44,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.3558668999976362,
+          "evidence": [
+            "Сломанный Клинок | Фракция игрока"
+          ],
+          "refusal": "threshold",
+          "answer": {
+            "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+            "known": false,
+            "mode": "rag",
+            "usage": {},
+            "latency": 0.002347000001464039,
+            "sources": [],
+            "quotes": []
+          },
+          "sources": {
+            "present": false,
+            "count": 0,
+            "files": [],
+            "rows": [],
+            "chunk_ids": [],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.538316011428833,
+            "threshold_pass": false,
+            "best_rerank": null,
+            "context_count": 0,
+            "rerank_cached": null,
+            "note": null,
+            "latency": 0.002347000001464039
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Кем станет Лу Чэнь, если его первое дело выгорит, по канону «Путь»?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 0
+            },
+            "original": {
+              "query": "а кем он сам станет, если дело выгорит?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 0
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+              "требование: что": "никаких золотых ядер и трибуляций — это не канон «Пути»",
+              "требование: материал": "брать по мотивам, текст книг не копировать"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 10,
+          "user": "Стражи Границ — что записано о них?",
+          "reference_standalone": null,
+          "standalone": "Что записано о Стражах Границ?",
+          "incomplete": false,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 709,
+            "completion_tokens": 29,
+            "total_tokens": 738,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 6.73e-05,
+              "allowance": 8.076e-05,
+              "tokens": {
+                "input": 325,
+                "output": 29,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.1834210000015446,
+          "evidence": [
+            "шэн | 1 | Низший; не полноправный Страж",
+            "контроль Поясов, задания, ложь низшим, «тюремщики»"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Стражи Границ — Орден надзирателей, контролирующий доступ, информацию и задания; местные называют их тюремщиками. Они могут скрыть человека, дать задание, солгать низшим, не являются добром. Иерархия: шэн (1 перо, не полноправный) → эрий (первый полноправный) → шаул (3 пера) → керос → реол → гранд-реол; Магистр Стражей Границ — лидер Ордена.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 2484,
+              "completion_tokens": 503,
+              "total_tokens": 2987,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.0006744,
+                "allowance": 0.00080928,
+                "tokens": {
+                  "input": 2484,
+                  "output": 503,
+                  "reasoning": 0,
+                  "cache_read": 0,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 6.385214000001724,
+            "sources": [
+              {
+                "chunk_id": "fixed:02_put_ignatov/02_world_and_history:0010",
+                "source": "knowledge/02_put_ignatov/02_world_and_history.md",
+                "section": "3. Карта как социальная пирамида"
+              },
+              {
+                "chunk_id": "fixed:02_put_ignatov/04_factions_and_geography:0011",
+                "source": "knowledge/02_put_ignatov/04_factions_and_geography.md",
+                "section": "2. Канонические фракции › 2.8. Империя Сынов Неба"
+              },
+              {
+                "chunk_id": "fixed:VERIFICATION:0005",
+                "source": "knowledge/VERIFICATION.md",
+                "section": "3. Подтверждённые детали › 3.1. Возвышение"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:02_put_ignatov/02_world_and_history:0010",
+                "text": "**Стражи Границ** — Орден надзирателей, который контролирует доступ, информацию и задания. Местные называют их **тюремщиками**."
+              },
+              {
+                "chunk_id": "fixed:02_put_ignatov/04_factions_and_geography:0011",
+                "text": "Надзирают за границами Поясов; дают задания; могут скрывать людей; местные называют их **тюремщиками**."
+              },
+              {
+                "chunk_id": "fixed:VERIFICATION:0005",
+                "text": "**Магистр Стражей Границ** — лидер Ордена."
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 3,
+            "files": [
+              "knowledge/02_put_ignatov/02_world_and_history.md",
+              "knowledge/02_put_ignatov/04_factions_and_geography.md",
+              "knowledge/VERIFICATION.md"
+            ],
+            "rows": [
+              {
+                "source": "knowledge/02_put_ignatov/02_world_and_history.md",
+                "chunk_ids": [
+                  "fixed:02_put_ignatov/02_world_and_history:0010"
+                ],
+                "sections": [
+                  "3. Карта как социальная пирамида"
+                ]
+              },
+              {
+                "source": "knowledge/02_put_ignatov/04_factions_and_geography.md",
+                "chunk_ids": [
+                  "fixed:02_put_ignatov/04_factions_and_geography:0011"
+                ],
+                "sections": [
+                  "2. Канонические фракции › 2.8. Империя Сынов Неба"
+                ]
+              },
+              {
+                "source": "knowledge/VERIFICATION.md",
+                "chunk_ids": [
+                  "fixed:VERIFICATION:0005"
+                ],
+                "sections": [
+                  "3. Подтверждённые детали › 3.1. Возвышение"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:02_put_ignatov/02_world_and_history:0010",
+              "fixed:02_put_ignatov/04_factions_and_geography:0011",
+              "fixed:VERIFICATION:0005"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.6579946279525757,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 5,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 6.385214000001724
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Что записано о Стражах Границ?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 5
+            },
+            "original": null
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+              "требование: что": "никаких золотых ядер и трибуляций — это не канон «Пути»",
+              "требование: материал": "брать по мотивам, текст книг не копировать"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.0625
+        },
+        {
+          "turn": 11,
+          "user": "а где это всё происходит?",
+          "reference_standalone": "Из каких Поясов состоит мир «Пути»?",
+          "standalone": "Где происходит действие мира уся, связанное со Стражами Границ?",
+          "incomplete": true,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 795,
+            "completion_tokens": 35,
+            "total_tokens": 830,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 8.38e-05,
+              "allowance": 0.00010056,
+              "tokens": {
+                "input": 411,
+                "output": 35,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.57322629999544,
+          "evidence": [
+            "высшие выкачивают таланты из низших",
+            "Рам Вилор, клан Вилор; враг — Альянс Тысячи Сект"
+          ],
+          "refusal": null,
+          "answer": {
+            "text": "Действие, связанное со Стражами Границ, происходит в Шестом Поясе, на Поле Битвы клана Кунг — там находится Зал Стражей, место испытания.",
+            "known": true,
+            "mode": "rag",
+            "usage": {
+              "prompt_tokens": 2523,
+              "completion_tokens": 343,
+              "total_tokens": 2866,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go-plus",
+                "list_cost": 0.00058425,
+                "allowance": 0.0007011,
+                "tokens": {
+                  "input": 2523,
+                  "output": 343,
+                  "reasoning": 0,
+                  "cache_read": 0,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            },
+            "latency": 5.7618674999976065,
+            "sources": [
+              {
+                "chunk_id": "fixed:02_put_ignatov/04_factions_and_geography:0024",
+                "source": "knowledge/02_put_ignatov/04_factions_and_geography.md",
+                "section": "3. География: регионы › 3.10. Зал Стражей"
+              },
+              {
+                "chunk_id": "fixed:02_put_ignatov/04_factions_and_geography:0023",
+                "source": "knowledge/02_put_ignatov/04_factions_and_geography.md",
+                "section": "3. География: регионы › 3.9a. Шестой Пояс"
+              }
+            ],
+            "quotes": [
+              {
+                "chunk_id": "fixed:02_put_ignatov/04_factions_and_geography:0024",
+                "text": "Находится в **Шестом Поясе**, на Поле Битвы клана Кунг."
+              },
+              {
+                "chunk_id": "fixed:02_put_ignatov/04_factions_and_geography:0023",
+                "text": "| Ключевые места | Поле Битвы, Зал Стражей, земли Кунг, крепость Эрзум, Братство Камней |"
+              }
+            ]
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "knowledge/02_put_ignatov/04_factions_and_geography.md"
+            ],
+            "rows": [
+              {
+                "source": "knowledge/02_put_ignatov/04_factions_and_geography.md",
+                "chunk_ids": [
+                  "fixed:02_put_ignatov/04_factions_and_geography:0024",
+                  "fixed:02_put_ignatov/04_factions_and_geography:0023"
+                ],
+                "sections": [
+                  "3. География: регионы › 3.10. Зал Стражей",
+                  "3. География: регионы › 3.9a. Шестой Пояс"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "fixed:02_put_ignatov/04_factions_and_geography:0024",
+              "fixed:02_put_ignatov/04_factions_and_geography:0023"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.6400836110115051,
+            "threshold_pass": true,
+            "best_rerank": 3,
+            "context_count": 5,
+            "rerank_cached": false,
+            "note": null,
+            "latency": 5.7618674999976065
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Где происходит действие мира уся, связанное со Стражами Границ?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": true,
+              "before_count": 15,
+              "context_count": 5
+            },
+            "original": {
+              "query": "а где это всё происходит?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 1,
+                "chunk_id": "fixed:02_put_ignatov/00_one_page_canon:0003",
+                "evidence": "высшие выкачивают таланты из низших"
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 3
+            }
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+              "требование: что": "никаких золотых ядер и трибуляций — это не канон «Пути»",
+              "требование: материал": "брать по мотивам, текст книг не копировать"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 12,
+          "user": "И как писать Лу Чэня в духе книг — что гласит стайлгайд о репликах?",
+          "reference_standalone": null,
+          "standalone": "Что гласит стайлгайд о репликах Лу Чэня в духе книг?",
+          "incomplete": false,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 822,
+            "completion_tokens": 41,
+            "total_tokens": 863,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 9.145e-05,
+              "allowance": 0.00010974,
+              "tokens": {
+                "input": 438,
+                "output": 41,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.5708333000002312,
+          "evidence": [
+            "Персонажи постоянно определяют статус",
+            "каждая реплика должна менять баланс (информация, угроза, уступка, долг)"
+          ],
+          "refusal": "threshold",
+          "answer": {
+            "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+            "known": false,
+            "mode": "rag",
+            "usage": {},
+            "latency": 0.7098325999977533,
+            "sources": [],
+            "quotes": []
+          },
+          "sources": {
+            "present": false,
+            "count": 0,
+            "files": [],
+            "rows": [],
+            "chunk_ids": [],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.5715200901031494,
+            "threshold_pass": false,
+            "best_rerank": null,
+            "context_count": 0,
+            "rerank_cached": null,
+            "note": null,
+            "latency": 0.7098325999977533
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Что гласит стайлгайд о репликах Лу Чэня в духе книг?",
+              "vector": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "final": {
+                "id": null,
+                "hit": false,
+                "rank": null,
+                "chunk_id": null,
+                "evidence": null
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 2
+            },
+            "original": null
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+              "требование: что": "никаких золотых ядер и трибуляций — это не канон «Пути»",
+              "требование: материал": "брать по мотивам, текст книг не копировать"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 13,
+          "user": "а как тогда расписывать драки?",
+          "reference_standalone": null,
+          "standalone": "Как по стайлгайду расписывать драки (боевые сцены) в духе книг о Лу Чэне?",
+          "incomplete": false,
+          "intent": "knowledge",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 818,
+            "completion_tokens": 50,
+            "total_tokens": 868,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 9.625e-05,
+              "allowance": 0.0001155,
+              "tokens": {
+                "input": 434,
+                "output": 50,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.6447326999987126,
+          "evidence": [
+            "Тактика важнее силы",
+            "Не «он применил технику и победил»"
+          ],
+          "refusal": "threshold",
+          "answer": {
+            "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+            "known": false,
+            "mode": "rag",
+            "usage": {},
+            "latency": 2.6752093999966746,
+            "sources": [],
+            "quotes": []
+          },
+          "sources": {
+            "present": false,
+            "count": 0,
+            "files": [],
+            "rows": [],
+            "chunk_ids": [],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.5890021324157715,
+            "threshold_pass": false,
+            "best_rerank": null,
+            "context_count": 0,
+            "rerank_cached": null,
+            "note": null,
+            "latency": 2.6752093999966746
+          },
+          "retrieval": {
+            "standalone": {
+              "query": "Как по стайлгайду расписывать драки (боевые сцены) в духе книг о Лу Чэне?",
+              "vector": {
+                "id": null,
+                "hit": true,
+                "rank": 3,
+                "chunk_id": "fixed:02_put_ignatov/07_style_guide:0008",
+                "evidence": "Не «он применил технику и победил»"
+              },
+              "final": {
+                "id": null,
+                "hit": true,
+                "rank": 2,
+                "chunk_id": "fixed:02_put_ignatov/07_style_guide:0008",
+                "evidence": "Не «он применил технику и победил»"
+              },
+              "cached": false,
+              "before_count": 15,
+              "context_count": 5
+            },
+            "original": null
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+              "требование: что": "никаких золотых ядер и трибуляций — это не канон «Пути»",
+              "требование: материал": "брать по мотивам, текст книг не копировать"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.0
+        },
+        {
+          "turn": 14,
+          "user": "И напомни в конце: что нам в итоге нужно сделать?",
+          "reference_standalone": null,
+          "standalone": "Что нам в итоге нужно сделать по задаче с Лу Чэнем?",
+          "incomplete": false,
+          "intent": "memory",
+          "restore_ok": true,
+          "restore_error": "",
+          "restore_usage": {
+            "prompt_tokens": 821,
+            "completion_tokens": 34,
+            "total_tokens": 855,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go-plus",
+              "list_cost": 8.71e-05,
+              "allowance": 0.00010452,
+              "tokens": {
+                "input": 437,
+                "output": 34,
+                "reasoning": 0,
+                "cache_read": 384,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "restore_latency": 1.6884723999974085,
+          "evidence": [],
+          "refusal": null,
+          "answer": {
+            "text": "Память задачи:\n- цель: Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»\n- требование: материал: брать по мотивам, текст книг не копировать\n- требование: что: никаких золотых ядер и трибуляций — это не канон «Пути»\n\nПоследние уточнения: И как писать Лу Чэня в духе книг — что гласит стайлгайд о репликах? / а как тогда расписывать драки?",
+            "known": true,
+            "mode": "memory",
+            "usage": {},
+            "latency": 0.0022716000021318905,
+            "sources": [
+              {
+                "chunk_id": "memory:цель",
+                "source": "память задачи",
+                "section": "цель"
+              },
+              {
+                "chunk_id": "memory:требование: материал",
+                "source": "память задачи",
+                "section": "требование: материал"
+              },
+              {
+                "chunk_id": "memory:требование: что",
+                "source": "память задачи",
+                "section": "требование: что"
+              }
+            ],
+            "quotes": []
+          },
+          "sources": {
+            "present": true,
+            "count": 1,
+            "files": [
+              "память задачи"
+            ],
+            "rows": [
+              {
+                "source": "память задачи",
+                "chunk_ids": [
+                  "memory:цель",
+                  "memory:требование: материал",
+                  "memory:требование: что"
+                ],
+                "sections": [
+                  "цель",
+                  "требование: материал",
+                  "требование: что"
+                ]
+              }
+            ],
+            "chunk_ids": [
+              "memory:цель",
+              "memory:требование: материал",
+              "memory:требование: что"
+            ],
+            "dedupe_ok": true
+          },
+          "trace": {
+            "best_cosine": 0.530002772808075,
+            "threshold_pass": null,
+            "best_rerank": null,
+            "context_count": 5,
+            "rerank_cached": null,
+            "note": "память задачи: порог не применяется",
+            "latency": null
+          },
+          "retrieval": {
+            "standalone": null,
+            "original": null
+          },
+          "facts": {
+            "written": [],
+            "current": {
+              "цель": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+              "требование: что": "никаких золотых ядер и трибуляций — это не канон «Пути»",
+              "требование: материал": "брать по мотивам, текст книг не копировать"
+            },
+            "goal_share": 0.75
+          },
+          "goal_share_answer": 0.8125
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "answer": {
+      "prompt": 26341,
+      "completion": 8054,
+      "cached": 5632,
+      "reasoning": 0,
+      "calls": 18,
+      "list_cost": 0.00795569
+    },
+    "rerank": {
+      "prompt": 202993,
+      "completion": 7854,
+      "cached": 9216,
+      "reasoning": 0,
+      "calls": 42,
+      "list_cost": 0.03380659999999999
+    },
+    "restore": {
+      "prompt": 31084,
+      "completion": 1411,
+      "cached": 8576,
+      "reasoning": 0,
+      "calls": 29,
+      "list_cost": 0.00424851
+    }
+  },
+  "cost": {
+    "answer": 0.007955646,
+    "rerank": 0.033806598,
+    "restore": 0.0042485280000000005,
+    "total": 0.046010772
+  },
+  "timing": {
+    "total": 256.10596500000247
+  },
+  "summary": {
+    "turns": 29,
+    "knowledge_turns": 27,
+    "memory_turns": 2,
+    "evidence_turns": 27,
+    "incomplete_turns": 15,
+    "retrieval": {
+      "compared": 15,
+      "original": {
+        "vector": {
+          "hit": 3,
+          "total": 15
+        },
+        "final": {
+          "hit": 5,
+          "total": 15
+        }
+      },
+      "standalone": {
+        "vector": {
+          "hit": 9,
+          "total": 15
+        },
+        "final": {
+          "hit": 8,
+          "total": 15
+        }
+      },
+      "improved_final": [
+        3,
+        6,
+        8,
+        10,
+        4
+      ],
+      "worsened_final": [
+        12,
+        11
+      ],
+      "both_miss_final": [
+        14,
+        2,
+        7,
+        8,
+        9
+      ]
+    },
+    "sources": {
+      "answers": 20,
+      "with_sources": 20,
+      "knowledge": 18,
+      "knowledge_with_sources": 18,
+      "memory": 2,
+      "memory_with_sources": 2,
+      "knowledge_files": 16,
+      "knowledge_chunks": 27,
+      "dedupe_loss": []
+    },
+    "refusals": {
+      "evidence_turns": 27,
+      "unknown": 9,
+      "share": 0.3333333333333333,
+      "by_role": {
+        "pavilion": {
+          "evidence_turns": 14,
+          "known": 13,
+          "threshold": 0,
+          "model": 0,
+          "reranker_empty": 1,
+          "threshold_turns": []
+        },
+        "master": {
+          "evidence_turns": 13,
+          "known": 5,
+          "threshold": 6,
+          "model": 0,
+          "reranker_empty": 2,
+          "threshold_turns": [
+            {
+              "turn": 6,
+              "cosine": 0.49433088302612305
+            },
+            {
+              "turn": 7,
+              "cosine": 0.48454034328460693
+            },
+            {
+              "turn": 8,
+              "cosine": 0.508786141872406
+            },
+            {
+              "turn": 9,
+              "cosine": 0.538316011428833
+            },
+            {
+              "turn": 12,
+              "cosine": 0.5715200901031494
+            },
+            {
+              "turn": 13,
+              "cosine": 0.5890021324157715
+            }
+          ]
+        }
+      }
+    },
+    "goals": {
+      "named": 2,
+      "total": 2,
+      "by_dialog": [
+        {
+          "id": "d1",
+          "role": "pavilion",
+          "named": true,
+          "last_turn": 15,
+          "checkpoint_turn": 15,
+          "goal_share": 0.7777777777777778,
+          "goal_fact": "вернуть пропавший караван из Линьцзяна на восток по поручению торгового дома Ван",
+          "checkpoint_share": 0.7777777777777778,
+          "checkpoint_present": true,
+          "last_intent": "memory",
+          "last_mode": "memory",
+          "threshold_pass": null
+        },
+        {
+          "id": "d2",
+          "role": "master",
+          "named": true,
+          "last_turn": 14,
+          "checkpoint_turn": 14,
+          "goal_share": 0.8125,
+          "goal_fact": "Собрать задание для Лу Чэня по канону «Путь»: первое его дело, сюжет держится на долге и цене выбора, а не на «убей монстра»",
+          "checkpoint_share": 0.75,
+          "checkpoint_present": true,
+          "last_intent": "memory",
+          "last_mode": "memory",
+          "threshold_pass": null
+        }
+      ]
+    },
+    "facts": {
+      "writes": 5,
+      "keys": [
+        "требование: материал",
+        "требование: что",
+        "условие: снаряжение",
+        "цель"
+      ],
+      "first_goal_turn": 1
+    },
+    "reranker": {
+      "calls": 42,
+      "cached": 21
+    },
+    "restore": {
+      "calls": 29,
+      "fallbacks": 0
+    }
+  }
+}

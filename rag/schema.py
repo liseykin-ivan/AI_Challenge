@@ -66,7 +66,7 @@ class RagAnswer:
     """Ответ агента: текст, найденные фрагменты и (с Дня 24) источники с цитатами."""
 
     question: str
-    mode: str  # plain | rag
+    mode: str  # plain | rag | memory (День 25: ответ из памяти задачи)
     text: str
     hits: list[Hit]
     usage: dict
