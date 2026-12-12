@@ -1,0 +1,330 @@
+{
+  "day": 27,
+  "generated_at": "2026-12-12T21:15:54",
+  "runtime": {
+    "url": "http://localhost:11434",
+    "version": "0.40.22"
+  },
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "num_ctx": 4096,
+  "injection": "фейковый клиент: OOM, обрыв посреди ответа, стрим без done",
+  "scenarios": [
+    {
+      "id": "slow_load",
+      "kind": "slow_load",
+      "title": "Медленная загрузка модели",
+      "source": "real",
+      "prompt": "Объясни по-простому, зачем при закваске хлеба нужен этап автолиза и как он меняет мякиш.",
+      "expect": [
+        "loading",
+        "ready",
+        "token",
+        "done"
+      ],
+      "events": "queued, loading, ready, token×48, done",
+      "outcome": "done",
+      "cancelled": false,
+      "error": "",
+      "error_kind": "",
+      "message": "ответ получен: 48 токенов, TTFT 0,67 с, 83,2 tok/s",
+      "partial": "",
+      "metrics": {
+        "load_s": 4.86,
+        "ttft": 0.67,
+        "eval_tps": 83.2,
+        "latency": 1.24,
+        "completion_tokens": 48,
+        "tokens_streamed": 48,
+        "cancel_release_s": null,
+        "server_release_s": null,
+        "queue_wait_s": null,
+        "second_tokens": null,
+        "partial_chars": 0
+      },
+      "problems": [],
+      "ok": true
+    },
+    {
+      "id": "stream",
+      "kind": "stream",
+      "title": "Обычный потоковый ответ",
+      "source": "real",
+      "prompt": "Составь план на выходной день в Петербурге для двоих: три места, время и короткое обоснование выбора.",
+      "expect": [
+        "loading",
+        "ready",
+        "token",
+        "done"
+      ],
+      "events": "queued, loading, ready, token×64, done",
+      "outcome": "done",
+      "cancelled": false,
+      "error": "",
+      "error_kind": "",
+      "message": "ответ получен: 64 токенов, TTFT 0,65 с, 83,5 tok/s",
+      "partial": "",
+      "metrics": {
+        "load_s": 4.85,
+        "ttft": 0.65,
+        "eval_tps": 83.5,
+        "latency": 1.42,
+        "completion_tokens": 64,
+        "tokens_streamed": 64,
+        "cancel_release_s": null,
+        "server_release_s": null,
+        "queue_wait_s": null,
+        "second_tokens": null,
+        "partial_chars": 0
+      },
+      "problems": [],
+      "ok": true
+    },
+    {
+      "id": "concurrent",
+      "kind": "concurrent",
+      "title": "Второй запрос во время первого",
+      "source": "real",
+      "prompt": "Напиши черновик письма коллеге: попросить перенести встречу с четверга на пятницу, вежливо и без лишних формальностей.",
+      "expect": [
+        "queued",
+        "loading",
+        "ready",
+        "token",
+        "done"
+      ],
+      "events": "запрос 1: queued, loading, ready, token×64, done; запрос 2: queued, ready, token×64, done",
+      "outcome": "done",
+      "cancelled": false,
+      "error": "",
+      "error_kind": "",
+      "message": "ответ получен: 64 токенов, TTFT 0,64 с, 83,6 tok/s",
+      "partial": "",
+      "metrics": {
+        "load_s": 4.81,
+        "ttft": 0.64,
+        "eval_tps": 83.6,
+        "latency": 1.4,
+        "completion_tokens": 64,
+        "tokens_streamed": 64,
+        "cancel_release_s": null,
+        "server_release_s": null,
+        "queue_wait_s": 1.01,
+        "second_tokens": 64,
+        "partial_chars": 0
+      },
+      "problems": [],
+      "ok": true
+    },
+    {
+      "id": "cancel",
+      "kind": "cancel",
+      "title": "Отмена при уходе пользователя",
+      "source": "real",
+      "prompt": "Расскажи подробно об уходе за фикусом Бенджамина: полив, свет, пересадка, типичные ошибки и что делать при листопаде зимой.",
+      "expect": [
+        "loading",
+        "ready",
+        "token",
+        "done"
+      ],
+      "events": "queued, loading, ready, token×10, done",
+      "outcome": "cancelled",
+      "cancelled": true,
+      "error": "",
+      "error_kind": "",
+      "message": "отменено через 0,009 с после запроса, раннер освободился за 0,342 с; приложение не зависло",
+      "partial": "",
+      "metrics": {
+        "load_s": 0.35,
+        "ttft": null,
+        "eval_tps": null,
+        "latency": null,
+        "completion_tokens": null,
+        "tokens_streamed": 10,
+        "cancel_release_s": 0.009,
+        "server_release_s": 0.342,
+        "queue_wait_s": null,
+        "second_tokens": null,
+        "partial_chars": 0
+      },
+      "problems": [],
+      "ok": true
+    },
+    {
+      "id": "missing_model",
+      "kind": "missing_model",
+      "title": "Файл модели отсутствует",
+      "source": "real",
+      "prompt": "Переведи короткую инструкцию по сборке полки с русского на простой английский, сохранив нумерацию шагов.",
+      "expect": [
+        "loading",
+        "error"
+      ],
+      "events": "queued, loading, error",
+      "outcome": "error",
+      "cancelled": false,
+      "error": "модель «qwen2.5:99b-instruct-q4_K_M» не найдена: сделайте ollama pull qwen2.5:99b-instruct-q4_K_M.",
+      "error_kind": "missing_model",
+      "message": "отказ «missing_model»: модель «qwen2.5:99b-instruct-q4_K_M» не найдена: сделайте ollama pull qwen2.5:99b-instruct-q4_K_M.",
+      "partial": "",
+      "metrics": {
+        "load_s": null,
+        "ttft": null,
+        "eval_tps": null,
+        "latency": null,
+        "completion_tokens": null,
+        "tokens_streamed": 0,
+        "cancel_release_s": null,
+        "server_release_s": null,
+        "queue_wait_s": null,
+        "second_tokens": null,
+        "partial_chars": 0
+      },
+      "problems": [],
+      "ok": true
+    },
+    {
+      "id": "oom",
+      "kind": "oom",
+      "title": "Не хватило памяти при загрузке",
+      "source": "injection",
+      "prompt": "Составь список покупок на неделю для семьи из трёх человек с бюджетом и пометками, что уже есть дома.",
+      "expect": [
+        "loading",
+        "error"
+      ],
+      "events": "queued, loading, error",
+      "outcome": "error",
+      "cancelled": false,
+      "error": "HTTP 500: модели не хватило памяти. Ответ Ollama: model requires more system memory (12.3 GiB) than is available (8.1 GiB)",
+      "error_kind": "oom",
+      "message": "отказ «oom»: HTTP 500: модели не хватило памяти. Ответ Ollama: model requires more system memory (12.3 GiB) than is available (8.1 GiB)",
+      "partial": "",
+      "metrics": {
+        "load_s": null,
+        "ttft": null,
+        "eval_tps": null,
+        "latency": null,
+        "completion_tokens": null,
+        "tokens_streamed": 0,
+        "cancel_release_s": null,
+        "server_release_s": null,
+        "queue_wait_s": null,
+        "second_tokens": null,
+        "partial_chars": 0
+      },
+      "problems": [],
+      "ok": true
+    },
+    {
+      "id": "broken_stream",
+      "kind": "broken_stream",
+      "title": "Обрыв потока посреди ответа",
+      "source": "injection",
+      "prompt": "Напиши функцию на Python, которая находит самую длинную возрастающую подпоследовательность в списке чисел и возвращает её длину.",
+      "expect": [
+        "loading",
+        "ready",
+        "token",
+        "error"
+      ],
+      "events": "queued, loading, ready, token×10, error",
+      "outcome": "error",
+      "cancelled": false,
+      "error": "нет связи с Ollama: обрыв посреди ответа.",
+      "error_kind": "network",
+      "message": "отказ «network»: нет связи с Ollama: обрыв посреди ответа.",
+      "partial": "Локальная модель отвечает по частям: сначала приходит первый токен, потом ",
+      "metrics": {
+        "load_s": 0.05,
+        "ttft": null,
+        "eval_tps": null,
+        "latency": null,
+        "completion_tokens": null,
+        "tokens_streamed": 10,
+        "cancel_release_s": null,
+        "server_release_s": null,
+        "queue_wait_s": null,
+        "second_tokens": null,
+        "partial_chars": 73
+      },
+      "problems": [],
+      "ok": true
+    },
+    {
+      "id": "no_done",
+      "kind": "no_done",
+      "title": "Стрим закрылся без done",
+      "source": "injection",
+      "prompt": "Объясни, почему небо днём голубое, а на закате красное, простыми словами для пятиклассника.",
+      "expect": [
+        "loading",
+        "ready",
+        "token",
+        "error"
+      ],
+      "events": "queued, loading, ready, token×12, error",
+      "outcome": "error",
+      "cancelled": false,
+      "error": "генерация упала посреди ответа: стрим закрылся без done (нулевые метрики, finish_reason=None).",
+      "error_kind": "incomplete",
+      "message": "отказ «incomplete»: генерация упала посреди ответа: стрим закрылся без done (нулевые метрики, finish_reason=None).",
+      "partial": "Локальная модель отвечает по частям: сначала приходит первый токен, потом следующие, а ",
+      "metrics": {
+        "load_s": 0.05,
+        "ttft": null,
+        "eval_tps": null,
+        "latency": null,
+        "completion_tokens": null,
+        "tokens_streamed": 12,
+        "cancel_release_s": null,
+        "server_release_s": null,
+        "queue_wait_s": null,
+        "second_tokens": null,
+        "partial_chars": 86
+      },
+      "problems": [],
+      "ok": true
+    }
+  ],
+  "analysis": {
+    "real_ok": 5,
+    "real_total": 5,
+    "injected_ok": 3,
+    "injected_total": 3,
+    "load_s": 4.86,
+    "stream_ttft": 0.65,
+    "stream_tps": 83.5,
+    "queue_wait_s": 1.01,
+    "concurrent_tokens": [
+      64,
+      64
+    ],
+    "cancel_release_s": 0.009,
+    "server_release_s": 0.342,
+    "failure_partials": {
+      "oom": 0,
+      "broken_stream": 73,
+      "no_done": 86
+    },
+    "failures_reported": 3
+  },
+  "summary": [
+    "Сценарии: реальная модель 5/5, инжекции 3/3.",
+    "Медленная загрузка: 4,9 с до ready — пользователь видел loading, затем поток.",
+    "Стриминг: TTFT 0,65 с, 83,5 tok/s — ответ шёл по частям.",
+    "Очередь: второй запрос ждал 1,01 с, запросы не пересекались (токенов: 64 и 64).",
+    "Отмена: клиент отпустил стрим за 0,009 с, раннер освободился за 0,342 с.",
+    "Отказы (инжекция): понятные сообщения у 3/3; частичный текст сохранён — oom — 0 зн., broken_stream — 73 зн., no_done — 86 зн."
+  ],
+  "notes": [
+    "Реальные сценарии — базовая модель qwen2.5 7B Q4 через Ollama; `params.tokens` набора для живой модели — лимит `num_predict`, а не точное число токенов.",
+    "`oom`, `broken_stream`, `no_done` — контролируемая инжекция фейковым клиентом; реальный OOM не провоцировался (32B + большой контекст = риск свопа, §5.2 договора).",
+    "TTFT — время до первого токена стрима без загрузки модели; загрузка показана отдельной метрикой и событием `ready`.",
+    "Отмена идёт с `keep_alive=0`; освобождение раннера проверяется по `/api/ps`, клиентское время — от вызова `cancel` до события `done`.",
+    "Второй запрос встаёт в очередь одного воркера: событие `queued`, затем `loading`/`ready`/`token`; одновременной генерации нет.",
+    "Кусок ответа, успевший прийти до отказа, сохраняется в `error.partial` и показан в отчёте."
+  ],
+  "total_s": 34.2,
+  "stamp": "20261212_211554"
+}

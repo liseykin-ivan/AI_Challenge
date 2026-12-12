@@ -1,9 +1,10 @@
-"""Отчёты локального блока: ячейки Markdown, таблицы, наборы и отчёт Дня 26.
+"""Отчёты локального блока: ячейки Markdown, таблицы, наборы и отчёты Дней 26–27.
 
 Модуль общий для Дней 26–30 и ничего не печатает в консоль: скрипт дня собирает
-payload (словарь), `build_markdown` превращает его в текст отчёта, а файлы пишет
-сам скрипт. Числа в отчёте считаются только из payload, поэтому отчёт можно
-пересобрать из `results/day26_*.json` без запуска модели (`--demo --only report`).
+payload (словарь), `build_markdown` / `build_lifecycle_markdown` превращают его
+в текст отчёта, а файлы пишет сам скрипт. Числа в отчёте считаются только из
+payload, поэтому отчёт можно пересобрать из `results/dayN_*.json` без запуска
+модели (`--demo --only report`).
 """
 from __future__ import annotations
 
@@ -205,6 +206,108 @@ def build_markdown(payload: dict) -> str:
     return "\n".join(out)
 
 
+def events_text(events: list[dict]) -> str:
+    """Подпись событий по запросам: token×N вместо повторов, очередь видна по handle."""
+    order: list[int] = []
+    sequences: dict[int, list] = {}
+    for event in events:
+        handle_id = int(event.get("handle") or 0)
+        if handle_id not in sequences:
+            sequences[handle_id] = []
+            order.append(handle_id)
+        kind = event.get("type") or "?"
+        sequence = sequences[handle_id]
+        if kind == "token" and sequence and isinstance(sequence[-1], list):
+            sequence[-1][1] += 1
+        elif kind == "token":
+            sequence.append([kind, 1])
+        else:
+            sequence.append(kind)
+
+    def render(sequence: list) -> str:
+        return ", ".join(f"token×{item[1]}" if isinstance(item, list) else item
+                         for item in sequence)
+
+    if len(order) <= 1:
+        return render(sequences[order[0]]) if order else "—"
+    return "; ".join(f"запрос {handle_id}: {render(sequences[handle_id])}"
+                     for handle_id in order)
+
+
+def build_lifecycle_markdown(payload: dict) -> str:
+    """Markdown-отчёт Дня 27 по payload: сценарии, метрики, отказы и вывод."""
+    runtime = payload.get("runtime") or {}
+    out: list[str] = [
+        f"# День 27 — приложение поверх локальной модели — прогон "
+        f"{payload.get('generated_at') or '—'}",
+        "",
+        f"Рантайм: Ollama {runtime.get('version') or '—'} по адресу "
+        f"`{runtime.get('url')}`; модель `{payload.get('model')}`, "
+        f"`num_ctx={fmt(payload.get('num_ctx'))}`. Реальные сценарии идут на модели, "
+        f"отказы `oom`/`broken_stream`/`no_done` — контролируемая инжекция.",
+        "",
+        "## Сценарии",
+        "",
+    ]
+    rows = []
+    for item in payload.get("scenarios") or []:
+        status_text = STATUS_OK if item.get("ok") else (
+            "ошибка: " + "; ".join(item.get("problems") or [])[:180])
+        rows.append([f"`{item.get('id')}`", item.get("title"),
+                     "реальная" if item.get("source") == "real" else "инжекция",
+                     item.get("message"), _scenario_metrics(item), status_text])
+    out.append(table(["Сценарий", "Что проверяли", "Источник", "Поведение",
+                      "Метрики", "Статус"], rows, align="llllll"))
+
+    out += ["", "## Последовательность событий", ""]
+    for item in payload.get("scenarios") or []:
+        out.append(f"- `{item.get('id')}` — {item.get('events')}")
+
+    out += ["", "## Частичный ответ при обрыве", ""]
+    partials = [item for item in payload.get("scenarios") or []
+                if (item.get("partial") or "").strip()]
+    if partials:
+        for item in partials:
+            text = (item.get("partial") or "").strip().replace("\n", " ")
+            out.append(f"- **{item.get('id')}** ({item.get('metrics', {}).get('partial_chars')} "
+                       f"знаков): {text[:400]}")
+    else:
+        out.append("- обрывов с текстом не было")
+
+    out += ["", "## Итог", ""]
+    for line in payload.get("summary") or []:
+        out.append(f"- {line}")
+
+    out += ["", "## Как мерили", ""]
+    for note in payload.get("notes") or []:
+        out.append(f"- {note}")
+    out.append("")
+    return "\n".join(out)
+
+
+def _scenario_metrics(item: dict) -> str:
+    """Метрики сценария одной ячейкой: загрузка, TTFT, tok/s, очередь, отмена."""
+    values = item.get("metrics") or {}
+    parts: list[str] = []
+    if values.get("load_s"):
+        parts.append(f"загрузка {fmt(values.get('load_s'), 1)} с")
+    if values.get("ttft"):
+        parts.append(f"TTFT {fmt(values.get('ttft'), 2)} с")
+    if values.get("eval_tps"):
+        parts.append(f"{fmt(values.get('eval_tps'), 1)} tok/s")
+    if values.get("completion_tokens"):
+        parts.append(f"{fmt(values.get('completion_tokens'))} ток.")
+    if values.get("queue_wait_s") is not None:
+        parts.append(f"очередь {fmt(values.get('queue_wait_s'), 2)} с")
+    if values.get("cancel_release_s") is not None:
+        parts.append(f"отмена {fmt(values.get('cancel_release_s'), 3)} с")
+    if values.get("server_release_s") is not None:
+        parts.append(f"раннер освобождён за {fmt(values.get('server_release_s'), 3)} с")
+    if values.get("partial_chars"):
+        parts.append(f"частично {fmt(values.get('partial_chars'))} зн.")
+    return "; ".join(parts) or "—"
+
+
 def _params(payload: dict, tag: str) -> float | None:
     """Параметры модели в миллиардах: реестр payload, иначе разбор тега."""
     for item in payload.get("models") or []:
@@ -218,3 +321,63 @@ def normalise(text: str) -> str:
     """Текст без хвостовых пробелов и лишних пустых строк — для сверки отчёта."""
     lines = [line.rstrip() for line in text.replace("\r\n", "\n").split("\n")]
     return "\n".join(lines).strip()
+
+
+def analyse(payload: dict) -> dict:
+    """Ключевые цифры прогона из сценариев: без модели, для отчёта и проверки."""
+    scenarios = payload.get("scenarios") or []
+    real = [item for item in scenarios if item.get("source") == "real"]
+    injected = [item for item in scenarios if item.get("source") == "injection"]
+
+    def find(kind: str, source: str) -> dict:
+        return next((item for item in scenarios
+                     if item.get("kind") == kind and item.get("source") == source), {})
+
+    slow = find("slow_load", "real").get("metrics") or {}
+    stream = find("stream", "real").get("metrics") or {}
+    concurrent = find("concurrent", "real").get("metrics") or {}
+    cancel = find("cancel", "real").get("metrics") or {}
+    failures = [find(kind, "injection") for kind in
+                ("oom", "broken_stream", "no_done")]
+    return {
+        "real_ok": sum(1 for item in real if item.get("ok")),
+        "real_total": len(real),
+        "injected_ok": sum(1 for item in injected if item.get("ok")),
+        "injected_total": len(injected),
+        "load_s": slow.get("load_s"),
+        "stream_ttft": stream.get("ttft"),
+        "stream_tps": stream.get("eval_tps"),
+        "queue_wait_s": concurrent.get("queue_wait_s"),
+        "concurrent_tokens": [concurrent.get("completion_tokens"),
+                              concurrent.get("second_tokens")],
+        "cancel_release_s": cancel.get("cancel_release_s"),
+        "server_release_s": cancel.get("server_release_s"),
+        "failure_partials": {item.get("kind"): (item.get("metrics") or {}).get("partial_chars")
+                             for item in failures},
+        "failures_reported": sum(1 for item in failures if item.get("ok")),
+    }
+
+
+def build_summary(payload: dict) -> list[str]:
+    """Короткий итог для консоли и отчёта: цифры и поведение приложения."""
+    data = payload.get("analysis") or analyse(payload)
+    tokens = data.get("concurrent_tokens") or [None, None]
+    partials = data.get("failure_partials") or {}
+    partial_text = ", ".join(f"{kind} — {fmt(value or 0)} зн."
+                             for kind, value in partials.items())
+    lines = [
+        (f"Сценарии: реальная модель {data.get('real_ok')}/{data.get('real_total')}, "
+         f"инжекции {data.get('injected_ok')}/{data.get('injected_total')}."),
+        (f"Медленная загрузка: {fmt(data.get('load_s'), 1)} с до ready — "
+         f"пользователь видел loading, затем поток."),
+        (f"Стриминг: TTFT {fmt(data.get('stream_ttft'), 2)} с, "
+         f"{fmt(data.get('stream_tps'), 1)} tok/s — ответ шёл по частям."),
+        (f"Очередь: второй запрос ждал {fmt(data.get('queue_wait_s'), 2)} с, "
+         f"запросы не пересекались (токенов: {fmt(tokens[0])} и "
+         f"{fmt(tokens[1])})."),
+        (f"Отмена: клиент отпустил стрим за {fmt(data.get('cancel_release_s'), 3)} с, "
+         f"раннер освободился за {fmt(data.get('server_release_s'), 3)} с."),
+        (f"Отказы (инжекция): понятные сообщения у {data.get('failures_reported')}/3; "
+         f"частичный текст сохранён — {partial_text}"),
+    ]
+    return lines

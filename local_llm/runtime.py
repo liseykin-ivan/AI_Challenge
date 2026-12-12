@@ -177,6 +177,17 @@ class OllamaClient:
         """Загруженные в память модели и их размер в VRAM."""
         return self._get_json("/api/ps").get("models") or []
 
+    def load(self, model: str, *, keep_alive: str | int | None = None) -> None:
+        """Загружает модель в память без генерации (`/api/generate` с пустым промптом).
+
+        Нужен приложению Дня 27 для явной загрузки с индикатором: иначе модель
+        грузится неявно на первом запросе, и пользователь видит просто паузу.
+        """
+        payload: dict = {"model": model, "stream": False}
+        if keep_alive is not None:
+            payload["keep_alive"] = keep_alive
+        self._post_json("/api/generate", payload)
+
     def unload(self, model: str) -> None:
         """Выгружает модель из памяти (`keep_alive=0`); не загруженную не трогает."""
         if not any(item.get("name") == model or item.get("model") == model for item in self.ps()):
