@@ -1,0 +1,4875 @@
+{
+  "stamp": "20261212_235437",
+  "created_at": "2026-12-12T23:54:37",
+  "runtime": {
+    "ollama_url": "http://localhost:11434",
+    "ollama_version": "0.40.22"
+  },
+  "judge_model": "glm-5.3-flash",
+  "fixed": {
+    "temperature": 0.0,
+    "seed": 42,
+    "truncate": false,
+    "retrieval": "кэш Дня 28 (retrieval+реранк, budget=0)",
+    "embed_model": "bge-m3"
+  },
+  "questions": 10,
+  "cache": {
+    "path": "memory/local/retrieval_cache.json",
+    "generated_at": "2026-12-12T22:37:38",
+    "questions": 10,
+    "generating": 9,
+    "empty_ids": [
+      "q10"
+    ]
+  },
+  "variants": [
+    {
+      "key": "7b-q4_k_m-4k-base",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "quant": "Q4_K_M",
+      "params_b": 7.0,
+      "num_ctx": 4096,
+      "template": "base",
+      "axis": "опорная",
+      "correct": 6,
+      "total": 10,
+      "correct_ids": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q05",
+        "q06"
+      ],
+      "skipped_ids": [
+        "q10"
+      ],
+      "refusal_ids": [
+        "q07",
+        "q08",
+        "q09"
+      ],
+      "overflow_ids": [],
+      "length_ids": [],
+      "retries": 0,
+      "prompt_tokens": 13515,
+      "completion_tokens": 1509,
+      "judge_calls": 9,
+      "judge_usage": {
+        "prompt": 3361,
+        "completion": 427,
+        "cached": 0,
+        "reasoning": 0,
+        "calls": 9,
+        "list_cost": 0.0007176499999999999
+      },
+      "note": "",
+      "quality": 0.6,
+      "ram_peak_gb": 9.23,
+      "vram_gb": 4.43,
+      "size_gb": 4.36,
+      "offload_gb": 0.0,
+      "load_s": 4.95,
+      "elapsed": 52.6,
+      "eval_tps": 84.7,
+      "ttft": 0.84,
+      "latency": 3.39,
+      "rows": [
+        {
+          "id": "q01",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "8 лянов серебра",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Пилюля собирания ци стоит 8 лянов серебра"
+            ]
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1227,
+          "completion_tokens": 121,
+          "eval_tps": 87.1,
+          "ttft": 0.85,
+          "latency": 7.96,
+          "load_s": 4.95,
+          "judge_usage": {
+            "prompt_tokens": 342,
+            "completion_tokens": 37,
+            "total_tokens": 379,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 6.98e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 6.98e-05,
+              "tokens": {
+                "input": 342,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 1.918618499999866,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q02",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "Туманный питон из круга Основания самый опасный зверь ущелья и боится киновари, уязвим в глаза. Его опасность 7 из 10.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Туманный питон — самый опасный зверь ущелья",
+              "боится киновари"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 982,
+          "completion_tokens": 208,
+          "eval_tps": 86.7,
+          "ttft": 0.781,
+          "latency": 3.53,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 418,
+            "completion_tokens": 54,
+            "total_tokens": 472,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.97e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.97e-05,
+              "tokens": {
+                "input": 418,
+                "output": 54,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью соответствует ожиданию: туманный питон из круга Основания, боится киновари; все утверждения подтверждены цитатой.",
+          "judge_latency": 2.0208521999993536,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q03",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "На этапе Повелителя Стихии проходят Небесные Испытания.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Небесные Испытания проходят на этапе Повелителя Стихии"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2641,
+          "completion_tokens": 355,
+          "eval_tps": 86.9,
+          "ttft": 1.014,
+          "latency": 5.48,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 422,
+            "completion_tokens": 54,
+            "total_tokens": 476,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 9.03e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 9.03e-05,
+              "tokens": {
+                "input": 422,
+                "output": 54,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ожиданием: Небесные Испытания проходят на этапе Повелителя Стихии, обе цитаты это подтверждают.",
+          "judge_latency": 1.9208300999998755,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q04",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Леград становится шаулом в книге 15.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Леград становится шаулом в книге 15"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1441,
+          "completion_tokens": 162,
+          "eval_tps": 86.0,
+          "ttft": 0.859,
+          "latency": 3.1,
+          "load_s": 0.008,
+          "judge_usage": {
+            "prompt_tokens": 346,
+            "completion_tokens": 43,
+            "total_tokens": 389,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.34e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.34e-05,
+              "tokens": {
+                "input": 346,
+                "output": 43,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ожиданием (книга 15) и полностью подтверждён цитатой.",
+          "judge_latency": 2.3081693000003725,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q05",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Ранги Стражей Границ следуют следующему порядку: шэн (1 перо) → эрий (2 пера) → шаул (3 пера) → керос → реол → гранд-реол.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "шэн → эрий → шаул → керос → реол → гранд-реол"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2639,
+          "completion_tokens": 308,
+          "eval_tps": 86.8,
+          "ttft": 1.047,
+          "latency": 4.96,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 455,
+            "completion_tokens": 51,
+            "total_tokens": 506,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 9.375e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 9.375e-05,
+              "tokens": {
+                "input": 455,
+                "output": 51,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Порядок рангов полностью совпадает с ожиданием и подтверждён цитатой; детали о перьях также из цитаты.",
+          "judge_latency": 2.406921499999953,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q06",
+          "type": "design",
+          "correct": true,
+          "known": true,
+          "text": "Нельзя купить прорыв только за опыт. Нужны все три валюты.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "нельзя купить прорыв только за опыт",
+              "нужны все три валюты"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1504,
+          "completion_tokens": 163,
+          "eval_tps": 86.7,
+          "ttft": 0.901,
+          "latency": 3.15,
+          "load_s": 0.008,
+          "judge_usage": {
+            "prompt_tokens": 348,
+            "completion_tokens": 37,
+            "total_tokens": 385,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.07e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.07e-05,
+              "tokens": {
+                "input": 348,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 1.598338399999193,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q07",
+          "type": "design",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Долг на 30 — Указ убивает"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1044,
+          "completion_tokens": 64,
+          "eval_tps": 81.8,
+          "ttft": 0.672,
+          "latency": 1.81,
+          "load_s": 0.007,
+          "judge_usage": {
+            "prompt_tokens": 331,
+            "completion_tokens": 50,
+            "total_tokens": 381,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.465e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.465e-05,
+              "tokens": {
+                "input": 331,
+                "output": 50,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ключевого факта (Долг 30 — Указ убивает героя) и не подтверждён цитатами.",
+          "judge_latency": 1.8710693000011815,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q08",
+          "type": "data",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "15-я книга — Пробуждение. Пятый пояс",
+              "год выхода — 2024"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1007,
+          "completion_tokens": 64,
+          "eval_tps": 80.5,
+          "ttft": 0.715,
+          "latency": 1.91,
+          "load_s": 0.008,
+          "judge_usage": {
+            "prompt_tokens": 350,
+            "completion_tokens": 40,
+            "total_tokens": 390,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.25e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.25e-05,
+              "tokens": {
+                "input": 350,
+                "output": 40,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит названия 15-й книги и года выхода; цитаты не переданы.",
+          "judge_latency": 2.422992499999964,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q09",
+          "type": "data",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "в «Пути» вместо даньтянь — средоточие"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1030,
+          "completion_tokens": 64,
+          "eval_tps": 79.4,
+          "ttft": 0.76,
+          "latency": 1.96,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 349,
+            "completion_tokens": 61,
+            "total_tokens": 410,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.285e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.285e-05,
+              "tokens": {
+                "input": 349,
+                "output": 61,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ключевого факта: в «Пути» даньтяню соответствует «средоточие». Система не дала ответа, а цитаты не переданы.",
+          "judge_latency": 2.2559356999990996,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q10",
+          "type": "table",
+          "correct": false,
+          "known": false,
+          "text": "",
+          "facts": {},
+          "judge": null,
+          "refusal": "empty_retrieval",
+          "error": "",
+          "finish_reason": null,
+          "generation_attempts": 0,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "eval_tps": 0.0,
+          "ttft": 0.0,
+          "latency": 0.0,
+          "load_s": 0.0,
+          "judge_usage": {},
+          "judge_why": "",
+          "judge_latency": 0.0,
+          "judge_model": ""
+        }
+      ]
+    },
+    {
+      "key": "7b-q4_k_m-2k-base",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "quant": "Q4_K_M",
+      "params_b": 7.0,
+      "num_ctx": 2048,
+      "template": "base",
+      "axis": "контекст",
+      "correct": 4,
+      "total": 10,
+      "correct_ids": [
+        "q01",
+        "q02",
+        "q04",
+        "q06"
+      ],
+      "skipped_ids": [
+        "q10"
+      ],
+      "refusal_ids": [
+        "q03",
+        "q05",
+        "q07",
+        "q08",
+        "q09"
+      ],
+      "overflow_ids": [
+        "q03",
+        "q05"
+      ],
+      "length_ids": [],
+      "retries": 0,
+      "prompt_tokens": 8235,
+      "completion_tokens": 846,
+      "judge_calls": 7,
+      "judge_usage": {
+        "prompt": 2484,
+        "completion": 330,
+        "cached": 0,
+        "reasoning": 0,
+        "calls": 7,
+        "list_cost": 0.0005376
+      },
+      "note": "",
+      "quality": 0.4,
+      "ram_peak_gb": 9.23,
+      "vram_gb": 4.32,
+      "size_gb": 4.36,
+      "offload_gb": 0.04,
+      "load_s": 5.71,
+      "elapsed": 101.5,
+      "eval_tps": 85.5,
+      "ttft": 1.62,
+      "latency": 2.54,
+      "rows": [
+        {
+          "id": "q01",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "8 лянов серебра",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Пилюля собирания ци стоит 8 лянов серебра"
+            ]
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1227,
+          "completion_tokens": 121,
+          "eval_tps": 87.1,
+          "ttft": 6.599,
+          "latency": 8.37,
+          "load_s": 5.713,
+          "judge_usage": {
+            "prompt_tokens": 342,
+            "completion_tokens": 37,
+            "total_tokens": 379,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 6.98e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 6.98e-05,
+              "tokens": {
+                "input": 342,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 1.4590837999985524,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q02",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "Туманный питон из круга Основания самый опасный зверь ущелья и боится киновари, уязвим в глаза. Его опасность 7 из 10.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Туманный питон — самый опасный зверь ущелья",
+              "боится киновари"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 982,
+          "completion_tokens": 208,
+          "eval_tps": 84.9,
+          "ttft": 0.704,
+          "latency": 3.55,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 418,
+            "completion_tokens": 73,
+            "total_tokens": 491,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 9.92e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 9.92e-05,
+              "tokens": {
+                "input": 418,
+                "output": 73,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ содержит оба ключевых факта (туманный питон — самый опасный, боится киновари) и полностью подтверждён цитатой; доп. детали (глаза, 7/10) тоже есть в цитате.",
+          "judge_latency": 2.32895869999993,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q03",
+          "type": "canon",
+          "correct": false,
+          "known": false,
+          "text": "",
+          "facts": {},
+          "judge": null,
+          "refusal": "overflow",
+          "error": "LocalAppError: HTTP 400: запрос не помещается в num_ctx (переполнение контекста, truncate: false). Ответ Ollama: {\"error\":\"request (2641 tokens) exceeds the available context size (2048 tokens), try increasing it\"}",
+          "finish_reason": null,
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "eval_tps": 0.0,
+          "ttft": 0.0,
+          "latency": 0.77,
+          "load_s": 0.0,
+          "judge_usage": {},
+          "judge_why": "",
+          "judge_latency": 0.0,
+          "judge_model": ""
+        },
+        {
+          "id": "q04",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Леград становится шаулом в книге 15.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Леград становится шаулом в книге 15"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1441,
+          "completion_tokens": 162,
+          "eval_tps": 85.4,
+          "ttft": 0.836,
+          "latency": 3.09,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 346,
+            "completion_tokens": 43,
+            "total_tokens": 389,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.34e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.34e-05,
+              "tokens": {
+                "input": 346,
+                "output": 43,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ожиданием (книга 15) и полностью подтверждён цитатой.",
+          "judge_latency": 2.993449600000531,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q05",
+          "type": "canon",
+          "correct": false,
+          "known": false,
+          "text": "",
+          "facts": {},
+          "judge": null,
+          "refusal": "overflow",
+          "error": "LocalAppError: HTTP 400: запрос не помещается в num_ctx (переполнение контекста, truncate: false). Ответ Ollama: {\"error\":\"request (2639 tokens) exceeds the available context size (2048 tokens), try increasing it\"}",
+          "finish_reason": null,
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "eval_tps": 0.0,
+          "ttft": 0.0,
+          "latency": 0.8,
+          "load_s": 0.0,
+          "judge_usage": {},
+          "judge_why": "",
+          "judge_latency": 0.0,
+          "judge_model": ""
+        },
+        {
+          "id": "q06",
+          "type": "design",
+          "correct": true,
+          "known": true,
+          "text": "Нельзя купить прорыв только за опыт. Нужны все три валюты.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "нельзя купить прорыв только за опыт",
+              "нужны все три валюты"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1504,
+          "completion_tokens": 163,
+          "eval_tps": 87.8,
+          "ttft": 0.828,
+          "latency": 3.05,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 348,
+            "completion_tokens": 37,
+            "total_tokens": 385,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.07e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.07e-05,
+              "tokens": {
+                "input": 348,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 2.00988309999957,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q07",
+          "type": "design",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Долг на 30 — Указ убивает"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1044,
+          "completion_tokens": 64,
+          "eval_tps": 82.8,
+          "ttft": 0.646,
+          "latency": 1.79,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 331,
+            "completion_tokens": 50,
+            "total_tokens": 381,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.465e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.465e-05,
+              "tokens": {
+                "input": 331,
+                "output": 50,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ключевого факта (Долг 30 — Указ убивает героя) и не подтверждён цитатами.",
+          "judge_latency": 1.7840756999994483,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q08",
+          "type": "data",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "15-я книга — Пробуждение. Пятый пояс",
+              "год выхода — 2024"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1007,
+          "completion_tokens": 64,
+          "eval_tps": 89.1,
+          "ttft": 0.961,
+          "latency": 2.07,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 350,
+            "completion_tokens": 41,
+            "total_tokens": 391,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.3e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.3e-05,
+              "tokens": {
+                "input": 350,
+                "output": 41,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит названия книги и года; цитаты не переданы, отказ не подтверждён.",
+          "judge_latency": 2.157483900000443,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q09",
+          "type": "data",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "в «Пути» вместо даньтянь — средоточие"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1030,
+          "completion_tokens": 64,
+          "eval_tps": 81.1,
+          "ttft": 0.748,
+          "latency": 1.9,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 349,
+            "completion_tokens": 49,
+            "total_tokens": 398,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.685e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.685e-05,
+              "tokens": {
+                "input": 349,
+                "output": 49,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ключевого факта — термина «средоточие»; цитаты не переданы, отказ не обоснован.",
+          "judge_latency": 1.74214849999953,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q10",
+          "type": "table",
+          "correct": false,
+          "known": false,
+          "text": "",
+          "facts": {},
+          "judge": null,
+          "refusal": "empty_retrieval",
+          "error": "",
+          "finish_reason": null,
+          "generation_attempts": 0,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "eval_tps": 0.0,
+          "ttft": 0.0,
+          "latency": 0.0,
+          "load_s": 0.0,
+          "judge_usage": {},
+          "judge_why": "",
+          "judge_latency": 0.0,
+          "judge_model": ""
+        }
+      ]
+    },
+    {
+      "key": "7b-q4_k_m-8k-base",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "quant": "Q4_K_M",
+      "params_b": 7.0,
+      "num_ctx": 8192,
+      "template": "base",
+      "axis": "контекст",
+      "correct": 6,
+      "total": 10,
+      "correct_ids": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q05",
+        "q06"
+      ],
+      "skipped_ids": [
+        "q10"
+      ],
+      "refusal_ids": [
+        "q07",
+        "q08",
+        "q09"
+      ],
+      "overflow_ids": [],
+      "length_ids": [],
+      "retries": 0,
+      "prompt_tokens": 13515,
+      "completion_tokens": 1617,
+      "judge_calls": 9,
+      "judge_usage": {
+        "prompt": 3377,
+        "completion": 414,
+        "cached": 0,
+        "reasoning": 0,
+        "calls": 9,
+        "list_cost": 0.0007135499999999999
+      },
+      "note": "",
+      "quality": 0.6,
+      "ram_peak_gb": 9.38,
+      "vram_gb": 4.8,
+      "size_gb": 4.36,
+      "offload_gb": 0.0,
+      "load_s": 5.94,
+      "elapsed": 53.6,
+      "eval_tps": 84.9,
+      "ttft": 1.47,
+      "latency": 3.53,
+      "rows": [
+        {
+          "id": "q01",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "8 лянов серебра",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Пилюля собирания ци стоит 8 лянов серебра"
+            ]
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1227,
+          "completion_tokens": 121,
+          "eval_tps": 87.1,
+          "ttft": 6.835,
+          "latency": 8.57,
+          "load_s": 5.938,
+          "judge_usage": {
+            "prompt_tokens": 342,
+            "completion_tokens": 37,
+            "total_tokens": 379,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 6.98e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 6.98e-05,
+              "tokens": {
+                "input": 342,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 1.5060669999984384,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q02",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "Туманный питон из круга Основания самый опасный зверь ущелья и боится киновари, уязвим в глаза. Его опасность 7 из 10.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Туманный питон — самый опасный зверь ущелья",
+              "боится киновари"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 982,
+          "completion_tokens": 208,
+          "eval_tps": 85.5,
+          "ttft": 0.653,
+          "latency": 3.47,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 418,
+            "completion_tokens": 50,
+            "total_tokens": 468,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.77e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.77e-05,
+              "tokens": {
+                "input": 418,
+                "output": 50,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ содержит оба ключевых факта (туманный питон, страх киновари), все утверждения подтверждены цитатой.",
+          "judge_latency": 1.8177342999988468,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q03",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "На этапе Повелителя Стихии проходят Небесные Испытания.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Небесные Испытания проходят на этапе Повелителя Стихии"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2641,
+          "completion_tokens": 355,
+          "eval_tps": 86.7,
+          "ttft": 1.015,
+          "latency": 5.49,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 422,
+            "completion_tokens": 54,
+            "total_tokens": 476,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 9.03e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 9.03e-05,
+              "tokens": {
+                "input": 422,
+                "output": 54,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ожиданием: Небесные Испытания проходят на этапе Повелителя Стихии, обе цитаты это подтверждают.",
+          "judge_latency": 1.8901425000003655,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q04",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Леград становится шаулом в книге 15.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Леград становится шаулом в книге 15"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1441,
+          "completion_tokens": 292,
+          "eval_tps": 86.5,
+          "ttft": 0.846,
+          "latency": 4.6,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 382,
+            "completion_tokens": 43,
+            "total_tokens": 425,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.88e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.88e-05,
+              "tokens": {
+                "input": 382,
+                "output": 43,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ожиданием (книга 15) и полностью подтверждён цитатами.",
+          "judge_latency": 1.7633060999996815,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q05",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Ранги Стражей Границ следуют следующему порядку: шэн (1 перо) → эрий (2 пера) → шаул (3 пера) → керос → реол → гранд-реол.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "шэн → эрий → шаул → керос → реол → гранд-реол"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2639,
+          "completion_tokens": 286,
+          "eval_tps": 86.3,
+          "ttft": 0.937,
+          "latency": 4.6,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 435,
+            "completion_tokens": 41,
+            "total_tokens": 476,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.575e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.575e-05,
+              "tokens": {
+                "input": 435,
+                "output": 41,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Порядок рангов полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 1.7958708000005572,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q06",
+          "type": "design",
+          "correct": true,
+          "known": true,
+          "text": "Нельзя купить прорыв только за опыт. Нужны все три валюты.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "нельзя купить прорыв только за опыт",
+              "нужны все три валюты"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1504,
+          "completion_tokens": 163,
+          "eval_tps": 85.5,
+          "ttft": 0.875,
+          "latency": 3.14,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 348,
+            "completion_tokens": 37,
+            "total_tokens": 385,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.07e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.07e-05,
+              "tokens": {
+                "input": 348,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 2.5982774999993126,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q07",
+          "type": "design",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Долг на 30 — Указ убивает"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1044,
+          "completion_tokens": 64,
+          "eval_tps": 83.5,
+          "ttft": 0.72,
+          "latency": 1.85,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 331,
+            "completion_tokens": 50,
+            "total_tokens": 381,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.465e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.465e-05,
+              "tokens": {
+                "input": 331,
+                "output": 50,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ключевого факта (Долг 30 — Указ убивает героя) и не подтверждён цитатами.",
+          "judge_latency": 2.8264092999997956,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q08",
+          "type": "data",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "15-я книга — Пробуждение. Пятый пояс",
+              "год выхода — 2024"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1007,
+          "completion_tokens": 64,
+          "eval_tps": 81.5,
+          "ttft": 0.634,
+          "latency": 1.79,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 350,
+            "completion_tokens": 43,
+            "total_tokens": 393,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.4e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.4e-05,
+              "tokens": {
+                "input": 350,
+                "output": 43,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ни названия книги, ни года; цитаты не переданы, отказ не подтверждён.",
+          "judge_latency": 1.945761200000561,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q09",
+          "type": "data",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "в «Пути» вместо даньтянь — средоточие"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1030,
+          "completion_tokens": 64,
+          "eval_tps": 81.7,
+          "ttft": 0.687,
+          "latency": 1.83,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 349,
+            "completion_tokens": 59,
+            "total_tokens": 408,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.185e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.185e-05,
+              "tokens": {
+                "input": 349,
+                "output": 59,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ключевого факта: в «Пути» даньтяню соответствует «средоточие». Система отказалась отвечать, цитаты не переданы.",
+          "judge_latency": 2.1076929999999265,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q10",
+          "type": "table",
+          "correct": false,
+          "known": false,
+          "text": "",
+          "facts": {},
+          "judge": null,
+          "refusal": "empty_retrieval",
+          "error": "",
+          "finish_reason": null,
+          "generation_attempts": 0,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "eval_tps": 0.0,
+          "ttft": 0.0,
+          "latency": 0.0,
+          "load_s": 0.0,
+          "judge_usage": {},
+          "judge_why": "",
+          "judge_latency": 0.0,
+          "judge_model": ""
+        }
+      ]
+    },
+    {
+      "key": "7b-q4_k_m-4k-structured",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "quant": "Q4_K_M",
+      "params_b": 7.0,
+      "num_ctx": 4096,
+      "template": "structured",
+      "axis": "шаблон",
+      "correct": 6,
+      "total": 10,
+      "correct_ids": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q05",
+        "q06"
+      ],
+      "skipped_ids": [
+        "q10"
+      ],
+      "refusal_ids": [
+        "q07",
+        "q08",
+        "q09"
+      ],
+      "overflow_ids": [],
+      "length_ids": [],
+      "retries": 0,
+      "prompt_tokens": 13515,
+      "completion_tokens": 1509,
+      "judge_calls": 9,
+      "judge_usage": {
+        "prompt": 3361,
+        "completion": 440,
+        "cached": 0,
+        "reasoning": 0,
+        "calls": 9,
+        "list_cost": 0.00072415
+      },
+      "note": "",
+      "quality": 0.6,
+      "ram_peak_gb": 9.41,
+      "vram_gb": 4.43,
+      "size_gb": 4.36,
+      "offload_gb": 0.0,
+      "load_s": 5.99,
+      "elapsed": 52.3,
+      "eval_tps": 84.6,
+      "ttft": 1.48,
+      "latency": 3.42,
+      "rows": [
+        {
+          "id": "q01",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "8 лянов серебра",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Пилюля собирания ци стоит 8 лянов серебра"
+            ]
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1227,
+          "completion_tokens": 121,
+          "eval_tps": 86.6,
+          "ttft": 6.864,
+          "latency": 8.61,
+          "load_s": 5.993,
+          "judge_usage": {
+            "prompt_tokens": 342,
+            "completion_tokens": 39,
+            "total_tokens": 381,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.08e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.08e-05,
+              "tokens": {
+                "input": 342,
+                "output": 39,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью совпадает с ключевым фактом и подтверждён цитатой.",
+          "judge_latency": 1.9924906999985978,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q02",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "Туманный питон из круга Основания самый опасный зверь ущелья и боится киновари, уязвим в глаза. Его опасность 7 из 10.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Туманный питон — самый опасный зверь ущелья",
+              "боится киновари"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 982,
+          "completion_tokens": 208,
+          "eval_tps": 86.4,
+          "ttft": 0.779,
+          "latency": 3.55,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 418,
+            "completion_tokens": 74,
+            "total_tokens": 492,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 9.97e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 9.97e-05,
+              "tokens": {
+                "input": 418,
+                "output": 74,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ содержит оба ключевых факта (туманный питон — самый опасный, боится киновари), все утверждения подтверждены цитатой; доп. детали (глаза, 7/10) тоже есть в цитате.",
+          "judge_latency": 1.9800161000002845,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q03",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "На этапе Повелителя Стихии проходят Небесные Испытания.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Небесные Испытания проходят на этапе Повелителя Стихии"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2641,
+          "completion_tokens": 355,
+          "eval_tps": 86.4,
+          "ttft": 1.047,
+          "latency": 5.53,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 422,
+            "completion_tokens": 58,
+            "total_tokens": 480,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 9.23e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 9.23e-05,
+              "tokens": {
+                "input": 422,
+                "output": 58,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ прямо совпадает с ожиданием: Небесные Испытания проходят на этапе Повелителя Стихии, что подтверждено обеими цитатами.",
+          "judge_latency": 2.5908001999996486,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q04",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Леград становится шаулом в книге 15.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Леград становится шаулом в книге 15"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1441,
+          "completion_tokens": 162,
+          "eval_tps": 87.2,
+          "ttft": 0.803,
+          "latency": 3.01,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 346,
+            "completion_tokens": 43,
+            "total_tokens": 389,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.34e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.34e-05,
+              "tokens": {
+                "input": 346,
+                "output": 43,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ожиданием (книга 15) и полностью подтверждён цитатой.",
+          "judge_latency": 1.771471300000485,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q05",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Ранги Стражей Границ следуют следующему порядку: шэн (1 перо) → эрий (2 пера) → шаул (3 пера) → керос → реол → гранд-реол.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "шэн → эрий → шаул → керос → реол → гранд-реол"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2639,
+          "completion_tokens": 308,
+          "eval_tps": 86.4,
+          "ttft": 0.978,
+          "latency": 4.92,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 455,
+            "completion_tokens": 41,
+            "total_tokens": 496,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.875e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.875e-05,
+              "tokens": {
+                "input": 455,
+                "output": 41,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Порядок рангов полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 1.8654184000006353,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q06",
+          "type": "design",
+          "correct": true,
+          "known": true,
+          "text": "Нельзя купить прорыв только за опыт. Нужны все три валюты.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "нельзя купить прорыв только за опыт",
+              "нужны все три валюты"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1504,
+          "completion_tokens": 163,
+          "eval_tps": 86.2,
+          "ttft": 0.819,
+          "latency": 3.08,
+          "load_s": 0.007,
+          "judge_usage": {
+            "prompt_tokens": 348,
+            "completion_tokens": 37,
+            "total_tokens": 385,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.07e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.07e-05,
+              "tokens": {
+                "input": 348,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 1.780959100000473,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q07",
+          "type": "design",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Долг на 30 — Указ убивает"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1044,
+          "completion_tokens": 64,
+          "eval_tps": 81.6,
+          "ttft": 0.663,
+          "latency": 1.81,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 331,
+            "completion_tokens": 50,
+            "total_tokens": 381,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.465e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.465e-05,
+              "tokens": {
+                "input": 331,
+                "output": 50,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ключевого факта (Долг 30 — Указ убивает героя) и не подтверждён цитатами.",
+          "judge_latency": 1.9571385999988706,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q08",
+          "type": "data",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "15-я книга — Пробуждение. Пятый пояс",
+              "год выхода — 2024"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1007,
+          "completion_tokens": 64,
+          "eval_tps": 81.8,
+          "ttft": 0.676,
+          "latency": 1.84,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 350,
+            "completion_tokens": 37,
+            "total_tokens": 387,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.1e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.1e-05,
+              "tokens": {
+                "input": 350,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ни названия книги, ни года; цитаты не переданы.",
+          "judge_latency": 2.1168122999988555,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q09",
+          "type": "data",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "в «Пути» вместо даньтянь — средоточие"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1030,
+          "completion_tokens": 64,
+          "eval_tps": 78.8,
+          "ttft": 0.718,
+          "latency": 1.9,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 349,
+            "completion_tokens": 61,
+            "total_tokens": 410,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.285e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.285e-05,
+              "tokens": {
+                "input": 349,
+                "output": 61,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ключевого факта: в «Пути» даньтяню соответствует «средоточие». Система не дала ответа, а цитаты не переданы.",
+          "judge_latency": 1.983933600000455,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q10",
+          "type": "table",
+          "correct": false,
+          "known": false,
+          "text": "",
+          "facts": {},
+          "judge": null,
+          "refusal": "empty_retrieval",
+          "error": "",
+          "finish_reason": null,
+          "generation_attempts": 0,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "eval_tps": 0.0,
+          "ttft": 0.0,
+          "latency": 0.0,
+          "load_s": 0.0,
+          "judge_usage": {},
+          "judge_why": "",
+          "judge_latency": 0.0,
+          "judge_model": ""
+        }
+      ]
+    },
+    {
+      "key": "7b-q4_k_m-4k-role",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "quant": "Q4_K_M",
+      "params_b": 7.0,
+      "num_ctx": 4096,
+      "template": "role",
+      "axis": "шаблон",
+      "correct": 6,
+      "total": 10,
+      "correct_ids": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q05",
+        "q09"
+      ],
+      "skipped_ids": [
+        "q10"
+      ],
+      "refusal_ids": [
+        "q07",
+        "q08"
+      ],
+      "overflow_ids": [],
+      "length_ids": [],
+      "retries": 0,
+      "prompt_tokens": 15045,
+      "completion_tokens": 2007,
+      "judge_calls": 9,
+      "judge_usage": {
+        "prompt": 3637,
+        "completion": 540,
+        "cached": 0,
+        "reasoning": 28,
+        "calls": 9,
+        "list_cost": 0.00081555
+      },
+      "note": "",
+      "quality": 0.6,
+      "ram_peak_gb": 9.99,
+      "vram_gb": 4.43,
+      "size_gb": 4.36,
+      "offload_gb": 0.0,
+      "load_s": 0.01,
+      "elapsed": 52.3,
+      "eval_tps": 84.6,
+      "ttft": 0.81,
+      "latency": 3.41,
+      "rows": [
+        {
+          "id": "q01",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "Пилюля собирания ци стоит восемь лянов серебра в лавке «Нефритовый лотос».",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Пилюля собирания ци стоит 8 лянов серебра"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1397,
+          "completion_tokens": 183,
+          "eval_tps": 85.6,
+          "ttft": 0.748,
+          "latency": 3.25,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 378,
+            "completion_tokens": 48,
+            "total_tokens": 426,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.07e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.07e-05,
+              "tokens": {
+                "input": 378,
+                "output": 48,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ключевым фактом (8 лянов серебра) и полностью подтверждён цитатой.",
+          "judge_latency": 1.732301500000176,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q02",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "Самый опасный зверь в Ущелье Чёрного Ветра — Туманный питон, опасность которого составляет 7 из 10. Он боится киновари и уязвим в глаза. Волк же, хотя и опасен, боится огня и громкого звука, а многоножка — мягких брюх. Великий мудрец Цзинь Цзинь в своём трактате 'О тайнах природы' упоминает, что Тум",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Туманный питон — самый опасный зверь ущелья",
+              "боится киновари"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1152,
+          "completion_tokens": 344,
+          "eval_tps": 86.6,
+          "ttft": 0.688,
+          "latency": 5.02,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 509,
+            "completion_tokens": 76,
+            "total_tokens": 585,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0.00011435,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 0.00011435,
+              "tokens": {
+                "input": 509,
+                "output": 76,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Основные факты (Туманный питон, киноварь) верны и подтверждены цитатой, но часть утверждений (волк, многоножка, трактат Цзинь Цзинь) не подтверждена цитатами.",
+          "judge_latency": 2.4725261999992654,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q03",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Небесные Испытания проходят на этапе Повелителя Стихии Возвышения.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Небесные Испытания проходят на этапе Повелителя Стихии"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2811,
+          "completion_tokens": 218,
+          "eval_tps": 86.5,
+          "ttft": 1.064,
+          "latency": 3.95,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 375,
+            "completion_tokens": 53,
+            "total_tokens": 428,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.275e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.275e-05,
+              "tokens": {
+                "input": 375,
+                "output": 53,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ожиданием: Небесные Испытания на этапе Повелителя Стихии, подтверждено цитатой.",
+          "judge_latency": 1.7042419999997946,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q04",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Леград становится шаулом в книге 15 после Зала Стражей и накопленных заданий, как указано в трактате [A] из книги 15.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Леград становится шаулом в книге 15"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1611,
+          "completion_tokens": 326,
+          "eval_tps": 86.3,
+          "ttft": 0.783,
+          "latency": 4.95,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 407,
+            "completion_tokens": 50,
+            "total_tokens": 457,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.605e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.605e-05,
+              "tokens": {
+                "input": 407,
+                "output": 50,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ называет книгу 15, что совпадает с ожиданием и ключевыми фактами; утверждение подтверждено цитатами.",
+          "judge_latency": 2.078115999998772,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q05",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Ранги Стражей Границ следуют следующему порядку: шэн (1 перо), эрий (2 пера, первый полноправный), шаул (3 пера), керос, реол, гранд-реол. Шэны являются нижним рангом, но уже не полноправные Стражи, а эрий — первый полноправный ранг.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "шэн → эрий → шаул → керос → реол → гранд-реол"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2809,
+          "completion_tokens": 401,
+          "eval_tps": 85.7,
+          "ttft": 1.015,
+          "latency": 6.05,
+          "load_s": 0.007,
+          "judge_usage": {
+            "prompt_tokens": 524,
+            "completion_tokens": 61,
+            "total_tokens": 585,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0.0001091,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 0.0001091,
+              "tokens": {
+                "input": 524,
+                "output": 61,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Порядок рангов полностью совпадает с ожиданием и подтверждён цитатами; мелкие уточнения (пёра, полноправность) согласуются с источниками.",
+          "judge_latency": 2.043446899999253,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q06",
+          "type": "design",
+          "correct": false,
+          "known": true,
+          "text": "Молодой господин, согласно Павильону Тысячи Свитков, прорыв не может быть приобретен только за опыт. В соответствии с трактатом о прогрессии и экономике, все три валюты прогресса — ресурсы, учитель и опыт — необходимы для его достижения. Без всех трёх, даже если опыт идёт в изобилии, прорыв невозмож",
+          "facts": {
+            "correct": false,
+            "found": [
+              "нужны все три валюты"
+            ],
+            "missing": [
+              "нельзя купить прорыв только за опыт"
+            ]
+          },
+          "judge": "partial",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1674,
+          "completion_tokens": 267,
+          "eval_tps": 86.8,
+          "ttft": 0.883,
+          "latency": 4.34,
+          "load_s": 0.007,
+          "judge_usage": {
+            "prompt_tokens": 413,
+            "completion_tokens": 113,
+            "total_tokens": 526,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 28
+            },
+            "cost": 0.00011845,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 0.00011845,
+              "tokens": {
+                "input": 413,
+                "output": 113,
+                "reasoning": 28,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Верно, что прорыв нельзя купить только за опыт и нужны все три валюты, но ответ искажает их состав: называет «ресурсы, учитель и опыт» вместо «опыт, озарение и ресурсы». Цитата подтверждает лишь общий принцип, но не перечень валют.",
+          "judge_latency": 2.608203700001468,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q07",
+          "type": "design",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Долг на 30 — Указ убивает"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1214,
+          "completion_tokens": 66,
+          "eval_tps": 82.3,
+          "ttft": 0.686,
+          "latency": 1.86,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 331,
+            "completion_tokens": 51,
+            "total_tokens": 382,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.515e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.515e-05,
+              "tokens": {
+                "input": 331,
+                "output": 51,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ключевого факта (Долг 30 — Указ убивает героя) и не подкреплён цитатами.",
+          "judge_latency": 2.0052020000002813,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q08",
+          "type": "data",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "15-я книга — Пробуждение. Пятый пояс",
+              "год выхода — 2024"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1177,
+          "completion_tokens": 66,
+          "eval_tps": 80.4,
+          "ttft": 0.752,
+          "latency": 1.95,
+          "load_s": 0.007,
+          "judge_usage": {
+            "prompt_tokens": 350,
+            "completion_tokens": 37,
+            "total_tokens": 387,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.1e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.1e-05,
+              "tokens": {
+                "input": 350,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ни названия книги, ни года; цитаты не переданы.",
+          "judge_latency": 1.801946499999758,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q09",
+          "type": "data",
+          "correct": true,
+          "known": true,
+          "text": "В «Пути» даньтянь называется средоточием.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "в «Пути» вместо даньтянь — средоточие"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1200,
+          "completion_tokens": 136,
+          "eval_tps": 81.2,
+          "ttft": 0.707,
+          "latency": 2.77,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 350,
+            "completion_tokens": 51,
+            "total_tokens": 401,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.8e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.8e-05,
+              "tokens": {
+                "input": 350,
+                "output": 51,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ключевым фактом: даньтянь в «Пути» называется средоточием; цитата подтверждает.",
+          "judge_latency": 1.6898433999995177,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q10",
+          "type": "table",
+          "correct": false,
+          "known": false,
+          "text": "",
+          "facts": {},
+          "judge": null,
+          "refusal": "empty_retrieval",
+          "error": "",
+          "finish_reason": null,
+          "generation_attempts": 0,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "eval_tps": 0.0,
+          "ttft": 0.0,
+          "latency": 0.0,
+          "load_s": 0.0,
+          "judge_usage": {},
+          "judge_why": "",
+          "judge_latency": 0.0,
+          "judge_model": ""
+        }
+      ]
+    },
+    {
+      "key": "7b-q4_k_m-4k-concise",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "quant": "Q4_K_M",
+      "params_b": 7.0,
+      "num_ctx": 4096,
+      "template": "concise",
+      "axis": "шаблон",
+      "correct": 6,
+      "total": 10,
+      "correct_ids": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q05",
+        "q06"
+      ],
+      "skipped_ids": [
+        "q10"
+      ],
+      "refusal_ids": [
+        "q07",
+        "q08",
+        "q09"
+      ],
+      "overflow_ids": [],
+      "length_ids": [],
+      "retries": 0,
+      "prompt_tokens": 14010,
+      "completion_tokens": 1244,
+      "judge_calls": 9,
+      "judge_usage": {
+        "prompt": 3272,
+        "completion": 398,
+        "cached": 0,
+        "reasoning": 0,
+        "calls": 9,
+        "list_cost": 0.0006898
+      },
+      "note": "",
+      "quality": 0.6,
+      "ram_peak_gb": 10.82,
+      "vram_gb": 4.43,
+      "size_gb": 4.36,
+      "offload_gb": 0.0,
+      "load_s": 0.01,
+      "elapsed": 48.0,
+      "eval_tps": 84.7,
+      "ttft": 0.83,
+      "latency": 2.54,
+      "rows": [
+        {
+          "id": "q01",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "8 лянов серебра",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Пилюля собирания ци стоит 8 лянов серебра"
+            ]
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1282,
+          "completion_tokens": 121,
+          "eval_tps": 85.0,
+          "ttft": 0.811,
+          "latency": 2.62,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 342,
+            "completion_tokens": 37,
+            "total_tokens": 379,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 6.98e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 6.98e-05,
+              "tokens": {
+                "input": 342,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 1.4389270000010583,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q02",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "Туманный питон из круга Основания самый опасный зверь ущелья и боится киновари.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Туманный питон — самый опасный зверь ущелья",
+              "боится киновари"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1037,
+          "completion_tokens": 190,
+          "eval_tps": 85.4,
+          "ttft": 0.712,
+          "latency": 3.3,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 402,
+            "completion_tokens": 37,
+            "total_tokens": 439,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.88e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.88e-05,
+              "tokens": {
+                "input": 402,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 1.8429770000002463,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q03",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "На этапе Повелителя Стихии проходят Небесные Испытания.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Небесные Испытания проходят на этапе Повелителя Стихии"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2696,
+          "completion_tokens": 193,
+          "eval_tps": 86.6,
+          "ttft": 1.0,
+          "latency": 3.62,
+          "load_s": 0.007,
+          "judge_usage": {
+            "prompt_tokens": 370,
+            "completion_tokens": 48,
+            "total_tokens": 418,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.95e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.95e-05,
+              "tokens": {
+                "input": 370,
+                "output": 48,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ прямо подтверждён цитатой: Небесные Испытания проходят на этапе Повелителя Стихии.",
+          "judge_latency": 5.195593000000372,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q04",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Леград становится шаулом в книге 15.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Леград становится шаулом в книге 15"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1496,
+          "completion_tokens": 162,
+          "eval_tps": 87.2,
+          "ttft": 0.886,
+          "latency": 3.1,
+          "load_s": 0.008,
+          "judge_usage": {
+            "prompt_tokens": 346,
+            "completion_tokens": 43,
+            "total_tokens": 389,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.34e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.34e-05,
+              "tokens": {
+                "input": 346,
+                "output": 43,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ожиданием (книга 15) и полностью подтверждён цитатой.",
+          "judge_latency": 2.1126168000009784,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q05",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Ранги Стражей Границ идут следующим образом: шэн (1 перо) → эрий (2 пера) → шаул (3 пера) → керос → реол → гранд-реол.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "шэн → эрий → шаул → керос → реол → гранд-реол"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2694,
+          "completion_tokens": 223,
+          "eval_tps": 86.2,
+          "ttft": 1.019,
+          "latency": 3.99,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 434,
+            "completion_tokens": 41,
+            "total_tokens": 475,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.56e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.56e-05,
+              "tokens": {
+                "input": 434,
+                "output": 41,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Порядок рангов полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 3.7982021999996505,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q06",
+          "type": "design",
+          "correct": true,
+          "known": true,
+          "text": "Нельзя купить прорыв только за опыт. Нужны все три валюты.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "нельзя купить прорыв только за опыт",
+              "нужны все три валюты"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1559,
+          "completion_tokens": 163,
+          "eval_tps": 88.1,
+          "ttft": 0.888,
+          "latency": 3.12,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 348,
+            "completion_tokens": 51,
+            "total_tokens": 399,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.77e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.77e-05,
+              "tokens": {
+                "input": 348,
+                "output": 51,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ожиданием: прорыв нельзя купить только за опыт, нужны все три валюты; цитата подтверждает утверждение.",
+          "judge_latency": 2.2789529000001494,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q07",
+          "type": "design",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Долг на 30 — Указ убивает"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1099,
+          "completion_tokens": 64,
+          "eval_tps": 80.4,
+          "ttft": 0.763,
+          "latency": 1.93,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 331,
+            "completion_tokens": 50,
+            "total_tokens": 381,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.465e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.465e-05,
+              "tokens": {
+                "input": 331,
+                "output": 50,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ключевого факта (Долг 30 — Указ убивает героя) и не подтверждён цитатами.",
+          "judge_latency": 1.7449978999993618,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q08",
+          "type": "data",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "15-я книга — Пробуждение. Пятый пояс",
+              "год выхода — 2024"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1062,
+          "completion_tokens": 64,
+          "eval_tps": 81.2,
+          "ttft": 0.676,
+          "latency": 1.84,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 350,
+            "completion_tokens": 37,
+            "total_tokens": 387,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.1e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.1e-05,
+              "tokens": {
+                "input": 350,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ни названия книги, ни года; цитаты не переданы.",
+          "judge_latency": 2.318842800001221,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q09",
+          "type": "data",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "в «Пути» вместо даньтянь — средоточие"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1085,
+          "completion_tokens": 64,
+          "eval_tps": 81.9,
+          "ttft": 0.747,
+          "latency": 1.89,
+          "load_s": 0.009,
+          "judge_usage": {
+            "prompt_tokens": 349,
+            "completion_tokens": 54,
+            "total_tokens": 403,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.935e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.935e-05,
+              "tokens": {
+                "input": 349,
+                "output": 54,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ключевого факта — термина «средоточие»; цитаты не переданы, утверждение об отсутствии информации не подтверждено.",
+          "judge_latency": 1.907263299999613,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q10",
+          "type": "table",
+          "correct": false,
+          "known": false,
+          "text": "",
+          "facts": {},
+          "judge": null,
+          "refusal": "empty_retrieval",
+          "error": "",
+          "finish_reason": null,
+          "generation_attempts": 0,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "eval_tps": 0.0,
+          "ttft": 0.0,
+          "latency": 0.0,
+          "load_s": 0.0,
+          "judge_usage": {},
+          "judge_why": "",
+          "judge_latency": 0.0,
+          "judge_model": ""
+        }
+      ]
+    },
+    {
+      "key": "7b-q8_0-4k-base",
+      "model": "qwen2.5:7b-instruct-q8_0",
+      "quant": "Q8_0",
+      "params_b": 7.0,
+      "num_ctx": 4096,
+      "template": "base",
+      "axis": "квант",
+      "correct": 7,
+      "total": 10,
+      "correct_ids": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q05",
+        "q06",
+        "q09"
+      ],
+      "skipped_ids": [
+        "q10"
+      ],
+      "refusal_ids": [
+        "q07",
+        "q08"
+      ],
+      "overflow_ids": [],
+      "length_ids": [],
+      "retries": 0,
+      "prompt_tokens": 13515,
+      "completion_tokens": 1623,
+      "judge_calls": 9,
+      "judge_usage": {
+        "prompt": 3344,
+        "completion": 415,
+        "cached": 0,
+        "reasoning": 0,
+        "calls": 9,
+        "list_cost": 0.0007091
+      },
+      "note": "",
+      "quality": 0.7,
+      "ram_peak_gb": 10.82,
+      "vram_gb": 7.36,
+      "size_gb": 7.54,
+      "offload_gb": 0.19,
+      "load_s": 6.09,
+      "elapsed": 66.9,
+      "eval_tps": 53.3,
+      "ttft": 0.83,
+      "latency": 4.88,
+      "rows": [
+        {
+          "id": "q01",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "8 лянов серебра",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Пилюля собирания ци стоит 8 лянов серебра"
+            ]
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1227,
+          "completion_tokens": 121,
+          "eval_tps": 54.2,
+          "ttft": 0.714,
+          "latency": 11.1,
+          "load_s": 6.09,
+          "judge_usage": {
+            "prompt_tokens": 342,
+            "completion_tokens": 37,
+            "total_tokens": 379,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 6.98e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 6.98e-05,
+              "tokens": {
+                "input": 342,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 1.5881898000006913,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q02",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "Туманный питон из круга Основания самый опасный зверь ущелья и боится киновари, уязвим в глаза.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Туманный питон — самый опасный зверь ущелья",
+              "боится киновари"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 982,
+          "completion_tokens": 217,
+          "eval_tps": 54.2,
+          "ttft": 0.765,
+          "latency": 5.14,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 409,
+            "completion_tokens": 45,
+            "total_tokens": 454,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.385e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.385e-05,
+              "tokens": {
+                "input": 409,
+                "output": 45,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью соответствует ожиданию и подтверждён цитатой; добавленная деталь про глаза тоже подтверждена.",
+          "judge_latency": 2.6336693999983254,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q03",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "На этапе Повелителя Стихии.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Небесные Испытания проходят на этапе Повелителя Стихии"
+            ]
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2641,
+          "completion_tokens": 424,
+          "eval_tps": 53.8,
+          "ttft": 1.006,
+          "latency": 9.24,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 427,
+            "completion_tokens": 55,
+            "total_tokens": 482,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 9.155e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 9.155e-05,
+              "tokens": {
+                "input": 427,
+                "output": 55,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ожиданием: Небесные Испытания проходят на этапе Повелителя Стихии, что подтверждено цитатами.",
+          "judge_latency": 1.8111721000004763,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q04",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Леград становится шаулом в книге 15.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Леград становится шаулом в книге 15"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1441,
+          "completion_tokens": 162,
+          "eval_tps": 53.3,
+          "ttft": 0.885,
+          "latency": 4.31,
+          "load_s": 0.009,
+          "judge_usage": {
+            "prompt_tokens": 346,
+            "completion_tokens": 43,
+            "total_tokens": 389,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.34e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.34e-05,
+              "tokens": {
+                "input": 346,
+                "output": 43,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ожиданием (книга 15) и полностью подтверждён цитатой.",
+          "judge_latency": 1.8253460999985691,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q05",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Иерархия Стражей по порядку: шэн (1 перо) → эрий (2 пера) → шаул (3 пера) → керос → реол → гранд-реол.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "шэн → эрий → шаул → керос → реол → гранд-реол"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2639,
+          "completion_tokens": 303,
+          "eval_tps": 53.8,
+          "ttft": 1.001,
+          "latency": 7.01,
+          "load_s": 0.007,
+          "judge_usage": {
+            "prompt_tokens": 451,
+            "completion_tokens": 41,
+            "total_tokens": 492,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.815e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.815e-05,
+              "tokens": {
+                "input": 451,
+                "output": 41,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Порядок рангов полностью совпадает с ожиданием и подтверждён цитатой.",
+          "judge_latency": 2.366085800000292,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q06",
+          "type": "design",
+          "correct": true,
+          "known": true,
+          "text": "Нельзя купить прорыв только за опыт. Нужны все три валюты.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "нельзя купить прорыв только за опыт",
+              "нужны все три валюты"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1504,
+          "completion_tokens": 162,
+          "eval_tps": 54.1,
+          "ttft": 0.895,
+          "latency": 4.24,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 347,
+            "completion_tokens": 53,
+            "total_tokens": 400,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.855e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.855e-05,
+              "tokens": {
+                "input": 347,
+                "output": 53,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью совпадает с ожиданием: прорыв нельзя купить только за опыт, нужны все три валюты; цитата подтверждает оба утверждения.",
+          "judge_latency": 1.9485609999992448,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q07",
+          "type": "design",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Долг на 30 — Указ убивает"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1044,
+          "completion_tokens": 64,
+          "eval_tps": 51.3,
+          "ttft": 0.743,
+          "latency": 2.37,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 331,
+            "completion_tokens": 50,
+            "total_tokens": 381,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.465e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.465e-05,
+              "tokens": {
+                "input": 331,
+                "output": 50,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ключевого факта (Долг 30 — Указ убивает героя) и не подтверждён цитатами.",
+          "judge_latency": 1.9644609999995737,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q08",
+          "type": "data",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "15-я книга — Пробуждение. Пятый пояс",
+              "год выхода — 2024"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1007,
+          "completion_tokens": 64,
+          "eval_tps": 51.9,
+          "ttft": 0.688,
+          "latency": 2.27,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 350,
+            "completion_tokens": 42,
+            "total_tokens": 392,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.35e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.35e-05,
+              "tokens": {
+                "input": 350,
+                "output": 42,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ни названия книги, ни года; цитаты не переданы, отказ не обоснован.",
+          "judge_latency": 2.241923499999757,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q09",
+          "type": "data",
+          "correct": true,
+          "known": true,
+          "text": "средоточие",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "в «Пути» вместо даньтянь — средоточие"
+            ]
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1030,
+          "completion_tokens": 106,
+          "eval_tps": 53.1,
+          "ttft": 0.755,
+          "latency": 3.11,
+          "load_s": 0.009,
+          "judge_usage": {
+            "prompt_tokens": 341,
+            "completion_tokens": 49,
+            "total_tokens": 390,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.565e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.565e-05,
+              "tokens": {
+                "input": 341,
+                "output": 49,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ «средоточие» совпадает с ключевым фактом и подтверждён цитатой из глоссария.",
+          "judge_latency": 1.7567032000006293,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q10",
+          "type": "table",
+          "correct": false,
+          "known": false,
+          "text": "",
+          "facts": {},
+          "judge": null,
+          "refusal": "empty_retrieval",
+          "error": "",
+          "finish_reason": null,
+          "generation_attempts": 0,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "eval_tps": 0.0,
+          "ttft": 0.0,
+          "latency": 0.0,
+          "load_s": 0.0,
+          "judge_usage": {},
+          "judge_why": "",
+          "judge_latency": 0.0,
+          "judge_model": ""
+        }
+      ]
+    },
+    {
+      "key": "3b-q4_k_m-4k-base",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "quant": "Q4_K_M",
+      "params_b": 3.0,
+      "num_ctx": 4096,
+      "template": "base",
+      "axis": "размер",
+      "correct": 5,
+      "total": 10,
+      "correct_ids": [
+        "q01",
+        "q03",
+        "q05",
+        "q06",
+        "q09"
+      ],
+      "skipped_ids": [
+        "q10"
+      ],
+      "refusal_ids": [
+        "q04",
+        "q08"
+      ],
+      "overflow_ids": [],
+      "length_ids": [],
+      "retries": 2,
+      "prompt_tokens": 13515,
+      "completion_tokens": 1829,
+      "judge_calls": 9,
+      "judge_usage": {
+        "prompt": 3464,
+        "completion": 531,
+        "cached": 0,
+        "reasoning": 0,
+        "calls": 9,
+        "list_cost": 0.0007851000000000001
+      },
+      "note": "",
+      "quality": 0.5,
+      "ram_peak_gb": 9.61,
+      "vram_gb": 2.01,
+      "size_gb": 1.8,
+      "offload_gb": 0.0,
+      "load_s": 4.45,
+      "elapsed": 48.9,
+      "eval_tps": 156.5,
+      "ttft": 0.65,
+      "latency": 2.99,
+      "rows": [
+        {
+          "id": "q01",
+          "type": "world",
+          "correct": true,
+          "known": true,
+          "text": "Пилюля собирания ци стоит 8 лянов серебра в лавке «Нефритовый лотос».",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Пилюля собирания ци стоит 8 лянов серебра"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1227,
+          "completion_tokens": 178,
+          "eval_tps": 162.1,
+          "ttft": 0.781,
+          "latency": 7.09,
+          "load_s": 4.45,
+          "judge_usage": {
+            "prompt_tokens": 388,
+            "completion_tokens": 39,
+            "total_tokens": 427,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.77e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.77e-05,
+              "tokens": {
+                "input": 388,
+                "output": 39,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ полностью совпадает с ключевым фактом и подтверждён цитатой.",
+          "judge_latency": 1.8475541999996494,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q02",
+          "type": "world",
+          "correct": false,
+          "known": true,
+          "text": "Чёрный ветряной волк самый опасный зверь в Ущелье Чёрного Ветра и боится огня и громкого звука.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Туманный питон — самый опасный зверь ущелья",
+              "боится киновари"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 982,
+          "completion_tokens": 195,
+          "eval_tps": 167.2,
+          "ttft": 0.494,
+          "latency": 2.03,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 406,
+            "completion_tokens": 76,
+            "total_tokens": 482,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 9.89e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 9.89e-05,
+              "tokens": {
+                "input": 406,
+                "output": 76,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ называет чёрного ветряного волка, а не туманного питона, и неверную боязнь (огонь/звук вместо киновари); утверждения подтверждены цитатой, но противоречат ключевым фактам.",
+          "judge_latency": 2.5231602000003477,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q03",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Небесные Испытания проходят на этапе Повелитель Стихии.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "Небесные Испытания проходят на этапе Повелителя Стихии"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2641,
+          "completion_tokens": 333,
+          "eval_tps": 159.8,
+          "ttft": 0.813,
+          "latency": 3.26,
+          "load_s": 0.006,
+          "judge_usage": {
+            "prompt_tokens": 419,
+            "completion_tokens": 53,
+            "total_tokens": 472,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.935e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.935e-05,
+              "tokens": {
+                "input": 419,
+                "output": 53,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ совпадает с ожиданием: Небесные Испытания на этапе Повелителя Стихии, подтверждено цитатами.",
+          "judge_latency": 2.5624798000008013,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q04",
+          "type": "canon",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Леград становится шаулом в книге 15"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 3,
+          "generation_retries": 2,
+          "stream_retries": 0,
+          "prompt_tokens": 1441,
+          "completion_tokens": 206,
+          "eval_tps": 165.0,
+          "ttft": 0.382,
+          "latency": 6.35,
+          "load_s": 0.007,
+          "judge_usage": {
+            "prompt_tokens": 325,
+            "completion_tokens": 51,
+            "total_tokens": 376,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.425e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.425e-05,
+              "tokens": {
+                "input": 325,
+                "output": 51,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит нужного факта (книга 15), цитаты не переданы, утверждение об отсутствии записей не подтверждено.",
+          "judge_latency": 1.8478680000007444,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q05",
+          "type": "canon",
+          "correct": true,
+          "known": true,
+          "text": "Странгеры идут по следующему порядку: шэн, эрий, шаул, керос, реол, гранд-реол.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "шэн → эрий → шаул → керос → реол → гранд-реол"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 2639,
+          "completion_tokens": 345,
+          "eval_tps": 161.2,
+          "ttft": 0.78,
+          "latency": 3.3,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 498,
+            "completion_tokens": 68,
+            "total_tokens": 566,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 0.0001087,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 0.0001087,
+              "tokens": {
+                "input": 498,
+                "output": 68,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Порядок рангов полностью совпадает с ожиданием и подтверждён цитатами; слово «Странгеры» вместо «Стражи» — мелкая неточность, не влияющая на суть.",
+          "judge_latency": 1.796674900000653,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q06",
+          "type": "design",
+          "correct": true,
+          "known": true,
+          "text": "Нельзя купить прорыв только за опыт. Нужны все три валюты: ресурсы, учителя и соответствия пути.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "нельзя купить прорыв только за опыт",
+              "нужны все три валюты"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1504,
+          "completion_tokens": 196,
+          "eval_tps": 155.7,
+          "ttft": 0.736,
+          "latency": 2.38,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 360,
+            "completion_tokens": 84,
+            "total_tokens": 444,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 9.6e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 9.6e-05,
+              "tokens": {
+                "input": 360,
+                "output": 84,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ верно говорит, что прорыв нельзя купить только за опыт и нужны все три валюты, но перечисляет их иначе (ресурсы, учителя, соответствия пути), чем ожидание (опыт, озарение, ресурсы); цитата подтверждает только общий тезис.",
+          "judge_latency": 2.1804732999989938,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q07",
+          "type": "design",
+          "correct": false,
+          "known": true,
+          "text": "Лин должен вернуться к Ордену до конца месяца, чтобы получить лекарство от болезни, которая превращает людей в камень.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "Долг на 30 — Указ убивает"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1044,
+          "completion_tokens": 194,
+          "eval_tps": 150.1,
+          "ttft": 0.67,
+          "latency": 2.33,
+          "load_s": 0.009,
+          "judge_usage": {
+            "prompt_tokens": 369,
+            "completion_tokens": 68,
+            "total_tokens": 437,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 8.935e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 8.935e-05,
+              "tokens": {
+                "input": 369,
+                "output": 68,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не соответствует ожиданию: при Долге 30 Указ должен убивать героя, а не требовать возвращения к Ордену. Цитата подтверждает текст ответа, но не ключевой факт.",
+          "judge_latency": 2.2074498000001768,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q08",
+          "type": "data",
+          "correct": false,
+          "known": false,
+          "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+          "facts": {
+            "correct": false,
+            "found": [],
+            "missing": [
+              "15-я книга — Пробуждение. Пятый пояс",
+              "год выхода — 2024"
+            ]
+          },
+          "judge": "wrong",
+          "refusal": "model",
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1007,
+          "completion_tokens": 64,
+          "eval_tps": 136.7,
+          "ttft": 0.628,
+          "latency": 1.47,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 350,
+            "completion_tokens": 37,
+            "total_tokens": 387,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.1e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.1e-05,
+              "tokens": {
+                "input": 350,
+                "output": 37,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ не содержит ни названия книги, ни года; цитаты не переданы.",
+          "judge_latency": 1.783209999999599,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q09",
+          "type": "data",
+          "correct": true,
+          "known": true,
+          "text": "В Пути даньтянь называется средоточием.",
+          "facts": {
+            "correct": true,
+            "found": [
+              "в «Пути» вместо даньтянь — средоточие"
+            ],
+            "missing": []
+          },
+          "judge": "correct",
+          "refusal": null,
+          "error": "",
+          "finish_reason": "stop",
+          "generation_attempts": 1,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 1030,
+          "completion_tokens": 118,
+          "eval_tps": 151.0,
+          "ttft": 0.592,
+          "latency": 1.73,
+          "load_s": 0.005,
+          "judge_usage": {
+            "prompt_tokens": 349,
+            "completion_tokens": 55,
+            "total_tokens": 404,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "cost": 7.985e-05,
+            "opencode": {
+              "billing_source": "balance",
+              "list_cost": 7.985e-05,
+              "tokens": {
+                "input": 349,
+                "output": 55,
+                "reasoning": 0,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "judge_why": "Ответ верно называет термин «средоточие», но цитата лишь определяет даньтянь и прямо не подтверждает замену термина.",
+          "judge_latency": 2.2350660000010976,
+          "judge_model": "glm-5.3-flash"
+        },
+        {
+          "id": "q10",
+          "type": "table",
+          "correct": false,
+          "known": false,
+          "text": "",
+          "facts": {},
+          "judge": null,
+          "refusal": "empty_retrieval",
+          "error": "",
+          "finish_reason": null,
+          "generation_attempts": 0,
+          "generation_retries": 0,
+          "stream_retries": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "eval_tps": 0.0,
+          "ttft": 0.0,
+          "latency": 0.0,
+          "load_s": 0.0,
+          "judge_usage": {},
+          "judge_why": "",
+          "judge_latency": 0.0,
+          "judge_model": ""
+        }
+      ]
+    }
+  ],
+  "comparisons": {
+    "quant": {
+      "title": "квант: 7B Q4_K_M → 7B Q8_0 (4k, base)",
+      "missing": false,
+      "base": "7b-q4_k_m-4k-base",
+      "other": "7b-q8_0-4k-base",
+      "base_correct": 6,
+      "other_correct": 7,
+      "total": 10,
+      "delta": 1,
+      "lost_ids": [],
+      "gained_ids": [
+        "q09"
+      ],
+      "base_ram": 9.231220245361328,
+      "other_ram": 10.82442855834961,
+      "base_vram": 4.43,
+      "other_vram": 7.36,
+      "base_offload": 0.0,
+      "other_offload": 0.19,
+      "base_tps": 84.65555555555555,
+      "other_tps": 53.3,
+      "base_ttft": 0.8443333333333334,
+      "other_ttft": 0.828,
+      "base_load": 4.95,
+      "other_load": 6.09,
+      "base_size": 4.361464951187372,
+      "other_size": 7.542352171614766,
+      "base_overflow": [],
+      "other_overflow": []
+    },
+    "size": {
+      "title": "размер: 7B Q4_K_M → 3B Q4_K_M (4k, base)",
+      "missing": false,
+      "base": "7b-q4_k_m-4k-base",
+      "other": "3b-q4_k_m-4k-base",
+      "base_correct": 6,
+      "other_correct": 5,
+      "total": 10,
+      "delta": -1,
+      "lost_ids": [
+        "q02",
+        "q04"
+      ],
+      "gained_ids": [
+        "q09"
+      ],
+      "base_ram": 9.231220245361328,
+      "other_ram": 9.613189697265625,
+      "base_vram": 4.43,
+      "other_vram": 2.01,
+      "base_offload": 0.0,
+      "other_offload": 0.0,
+      "base_tps": 84.65555555555555,
+      "other_tps": 156.53333333333333,
+      "base_ttft": 0.8443333333333334,
+      "other_ttft": 0.652888888888889,
+      "base_load": 4.95,
+      "other_load": 4.45,
+      "base_size": 4.361464951187372,
+      "other_size": 1.7973710149526596,
+      "base_overflow": [],
+      "other_overflow": []
+    },
+    "templates": [
+      {
+        "title": "шаблон: base → structured (7B Q4, 4k)",
+        "missing": false,
+        "base": "7b-q4_k_m-4k-base",
+        "other": "7b-q4_k_m-4k-structured",
+        "base_correct": 6,
+        "other_correct": 6,
+        "total": 10,
+        "delta": 0,
+        "lost_ids": [],
+        "gained_ids": [],
+        "base_ram": 9.231220245361328,
+        "other_ram": 9.40688705444336,
+        "base_vram": 4.43,
+        "other_vram": 4.43,
+        "base_offload": 0.0,
+        "other_offload": 0.0,
+        "base_tps": 84.65555555555555,
+        "other_tps": 84.6,
+        "base_ttft": 0.8443333333333334,
+        "other_ttft": 1.4829999999999999,
+        "base_load": 4.95,
+        "other_load": 5.993,
+        "base_size": 4.361464951187372,
+        "other_size": 4.361464951187372,
+        "base_overflow": [],
+        "other_overflow": []
+      },
+      {
+        "title": "шаблон: base → role (7B Q4, 4k)",
+        "missing": false,
+        "base": "7b-q4_k_m-4k-base",
+        "other": "7b-q4_k_m-4k-role",
+        "base_correct": 6,
+        "other_correct": 6,
+        "total": 10,
+        "delta": 0,
+        "lost_ids": [
+          "q06"
+        ],
+        "gained_ids": [
+          "q09"
+        ],
+        "base_ram": 9.231220245361328,
+        "other_ram": 9.987560272216797,
+        "base_vram": 4.43,
+        "other_vram": 4.43,
+        "base_offload": 0.0,
+        "other_offload": 0.0,
+        "base_tps": 84.65555555555555,
+        "other_tps": 84.6,
+        "base_ttft": 0.8443333333333334,
+        "other_ttft": 0.814,
+        "base_load": 4.95,
+        "other_load": 0.007,
+        "base_size": 4.361464951187372,
+        "other_size": 4.361464951187372,
+        "base_overflow": [],
+        "other_overflow": []
+      },
+      {
+        "title": "шаблон: base → concise (7B Q4, 4k)",
+        "missing": false,
+        "base": "7b-q4_k_m-4k-base",
+        "other": "7b-q4_k_m-4k-concise",
+        "base_correct": 6,
+        "other_correct": 6,
+        "total": 10,
+        "delta": 0,
+        "lost_ids": [],
+        "gained_ids": [],
+        "base_ram": 9.231220245361328,
+        "other_ram": 10.820831298828125,
+        "base_vram": 4.43,
+        "other_vram": 4.43,
+        "base_offload": 0.0,
+        "other_offload": 0.0,
+        "base_tps": 84.65555555555555,
+        "other_tps": 84.66666666666667,
+        "base_ttft": 0.8443333333333334,
+        "other_ttft": 0.8335555555555555,
+        "base_load": 4.95,
+        "other_load": 0.009,
+        "base_size": 4.361464951187372,
+        "other_size": 4.361464951187372,
+        "base_overflow": [],
+        "other_overflow": []
+      }
+    ],
+    "context": [
+      {
+        "title": "контекст: 4k → 2k (7B Q4, base)",
+        "missing": false,
+        "base": "7b-q4_k_m-4k-base",
+        "other": "7b-q4_k_m-2k-base",
+        "base_correct": 6,
+        "other_correct": 4,
+        "total": 10,
+        "delta": -2,
+        "lost_ids": [
+          "q03",
+          "q05"
+        ],
+        "gained_ids": [],
+        "base_ram": 9.231220245361328,
+        "other_ram": 9.227249145507812,
+        "base_vram": 4.43,
+        "other_vram": 4.32,
+        "base_offload": 0.0,
+        "other_offload": 0.04,
+        "base_tps": 84.65555555555555,
+        "other_tps": 85.45714285714287,
+        "base_ttft": 0.8443333333333334,
+        "other_ttft": 1.6174285714285712,
+        "base_load": 4.95,
+        "other_load": 5.713,
+        "base_size": 4.361464951187372,
+        "other_size": 4.361464951187372,
+        "base_overflow": [],
+        "other_overflow": [
+          "q03",
+          "q05"
+        ]
+      },
+      {
+        "title": "контекст: 4k → 8k (7B Q4, base)",
+        "missing": false,
+        "base": "7b-q4_k_m-4k-base",
+        "other": "7b-q4_k_m-8k-base",
+        "base_correct": 6,
+        "other_correct": 6,
+        "total": 10,
+        "delta": 0,
+        "lost_ids": [],
+        "gained_ids": [],
+        "base_ram": 9.231220245361328,
+        "other_ram": 9.376983642578125,
+        "base_vram": 4.43,
+        "other_vram": 4.8,
+        "base_offload": 0.0,
+        "other_offload": 0.0,
+        "base_tps": 84.65555555555555,
+        "other_tps": 84.92222222222222,
+        "base_ttft": 0.8443333333333334,
+        "other_ttft": 1.466888888888889,
+        "base_load": 4.95,
+        "other_load": 5.938,
+        "base_size": 4.361464951187372,
+        "other_size": 4.361464951187372,
+        "base_overflow": [],
+        "other_overflow": []
+      }
+    ],
+    "base": "7b-q4_k_m-4k-base"
+  },
+  "chosen": {
+    "key": "7b-q8_0-4k-base",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "quant": "Q8_0",
+    "params_b": 7.0,
+    "num_ctx": 4096,
+    "template": "base",
+    "correct": 7,
+    "total": 10,
+    "ram_peak_gb": 10.82442855834961,
+    "vram_gb": 7.36,
+    "offload_gb": 0.19,
+    "eval_tps": 53.3,
+    "ttft": 0.828,
+    "load_s": 6.09,
+    "rationale": [
+      "Верных 7/10 — главный критерий §7.4; RAM-пик 10,8 ГБ, 53,3 tok/s, TTFT 0,83 с.",
+      "Квант: Q8 дал 7/10 против 6/10 у Q4 (разница +1); Q8 занимает 7,5 ГБ против 4,4 ГБ и offload 0,2 ГБ против 0,0 ГБ.",
+      "Размер: 3B дал 5/10 против 6/10 у 7B (разница -1), RAM 9,6 против 9,2 ГБ, 156,5 против 84,7 tok/s.",
+      "Ни один шаблон не прибавил верных против base.",
+      "Потеря на контексте: контекст: 4k → 2k (7B Q4, base): 6 → 4."
+    ]
+  },
+  "ceiling": {
+    "hard_ids": [
+      "q10",
+      "q07",
+      "q08"
+    ],
+    "empty_ids": [
+      "q10"
+    ],
+    "missing_facts": {
+      "q07": [
+        "Долг на 30 — Указ убивает"
+      ],
+      "q08": [
+        "15-я книга — Пробуждение. Пятый пояс",
+        "год выхода — 2024"
+      ]
+    },
+    "ceiling": 7,
+    "base_correct": 6,
+    "recoverable_ids": [
+      "q09"
+    ],
+    "contract_ceiling": 8
+  },
+  "discrepancies": [
+    {
+      "variant": "7b-q4_k_m-4k-base",
+      "id": "q01",
+      "facts_correct": false,
+      "judge": "correct",
+      "why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой."
+    },
+    {
+      "variant": "7b-q4_k_m-2k-base",
+      "id": "q01",
+      "facts_correct": false,
+      "judge": "correct",
+      "why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой."
+    },
+    {
+      "variant": "7b-q4_k_m-8k-base",
+      "id": "q01",
+      "facts_correct": false,
+      "judge": "correct",
+      "why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой."
+    },
+    {
+      "variant": "7b-q4_k_m-4k-structured",
+      "id": "q01",
+      "facts_correct": false,
+      "judge": "correct",
+      "why": "Ответ полностью совпадает с ключевым фактом и подтверждён цитатой."
+    },
+    {
+      "variant": "7b-q4_k_m-4k-concise",
+      "id": "q01",
+      "facts_correct": false,
+      "judge": "correct",
+      "why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой."
+    },
+    {
+      "variant": "7b-q8_0-4k-base",
+      "id": "q01",
+      "facts_correct": false,
+      "judge": "correct",
+      "why": "Ответ полностью совпадает с ожиданием и подтверждён цитатой."
+    },
+    {
+      "variant": "7b-q8_0-4k-base",
+      "id": "q03",
+      "facts_correct": false,
+      "judge": "correct",
+      "why": "Ответ совпадает с ожиданием: Небесные Испытания проходят на этапе Повелителя Стихии, что подтверждено цитатами."
+    },
+    {
+      "variant": "7b-q8_0-4k-base",
+      "id": "q09",
+      "facts_correct": false,
+      "judge": "correct",
+      "why": "Ответ «средоточие» совпадает с ключевым фактом и подтверждён цитатой из глоссария."
+    }
+  ],
+  "timing": {
+    "total": 481.4,
+    "local": 476.1,
+    "judge": 147.4
+  },
+  "usage": {
+    "judge": {
+      "prompt": 26300,
+      "completion": 3495,
+      "cached": 0,
+      "reasoning": 28,
+      "calls": 70,
+      "list_cost": 0.005692499999999999
+    },
+    "local": {
+      "prompt_tokens": 104865,
+      "completion_tokens": 12184
+    }
+  },
+  "cost": {
+    "judge": 0.005692499999999999,
+    "total": 0.005692499999999999
+  },
+  "notes": [
+    "Retrieval и реранк взяты из кэша Дня 28: между вариантами меняется только генерация.",
+    "Верный — `correct` судьи или все `facts` найдены кодом (`check_facts`).",
+    "Судья — облачный `glm-5.3-flash`, измерение агента, а не часть приложения.",
+    "`temperature=0`, `seed=42`, `truncate: false`: переполнение контекста — 400 по вопросу.",
+    "Средние tok/s и TTFT — только по вопросам с генерацией; латентность — по всем вопросам.",
+    "Время варианта включает вызовы судьи; время судьи в таблице показано отдельно.",
+    "RAM-пик — система во время генерации варианта; VRAM и offload — `/api/ps` после варианта.",
+    "Загрузка — явная загрузка приложения или `load_duration` первой генерации после смены модели/контекста; 0 — модель уже в памяти.",
+    "Потолок кэша: пустая выдача и отсутствие фактов в выдаче (`check_facts`) генерацией не лечатся."
+  ]
+}
