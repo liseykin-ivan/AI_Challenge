@@ -45,13 +45,16 @@ class OllamaClient:
              options: dict | None = None, format: dict | str | None = None,
              keep_alive: str | int | None = None, on_token: Callable[[str], None] | None = None,
              cancel: Callable[[], bool] | object | None = None,
-             truncate: bool = False) -> LocalReply:
+             truncate: bool = False,
+             on_retry: Callable[[dict], None] | None = None) -> LocalReply:
         """Запрос к /api/chat; стрим включается `stream=True` (или наличием `on_token`).
 
         `on_token` получает каждый кусок текста. `cancel` — функция без аргументов или
         `threading.Event`; при срабатывании стрим обрывается, генерация отменена.
         `options` — параметры Ollama (num_ctx, num_predict, temperature…); словарь не меняется.
         `truncate=False` — переполнение контекста даёт 400, а не молчаливую обрезку.
+        `on_retry` — колбэк перед паузой повтора (аддитивно, окно 28.1): приложение
+        сбрасывает уже полученный текст, чтобы стрим не задвоил начало ответа.
         """
         payload = {"model": model, "messages": messages, "truncate": bool(truncate)}
         if options:
@@ -68,7 +71,8 @@ class OllamaClient:
                 return self._chat_stream(payload, model, on_token, cancel)
             return self._chat_once(payload, model)
 
-        return retry_request(send, retries=self.retries, on_retry=self.on_retry, stats=self.stats)
+        return retry_request(send, retries=self.retries,
+                             on_retry=on_retry or self.on_retry, stats=self.stats)
 
     def _chat_once(self, payload: dict, model: str) -> LocalReply:
         """Один нестримовый запрос: весь JSON сразу."""

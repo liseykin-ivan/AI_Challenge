@@ -46,7 +46,11 @@ class LocalAppError(Exception):
 
 @dataclass
 class Handle:
-    """Запрос в очереди или в работе: свой сигнал отмены и свой поток событий."""
+    """Запрос в очереди или в работе: отмена, события и переопределения на запрос.
+
+    `messages` заменяет «system + текст»; `format`/`num_ctx`/`options`/`max_tokens`
+    уходят в `OllamaClient.chat`; `retries` считает повторы стрима (окно 28.1).
+    """
 
     id: int
     text: str
@@ -57,6 +61,13 @@ class Handle:
     error: str = ""
     kind: str = ""
     cancelled: bool = False
+    messages: list[dict] | None = None  # готовые сообщения вместо system + text
+    format: dict | str | None = None  # json-schema или "json" для этого запроса
+    num_ctx: int | None = None  # per-request num_ctx
+    options: dict = field(default_factory=dict)  # per-request options Ollama
+    max_tokens: int | None = None  # per-request num_predict
+    retries: int = 0  # сколько раз стрим повторялся после обрыва
+    retry_notes: list[str] = field(default_factory=list)  # причины повторов
     created_at: float = field(default_factory=time.perf_counter)
     started_at: float | None = None
     finished_at: float | None = None
@@ -80,6 +91,7 @@ class LocalEngine:
     def __init__(self, client, spec: ModelSpec, *, num_ctx: int | None = None,
                  options: dict | None = None, system: str | None = None,
                  keep_alive: str | int | None = None,
+                 format: dict | str | None = None,
                  on_event: Callable[[dict], None] | None = None):
         self.client = client
         self.spec = spec
@@ -88,6 +100,7 @@ class LocalEngine:
             self.options["num_ctx"] = int(num_ctx)
         self.system = system
         self.keep_alive = keep_alive
+        self.format = format  # json-schema или "json": формат ответа по умолчанию
         self._on_event = on_event
         self._state = STATE_READY
         self._loaded = False
@@ -193,9 +206,10 @@ class LocalApp(LocalEngine):
     def __init__(self, client, spec: ModelSpec, *, num_ctx: int | None = None,
                  options: dict | None = None, system: str | None = None,
                  keep_alive: str | int | None = None, max_tokens: int = DEFAULT_MAX_TOKENS,
+                 format: dict | str | None = None,
                  on_event: Callable[[dict], None] | None = None):
         super().__init__(client, spec, num_ctx=num_ctx, options=options, system=system,
-                         keep_alive=keep_alive, on_event=on_event)
+                         keep_alive=keep_alive, format=format, on_event=on_event)
         self.max_tokens = max_tokens
         self._queue: queue.Queue[Handle | None] = queue.Queue()
         self._lock = threading.Lock()
@@ -205,8 +219,16 @@ class LocalApp(LocalEngine):
         self._worker = threading.Thread(target=self._worker_loop, name="local-app", daemon=True)
         self._worker.start()
 
-    def submit(self, text: str, *, on_event: Callable[[dict], None] | None = None) -> Handle:
-        """Принять запрос и вернуть `Handle`; ответ пойдёт событиями `on_event`."""
+    def submit(self, text: str, *, on_event: Callable[[dict], None] | None = None,
+               messages: list[dict] | None = None, format: dict | str | None = None,
+               num_ctx: int | None = None, options: dict | None = None,
+               max_tokens: int | None = None) -> Handle:
+        """Принять запрос и вернуть `Handle`; ответ пойдёт событиями `on_event`.
+
+        `messages` — готовые сообщения (например, RAG с фрагментами); если не
+        переданы, собираются из `system` и текста. `format`, `num_ctx`,
+        `options`, `max_tokens` действуют только на этот запрос (окно 28.1).
+        """
         text = (text or "").strip()
         if not text:
             raise LocalAppError("пустой запрос: напишите вопрос модели.", kind="input")
@@ -214,7 +236,10 @@ class LocalApp(LocalEngine):
             if self._closed:
                 raise LocalAppError("приложение закрыто.", kind="closed")
             self._next_id += 1
-            handle = Handle(id=self._next_id, text=text, on_event=on_event)
+            handle = Handle(id=self._next_id, text=text, on_event=on_event,
+                            messages=[dict(item) for item in messages] if messages else None,
+                            format=format, num_ctx=num_ctx,
+                            options=dict(options or {}), max_tokens=max_tokens)
             self._queue.put(handle)
             position = self._queue.qsize()
         self._emit_handle(handle, {"type": "queued", "position": position,
@@ -276,8 +301,11 @@ class LocalApp(LocalEngine):
                 return
             handle.state = STATE_GENERATING
             self._state = STATE_GENERATING
-            messages = ([{"role": "system", "content": self.system}] if self.system else [])
-            messages.append({"role": "user", "content": handle.text})
+            if handle.messages:
+                messages = [dict(item) for item in handle.messages]
+            else:
+                messages = ([{"role": "system", "content": self.system}] if self.system else [])
+                messages.append({"role": "user", "content": handle.text})
             reply = self.client.chat(messages, **self._kwargs(handle))
             if handle.cancel.is_set():
                 self._finish_cancelled(handle)
@@ -307,15 +335,38 @@ class LocalApp(LocalEngine):
     def _kwargs(self, handle: Handle) -> dict:
         """Параметры стрима: один воркер, лимит токенов — страховка от «убежавшей» генерации."""
         options = dict(self.options)
-        options.setdefault("num_predict", self.max_tokens)
+        options.update(handle.options or {})
+        if handle.num_ctx:
+            options["num_ctx"] = int(handle.num_ctx)
+        limit = handle.max_tokens if handle.max_tokens is not None else self.max_tokens
+        options.setdefault("num_predict", limit)
+        format = handle.format if handle.format is not None else self.format
         return {
             "model": self.spec.tag,
             "stream": True,
             "options": options,
+            "format": format,
             "keep_alive": self.keep_alive,
             "on_token": lambda token: self._on_token(handle, token),
             "cancel": handle.cancel,
+            "on_retry": lambda info: self._on_retry(handle, info),
         }
+
+    def _on_retry(self, handle: Handle, info: dict) -> None:
+        """Повтор стрима: сбросить уже полученный текст, чтобы ответ не задвоился."""
+        handle.retries += 1
+        error = info.get("error")
+        note = str(error) if error else ""
+        if note:
+            handle.retry_notes.append(note)
+        if handle.answer:
+            handle.answer = ""
+        self._emit_handle(handle, {
+            "type": "retry",
+            "attempt": info.get("attempt"),
+            "delay": info.get("delay"),
+            "message": f"стрим оборвался, повтор {handle.retries}: {note[:160]}",
+        })
 
     def _on_token(self, handle: Handle, token: str) -> None:
         """Кусок ответа: накопить текст и отправить событие `token`."""

@@ -81,7 +81,8 @@ class FakeClient:
 
     def chat(self, messages: list[dict], *, model: str, stream: bool = False,
              options: dict | None = None, format=None, keep_alive=None,
-             on_token=None, cancel=None, truncate: bool = False) -> LocalReply:
+             on_token=None, cancel=None, truncate: bool = False,
+             on_retry=None) -> LocalReply:
         """Один «ответ»: куски текста с задержкой, обрыв или стрим без done."""
         self.calls += 1
         first = self.calls == 1
@@ -97,6 +98,10 @@ class FakeClient:
         parts: list[str] = []
         for index, token in enumerate(_chunks(count), start=1):
             if cancel is not None and cancel.is_set():
+                # keep_alive=0 — приложение просит выгрузить модель при отмене:
+                # фейк снимает её сразу, и ожидание раннера не тянется 15 с.
+                if keep_alive == 0:
+                    self.unload(model)
                 self.intervals.append((started, time.perf_counter()))
                 raise LLMError("генерация отменена: клиент ушёл.", retryable=False)
             if not ttft:
