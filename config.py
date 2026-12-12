@@ -10,6 +10,12 @@ DEFAULT_BASE_URL = "https://opencode.ai/inference/go/openai/v1"
 DEFAULT_MODEL = "deepseek-v4.1-flash"
 DEFAULT_TIMEOUT = 60.0
 DEFAULT_RETRIES = 5
+# Локальный блок (Дни 26–30). Поля аддитивные: облачные настройки и их поведение не меняются.
+DEFAULT_OLLAMA_URL = "http://localhost:11434"
+DEFAULT_LOCAL_MODEL = "qwen2.5:7b-instruct-q4_K_M"
+DEFAULT_LOCAL_EMBED_MODEL = "bge-m3"
+DEFAULT_LOCAL_NUM_CTX = 4096
+DEFAULT_PROXY_URL = "http://localhost:8080"
 
 
 class ConfigError(Exception):
@@ -23,6 +29,12 @@ class Settings:
     model: str
     timeout: float
     retries: int = DEFAULT_RETRIES  # повторов при таймауте, обрыве связи, 429 и 5xx
+    # локальный блок (Дни 26–30)
+    ollama_url: str = DEFAULT_OLLAMA_URL
+    local_model: str = DEFAULT_LOCAL_MODEL
+    local_embed_model: str = DEFAULT_LOCAL_EMBED_MODEL
+    local_num_ctx: int = DEFAULT_LOCAL_NUM_CTX
+    proxy_url: str = DEFAULT_PROXY_URL
 
 
 def load_settings() -> Settings:
@@ -45,10 +57,22 @@ def load_settings() -> Settings:
     except ValueError:
         raise ConfigError("LLM_RETRIES в .env должен быть целым числом ≥ 0 (сколько раз повторять запрос).")
 
+    try:
+        local_num_ctx = int(os.getenv("LOCAL_NUM_CTX") or DEFAULT_LOCAL_NUM_CTX)
+        if local_num_ctx <= 0:
+            raise ValueError
+    except ValueError:
+        raise ConfigError("LOCAL_NUM_CTX в .env должен быть целым числом > 0 (токены контекста).")
+
     return Settings(
         api_key=api_key,
         base_url=os.getenv("LLM_BASE_URL") or DEFAULT_BASE_URL,
         model=os.getenv("LLM_MODEL") or DEFAULT_MODEL,
         timeout=timeout,
         retries=retries,
+        ollama_url=os.getenv("OLLAMA_URL") or DEFAULT_OLLAMA_URL,
+        local_model=os.getenv("LOCAL_MODEL") or DEFAULT_LOCAL_MODEL,
+        local_embed_model=os.getenv("LOCAL_EMBED_MODEL") or DEFAULT_LOCAL_EMBED_MODEL,
+        local_num_ctx=local_num_ctx,
+        proxy_url=os.getenv("PROXY_URL") or DEFAULT_PROXY_URL,
     )

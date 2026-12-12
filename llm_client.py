@@ -3,6 +3,9 @@
 Временные сбои — таймаут, обрыв связи, HTTP 408/409/425/429 и любой 5xx — повторяются: до `retries` раз
 (LLM_RETRIES в .env, по умолчанию 5), с паузой 1, 2, 4… с ±25% (или сколько просит заголовок Retry-After).
 Ошибки запроса (400, 401, 404, переполнение окна) не повторяются: повтор дал бы тот же ответ.
+
+С Дня 26 общий цикл повторов вынесен в `retry_request`: им пользуются `LLMClient` (облако) и `OllamaClient`
+(локальный рантайм, `local_llm/runtime.py`). Поведение `chat`/`embed` при этом не меняется.
 """
 import os
 import random
@@ -64,6 +67,55 @@ class EmbedResult:
     retry_errors: list[str] = field(default_factory=list)
 
 
+def retry_request(send: Callable[[int], object], *, retries: int | None = None, backoff: float = 1.0,
+                  on_retry: Callable[[dict], None] | None = None,
+                  stats: dict | None = None) -> object:
+    """Общий цикл повторов для облачного и локального клиентов (День 26).
+
+    `send(attempt)` делает одну попытку и либо возвращает результат, либо бросает `LLMError`.
+    Временная ошибка (`retryable`) повторяется до `retries` раз с паузой `retry_delay`;
+    ошибка запроса не повторяется. У результата, если есть поля `attempts`/`retry_errors`,
+    они заполняются числом попыток и текстами неудачных. `stats` — счётчики
+    `requests`/`retries`/`failed`, если клиент их ведёт."""
+    limit = env_retries() if retries is None else max(retries, 0)
+    counters = stats if stats is not None else {}
+    counters["requests"] = counters.get("requests", 0) + 1
+    counters.setdefault("retries", 0)
+    counters.setdefault("failed", 0)
+    errors: list[str] = []
+    for attempt in range(1, limit + 2):
+        try:
+            result = send(attempt)
+        except LLMError as e:
+            if not e.retryable or attempt > limit:
+                counters["failed"] += 1
+                if attempt == 1:
+                    raise
+                raise LLMError(f"{e} Попыток: {attempt}, все неудачные.", status=e.status, detail=e.detail,
+                               retryable=e.retryable, attempts=attempt) from e
+            delay = retry_delay(attempt, e.retry_after, backoff)
+            errors.append(str(e))
+            counters["retries"] += 1
+            if on_retry:
+                on_retry({"attempt": attempt, "retries": limit, "delay": delay, "error": e})
+            time.sleep(delay)
+            continue
+        if hasattr(result, "attempts"):
+            result.attempts = attempt
+        if hasattr(result, "retry_errors"):
+            result.retry_errors = errors
+        return result
+    raise AssertionError("unreachable")
+
+
+def retry_delay(attempt: int, retry_after: float | None, backoff: float = 1.0) -> float:
+    """Пауза перед следующей попыткой: из Retry-After, иначе backoff × 2^(n−1) с ±25%."""
+    if retry_after is not None:
+        return min(max(retry_after, 0.0), MAX_DELAY)
+    base = backoff * 2 ** (attempt - 1)
+    return min(base * random.uniform(0.75, 1.25), MAX_DELAY)
+
+
 class LLMClient:
     def __init__(self, base_url: str, api_key: str, model: str, timeout: float = 60.0,
                  session_id: str | None = None, retries: int | None = None, backoff: float = 1.0,
@@ -109,34 +161,13 @@ class LLMClient:
             "User-Agent": USER_AGENT,
             "x-opencode-session": self.session_id,
         }
-        self.stats["requests"] += 1
-        errors: list[str] = []
-        for attempt in range(1, self.retries + 2):
-            try:
-                result = self._post(url, headers, payload, parse)
-            except LLMError as e:
-                if not e.retryable or attempt > self.retries:
-                    self.stats["failed"] += 1
-                    if attempt == 1:
-                        raise
-                    raise LLMError(f"{e} Попыток: {attempt}, все неудачные.", status=e.status, detail=e.detail,
-                                   retryable=e.retryable, attempts=attempt) from e
-                delay = self._delay(attempt, e.retry_after)
-                errors.append(str(e))
-                self.stats["retries"] += 1
-                if self.on_retry:
-                    self.on_retry({"attempt": attempt, "retries": self.retries, "delay": delay, "error": e})
-                time.sleep(delay)
-                continue
-            result.attempts, result.retry_errors = attempt, errors
-            return result
-        raise AssertionError("unreachable")
+        return retry_request(
+            lambda attempt: self._post(url, headers, payload, parse),
+            retries=self.retries, backoff=self.backoff, on_retry=self.on_retry, stats=self.stats,
+        )
 
     def _delay(self, attempt: int, retry_after: float | None) -> float:
-        if retry_after is not None:
-            return min(max(retry_after, 0.0), MAX_DELAY)
-        base = self.backoff * 2 ** (attempt - 1)
-        return min(base * random.uniform(0.75, 1.25), MAX_DELAY)
+        return retry_delay(attempt, retry_after, self.backoff)
 
     def _post(self, url: str, headers: dict, payload: dict, parse):
         """Одна попытка запроса: HTTP, ошибки и разбор ответа своим парсером."""
