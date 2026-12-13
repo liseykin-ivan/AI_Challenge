@@ -32,6 +32,15 @@ def share(value) -> str:
     return "—" if value is None else f"{float(value) * 100:.0f}%".replace(".", ",")
 
 
+def _bytes_input(payload: dict) -> int:
+    """Байты входа: из totals, а для старых JSON — суммой по строкам."""
+    totals = payload.get("totals") or {}
+    if totals.get("bytes_input") is not None:
+        return int(totals.get("bytes_input") or 0)
+    return sum(int((row.get("accounting") or {}).get("bytes_input") or 0)
+               for row in payload.get("rows") or [])
+
+
 def summary_lines(payload: dict) -> list[str]:
     """Короткая консольная сводка прогона (до ~20 строк)."""
     totals = payload.get("totals") or {}
@@ -46,12 +55,14 @@ def summary_lines(payload: dict) -> list[str]:
         f"правило совпало с эталоном {fmt(totals.get('route_matches'))}/"
         f"{fmt(totals.get('requests'))}",
         f"  эскалации по проверке: {len(totals.get('escalated') or [])} "
-        f"({', '.join(totals.get('escalated') or []) or 'нет'})",
+        f"({', '.join(totals.get('escalated') or []) or 'нет'}); local-first "
+        f"{fmt(totals.get('local_first_ok'))}/{fmt(totals.get('local_first'))}",
         f"  приватность: {fmt(totals.get('private'))} private, в облако "
-        f"{fmt(totals.get('private_bytes_sent'))} Б; на устройстве "
-        f"{fmt(totals.get('private_bytes_kept'))} Б приватных",
-        f"  байты: в облако {fmt(totals.get('bytes_sent_cloud'))} Б, "
-        f"на устройстве {fmt(totals.get('bytes_kept_device'))} Б",
+        f"{fmt(totals.get('private_bytes_sent'))} Б; приватного входа не "
+        f"отправлено {fmt(totals.get('private_bytes_kept'))} Б",
+        f"  байты: вход {fmt(_bytes_input(payload))} Б, в облако "
+        f"{fmt(totals.get('bytes_sent_cloud'))} Б, не отправлено "
+        f"{fmt(totals.get('bytes_kept_device'))} Б",
         f"  стоимость: всё в облако {money(totals.get('cost_all_cloud'))}, "
         f"фактически {money(totals.get('cost_actual'))}, экономия "
         f"{money(totals.get('savings_usd'))} ({share(totals.get('savings_share'))})",
@@ -59,7 +70,7 @@ def summary_lines(payload: dict) -> list[str]:
         f"корректных отказов {fmt(validation.get('refused'))}, провалов "
         f"{fmt(validation.get('failed'))} "
         f"({', '.join(validation.get('failed_ids') or []) or 'нет'})",
-        f"  судья (без эталона): содержательный ответ "
+        f"  судья (эталон набора, если задан): содержательный ответ "
         f"{fmt(judge.get('answered'))}, не решено (отказ) "
         f"{fmt((judge.get('verdicts') or {}).get('wrong'))}, уверенно неверных "
         f"{fmt(judge.get('confidently_wrong'))}; расхождений кода и судьи "
@@ -74,9 +85,10 @@ def summary_lines(payload: dict) -> list[str]:
         f"  VRAM: {fmt((payload.get('vram') or {}).get('size_vram_gb'), 2)} ГБ, "
         f"offload {fmt((payload.get('vram') or {}).get('offload_gb'), 2)} ГБ",
         f"  реранк: {fmt((totals.get('rerank') or {}).get('performed'))} "
-        f"выполненных, среднее "
-        f"{fmt((totals.get('rerank') or {}).get('mean'), 1)} с, из кэша "
-        f"{(totals.get('rerank') or {}).get('cached', 0)}",
+        f"выполненных, "
+        + (f"среднее {fmt((totals.get('rerank') or {}).get('mean'), 1)} с, "
+           if (totals.get("rerank") or {}).get("mean") is not None else "живых нет, ")
+        + f"из кэша {(totals.get('rerank') or {}).get('cached', 0)}",
         f"  время: {duration_text(timing.get('total'))} (прогон "
         f"{duration_text(timing.get('run'))}, офлайн {duration_text(timing.get('offline'))}); "
         f"облако и судья — {money((payload.get('cost') or {}).get('total'))}",
@@ -190,7 +202,7 @@ def _discrepancies(rows: list[dict]) -> list[dict]:
     found: list[dict] = []
     for row in rows:
         code_ok = row.get("code_ok")
-        if code_ok is None:
+        if code_ok is None or row.get("request_mode") == "plain":
             continue
         result = row.get("judge") or {}
         grounded = result.get("grounded") or "no"

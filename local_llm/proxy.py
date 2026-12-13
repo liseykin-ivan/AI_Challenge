@@ -8,8 +8,9 @@
 Эндпоинты (OpenAI-совместимые, форвардятся в облачный `base_url`):
 `POST /v1/chat/completions`, `POST /v1/embeddings`, `GET /health`. Тело и статус
 ответа возвращаются как есть; при недоступности облака — 502 с понятным текстом.
-Недоступность прокси для клиента означает офлайн (§8, п. 6 договора): сеть
-физически не отключается.
+Если задан `PROXY_TOKEN`, прокси требует заголовок `X-Proxy-Token`; без токена
+работает учебный режим «доверяем локальному процессу». Недоступность прокси для
+клиента означает офлайн (§8, п. 6 договора): сеть физически не отключается.
 
 Запуск отдельным процессом:
 
@@ -58,6 +59,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             config = settings_now()
         except ConfigError as error:
             return JSONResponse({"error": {"message": str(error)}}, status_code=500)
+        expected = str(getattr(config, "proxy_token", "") or "").strip()
+        if expected and request.headers.get("x-proxy-token", "") != expected:
+            return JSONResponse({"error": {"message": "прокси: неверный клиентский токен"}},
+                                status_code=401)
         payload = await request.body()
         headers = {
             "Authorization": f"Bearer {config.api_key}",

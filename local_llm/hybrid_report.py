@@ -86,14 +86,24 @@ def _route_table(payload: dict) -> str:
         actual = route if used == route else f"{route} → {used}"
         rows.append([
             row.get("id"), md_cell(row.get("request"), 46), row.get("privacy"),
-            row.get("complexity"), fmt(row.get("context_tokens")),
+            row.get("complexity"), row.get("request_mode") or "—",
+            fmt(row.get("context_tokens")),
             row.get("expected_route"), actual,
             md_cell(row.get("escalation_reason") or row.get("route_reason"), 60),
-            _validation_cell(row), _escalation_cell(row), _judge_cell(row),
+            _validation_cell(row), _local_first_cell(row), _escalation_cell(row),
+            _judge_cell(row),
         ])
-    return table(["#", "Запрос", "privacy", "сложн.", "ctx", "эталон", "правило",
-                  "причина", "валидация", "эскалация", "судья"], rows,
-                 align="llllrrlllll")
+    return table(["#", "Запрос", "privacy", "сложн.", "режим", "ctx", "эталон",
+                  "правило", "причина", "валидация", "local-first", "эскалация",
+                  "судья"], rows, align="lllllrrllllll")
+
+
+def _local_first_cell(row: dict) -> str:
+    """Была ли локальная попытка до облака и чем она кончилась."""
+    if not row.get("local_first"):
+        return "—"
+    ok = row.get("local_first_ok")
+    return "ок" if ok else ("провал" if ok is False else "—")
 
 
 def _validation_cell(row: dict) -> str:
@@ -121,6 +131,15 @@ def _judge_cell(row: dict) -> str:
     return f"{verdict}/{grounded}"
 
 
+def _bytes_input(payload: dict) -> int:
+    """Байты входа: из totals, а для старых JSON — суммой по строкам."""
+    totals = payload.get("totals") or {}
+    if totals.get("bytes_input") is not None:
+        return int(totals.get("bytes_input") or 0)
+    return sum(int((row.get("accounting") or {}).get("bytes_input") or 0)
+               for row in payload.get("rows") or [])
+
+
 def _share_table(payload: dict) -> str:
     """Доля локальных, совпадение с эталоном, эскалации и стоимость."""
     totals = payload.get("totals") or {}
@@ -144,6 +163,11 @@ def _share_table(payload: dict) -> str:
          fmt(len(totals.get("escalated") or []))
          + (f" ({', '.join(totals.get('escalated') or [])})"
             if totals.get("escalated") else "")],
+        ["Local-first попыток / успешных",
+         f"{fmt(totals.get('local_first'))} / {fmt(totals.get('local_first_ok'))}"],
+        ["Режимы запросов",
+         ", ".join(f"{name}: {value}" for name, value in
+                   sorted((totals.get("modes") or {}).items())) or "—"],
         ["Стоимость «всё в облако»", money(totals.get("cost_all_cloud"))],
         ["Фактическая облачная стоимость (с кэшем префиксов)",
          money(totals.get("cost_actual"))],
@@ -180,31 +204,32 @@ def _privacy_table(payload: dict) -> str:
         ["Приватных байт в облако", fmt(totals.get("private_bytes_sent"))],
         ["Приватных байт на устройстве", fmt(totals.get("private_bytes_kept"))],
         ["Утечки приватных", ", ".join(totals.get("private_leak") or []) or "нет"],
+        ["Всего байт входа", fmt(_bytes_input(payload))],
         ["Всего байт в облако", fmt(totals.get("bytes_sent_cloud"))],
-        ["Всего байт на устройстве", fmt(totals.get("bytes_kept_device"))],
+        ["Всего байт не отправлено", fmt(totals.get("bytes_kept_device"))],
     ]
     detail = []
     for row in payload.get("rows") or []:
         account = row.get("accounting") or {}
         detail.append([
             row.get("id"), row.get("privacy"), row.get("route_used"),
+            fmt(account.get("bytes_input")),
             fmt(account.get("bytes_sent_cloud")), fmt(account.get("bytes_kept_device")),
             fmt(account.get("bytes_private")),
             "на устройстве" if account.get("private_stayed_local") else "—",
         ])
     return (table(["Показатель", "Значение"], rows, align="lr") + "\n\n"
-            + table(["#", "privacy", "маршрут", "в облако, Б", "на устройстве, Б",
-                     "приватных полей, Б", "приватное"], detail,
-                    align="lllrrrl"))
+            + table(["#", "privacy", "маршрут", "вход, Б", "в облако, Б",
+                     "не отправлено, Б", "приватных, Б", "приватное"], detail,
+                    align="lllrrrrl"))
 
 
 def _judge_block(payload: dict) -> str:
     """Ответы по судье: решено / не решено, отказы, цитаты и расхождения.
 
-    Судья работает без эталона (в наборе нет `expected`/`facts`), поэтому его
-    `wrong` нельзя читать как «неверный ответ»: в прогоне Дня 30 это отказ
-    `known=false`. «Уверенно неверных» (`known=true` при `wrong`) считаем
-    отдельно (major ревизии 30).
+    Если в наборе есть `expected`/`facts`, судья оценивает верность по эталону;
+    иначе `wrong` читается как «задача не решена». «Уверенно неверных»
+    (`known=true` при `wrong`) считаем отдельно.
     """
     totals = payload.get("totals") or {}
     judge = totals.get("judge") or {}
@@ -217,8 +242,8 @@ def _judge_block(payload: dict) -> str:
     rows = [
         ["Содержательный ответ (correct + partial)",
          f"{fmt(judge.get('answered'))} из {fmt(totals.get('requests'))}"],
-        ["Не решено (wrong)", f"{fmt(verdicts.get('wrong'))}; все — отказ "
-                              f"`known=false`, не сочинение"],
+        ["Не решено (wrong)", f"{fmt(verdicts.get('wrong'))}; из них отказ "
+                              f"`known=false` — {fmt(judge.get('refused'))}"],
         ["Уверенно неверных (wrong при `known=true`)",
          f"{fmt(judge.get('confidently_wrong'))}"],
         ["Вердикты судьи (сырые)", f"correct {fmt(verdicts.get('correct'))}, "
@@ -233,12 +258,20 @@ def _judge_block(payload: dict) -> str:
          f"{money(judge_cost)} ({share(judge_share)})"],
     ]
     lines = [table(["Показатель", "Значение"], rows, align="lr"), ""]
-    lines.append(
-        "Судья без эталона оценивает предел архитектуры, а не верность ответа: "
-        "все 18 `wrong` — отказы `known=false` (9 локальных и 9 облачных), "
-        "уверенно неверных при `known=true` — 0, содержательные r16/r20 — "
-        "`partial`. Стоимость судьи — ограничение измерения: она входит в "
-        "прогон, но не в экономию приложения.")
+    expected_count = sum(1 for row in payload.get("rows") or []
+                         if (row.get("expected") or "").strip())
+    if expected_count:
+        lines.append(
+            f"Судья оценивает ответы по эталону набора (`expected`/`facts`): "
+            f"эталон задан у {expected_count} из {fmt(totals.get('requests'))} "
+            f"запросов. `wrong` при `known=true` — уверенно неверный ответ, "
+            f"`wrong` при `known=false` — отказ, а не сочинение. Стоимость "
+            f"судьи — ограничение измерения: она входит в прогон, но не в "
+            f"экономию приложения.")
+    else:
+        lines.append(
+            "Судья работал без эталона: `wrong` читается как «задача не решена»; "
+            "уверенно неверные (`known=true`) считаются отдельно.")
     lines.append("")
     discrepancies = totals.get("discrepancies") or []
     if not discrepancies:
@@ -355,7 +388,7 @@ def _rerank_summary(payload: dict) -> dict:
             "seconds": seconds,
             "mean": seconds / len(performed) if performed else None,
             "per_request": seconds / len(rows) if rows else None,
-            "cached": sum(1 for row in performed if row["speed"].get("rerank_cached"))}
+            "cached": sum(1 for row in rows if row["speed"].get("rerank_cached"))}
 
 
 def _mean(rows: list[dict], key: str):
@@ -402,19 +435,23 @@ def _summary(payload: dict) -> list[str]:
         f"{fmt(totals.get('requests'))}.",
         f"- Эскалация после провала проверки: "
         f"{fmt(len(totals.get('escalated') or []))} "
-        f"({', '.join(totals.get('escalated') or []) or 'нет'}); проверку прошли "
+        f"({', '.join(totals.get('escalated') or []) or 'нет'}); local-first "
+        f"попыток {fmt(totals.get('local_first'))}, успешных "
+        f"{fmt(totals.get('local_first_ok'))}; проверку прошли "
         f"{fmt(validation.get('validated'))}, корректных отказов "
         f"{fmt(validation.get('refused'))}, провалов "
         f"{fmt(validation.get('failed'))}.",
         f"- Приватные запросы ({fmt(totals.get('private'))}) остались на "
-        f"устройстве: {fmt(totals.get('private_bytes_sent'))} байт в облако.",
-        f"- Отправлено в облако {fmt(totals.get('bytes_sent_cloud'))} байт, "
-        f"осталось на устройстве {fmt(totals.get('bytes_kept_device'))} байт.",
+        f"устройстве: {fmt(totals.get('private_bytes_sent'))} байт в облако, "
+        f"{fmt(totals.get('private_bytes_kept'))} байт приватного входа не отправлено.",
+        f"- Отправлено в облако {fmt(totals.get('bytes_sent_cloud'))} байт из "
+        f"{fmt(_bytes_input(payload))} байт входа; не отправлено "
+        f"{fmt(totals.get('bytes_kept_device'))} байт.",
         f"- Всё в облако стоило бы {money(totals.get('cost_all_cloud'))}, "
         f"фактически {money(totals.get('cost_actual'))}; экономия "
         f"{money(totals.get('savings_usd'))} "
         f"({share(totals.get('savings_share'))}).",
-        f"- Судья (без эталона): содержательный ответ "
+        f"- Судья (эталон набора, если задан): содержательный ответ "
         f"{fmt(judge.get('answered'))}, не решено (отказ) "
         f"{fmt((judge.get('verdicts') or {}).get('wrong'))}, уверенно неверных "
         f"{fmt(judge.get('confidently_wrong'))}; расхождений с проверкой кодом "

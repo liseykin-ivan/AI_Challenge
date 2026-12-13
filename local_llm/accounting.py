@@ -59,25 +59,41 @@ def cost_for(model: str, prompt_tokens: int, completion_tokens: int,
 
 def account_request(answer: RagAnswer, req: "Request", *, route_used: str,
                     cloud_model: str) -> dict:
-    """Поля/байты приватности, фактическая стоимость и экономия одного запроса."""
-    text_bytes = len(req.text.encode("utf-8"))
+    """Поля/байты приватности, фактическая стоимость и экономия одного запроса.
+
+    Вход — вопрос и всё вложение (если оно есть). В облако уходит вопрос и
+    выбранные фрагменты (RAG/вложение) либо вопрос с полным текстом (plain);
+    `bytes_kept_device` — байты входа, которые в облако не ушли. Приватные
+    байты включают текст вложения, а не только имена полей.
+    """
+    text_bytes = len(req.text.encode("utf-8")) + len(req.context.encode("utf-8"))
     context_bytes = sum(len(hit.chunk.text.encode("utf-8"))
                         + len(hit.chunk.source.encode("utf-8"))
                         for hit in answer.hits)
-    sent = text_bytes + context_bytes if route_used == "cloud" else 0
-    kept = text_bytes + context_bytes if route_used == "local" else 0
-    private_bytes = sum(len(name.encode("utf-8")) for name in req.private_fields)
+    if route_used == "cloud":
+        sent = (len(req.text.encode("utf-8")) + context_bytes
+                if answer.hits else text_bytes)
+    else:
+        sent = 0
+    kept = max(0, text_bytes - sent)
+    private_bytes = (len(req.context.encode("utf-8")) if req.privacy == "private" else 0)
+    private_bytes += sum(len(name.encode("utf-8")) for name in req.private_fields)
     result = {
+        "bytes_input": text_bytes,
         "bytes_sent_cloud": sent,
         "bytes_kept_device": kept,
         "bytes_private": private_bytes,
         "private_stayed_local": bool(req.privacy == "private" and route_used == "local"),
         "privacy_violation": bool(req.privacy == "private" and route_used == "cloud"),
     }
-    if answer.hits:
+    if req.context:
+        from .modes import plain_messages
+        est_prompt = estimate_messages(plain_messages(req.text, req.context))
+    elif answer.hits:
         est_prompt = estimate_messages(build_messages(req.text, answer.hits))
     else:
-        est_prompt = estimate_messages([{"role": "user", "content": req.text}])
+        from .modes import plain_messages
+        est_prompt = estimate_messages(plain_messages(req.text, req.context))
     usage = answer.usage or {}
     est_completion = int(usage.get("completion_tokens") or CLOUD_COMPLETION_ESTIMATE)
     cached = int(usage.get("prompt_cache_hit_tokens") or 0)

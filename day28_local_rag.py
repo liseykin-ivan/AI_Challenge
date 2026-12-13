@@ -19,6 +19,9 @@
 Пересборка Markdown из последнего JSON и сверка без модели:
     .\\.venv\\Scripts\\python.exe day28_local_rag.py --demo --only report
 
+Сравнение стратегий контекста (drop/truncate/summary/sliding) на 10 вопросах:
+    .\\.venv\\Scripts\\python.exe day28_local_rag.py --demo --only strategies
+
 `--only search` заодно считает косинусы top-1 по 10 контрольным вопросам —
 по ним перекалибровывается порог «не знаю» τ (§4.3, §7.3 договора). Ловушки
 в подборе порога не участвуют, но их косинусы печатаются отдельно.
@@ -39,7 +42,7 @@ import numpy as np
 
 from config import Settings, load_settings
 from llm_client import LLMClient
-from local_llm import models, rag_report, rag_run, rag_summary
+from local_llm import models, rag_report, rag_run, rag_strategies, rag_summary
 from local_llm.app import LocalApp
 from local_llm.context_budget import fit_context
 from local_llm.rag_local import (
@@ -522,6 +525,34 @@ def run_report() -> int:
     return 0
 
 
+# --- стратегии контекста (оговорка 28) --------------------------------------
+
+
+def run_strategies(settings: Settings) -> int:
+    """Сравнить 4 стратегии бюджета и полный контекст на 10 вопросах."""
+    print("День 28 · стратегии контекста: drop / truncate / summary / sliding")
+    try:
+        payload = rag_strategies.run(settings, progress=print)
+    except Exception as error:
+        print(f"Прогон не выполнен: {type(error).__name__}: {error}")
+        return 1
+    RESULTS_DIR.mkdir(exist_ok=True)
+    json_path = RESULTS_DIR / f"day28_strategies_{payload['stamp']}.json"
+    md_path = json_path.with_suffix(".md")
+    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2),
+                         encoding="utf-8")
+    md_path.write_text(rag_strategies.build_markdown(payload), encoding="utf-8")
+    for name, variant in payload["variants"].items():
+        print(f"  {name:9s}: {variant['correct']}/10 верных, "
+              f"промпт {variant['mean_prompt']:.0f} ток., "
+              f"{variant['mean_latency']:.1f} с")
+    print(f"Отчёт: {md_path.relative_to(ROOT)}; время "
+          f"{duration(payload['timing'])}.")
+    return 0
+
+
+
+
 # --- запуск ------------------------------------------------------------------
 
 
@@ -530,8 +561,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="День 28: локальный RAG на bge-m3.")
     parser.add_argument("--demo", action="store_true", help="демо-режим проверки")
     parser.add_argument("--only",
-                        choices=("index", "search", "evidence", "verify", "report"),
-                        help="часть работы: index | search | evidence | verify | report")
+                        choices=("index", "search", "evidence", "verify", "report",
+                                 "strategies"),
+                        help="часть работы: index | search | evidence | verify | "
+                             "report | strategies")
     parser.add_argument("--no-ablation", action="store_true",
                         help="не запускать абляцию «локальная генерация + облачный retrieval»")
     return parser
@@ -553,6 +586,8 @@ def main() -> int:
         return run_search(load_settings())
     if args.only == "report":
         return run_report()
+    if args.only == "strategies":
+        return run_strategies(load_settings())
     return run_demo(load_settings(), with_ablation=not args.no_ablation)
 
 

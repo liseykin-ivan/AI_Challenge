@@ -239,7 +239,7 @@ class LocalRagAgent(LocalApp):
         return self._store
 
     def ask(self, question: str, *, k: int | None = None, num_ctx: int | None = None,
-            budget: int | None = None) -> RagAnswer:
+            budget: int | None = None, strategy: str | None = None) -> RagAnswer:
         """Ответить на вопрос локально: порог → реранк → бюджет → генерация со схемой."""
         question = (question or "").strip()
         if not question:
@@ -301,13 +301,15 @@ class LocalRagAgent(LocalApp):
                              hits=[], usage={}, latency=trace["latency"], known=False)
 
         return self.answer_hits(question, hits, budget=budget, trace=trace,
-                                started=started, num_ctx=num_ctx)
+                                started=started, num_ctx=num_ctx, strategy=strategy)
 
     def answer_hits(self, question: str, hits: list[Hit], *,
                     budget: int | None = None, trace: dict | None = None,
                     started: float | None = None, num_ctx: int | None = None,
                     system_suffix: str = "", max_tokens: int | None = None,
-                    on_event=None) -> RagAnswer:
+                    on_event=None, strategy: str | None = None,
+                    extra_summary: str = "", system_prompt: str = "",
+                    format_override: dict | None = None) -> RagAnswer:
         """Ответить по готовым фрагментам: бюджет → промпт → схема и ретраи.
 
         Публичный путь для абляции Дня 28 (локальная генерация поверх чужой
@@ -329,9 +331,10 @@ class LocalRagAgent(LocalApp):
         self.last_trace = trace
 
         limit = budget if budget is not None else self.budget
+        summary = ""
         if limit:
             plan = fit_context(hits, question, max_tokens=int(limit),
-                               strategy=self.budget_strategy)
+                               strategy=strategy or self.budget_strategy)
             context_hits, summary = plan.hits, plan.summary
             trace["budget"] = plan.as_dict()
             if not context_hits:
@@ -340,12 +343,15 @@ class LocalRagAgent(LocalApp):
                 return RagAnswer(question=question, mode="rag", text=UNKNOWN_TEXT,
                                  hits=[], usage={}, latency=trace["latency"], known=False)
         else:
-            context_hits, summary = list(hits), ""
+            context_hits = list(hits)
             trace["budget"] = {"strategy": "none", "tokens_used": 0,
                                "hits": len(context_hits), "dropped": 0,
                                "truncated": [], "fits": True}
-
+        if extra_summary:
+            summary = (summary + "\n" + extra_summary).strip() if summary else extra_summary
         messages = build_messages(question, context_hits)
+        if system_prompt:
+            messages[0] = {"role": "system", "content": system_prompt}
         if summary:
             messages[-1] = {
                 "role": "user",
@@ -359,7 +365,8 @@ class LocalRagAgent(LocalApp):
             }
         estimate = estimate_messages(messages)
         reply, parsed = self._generate(question, messages, num_ctx, trace,
-                                       max_tokens=max_tokens, on_event=on_event)
+                                       max_tokens=max_tokens, on_event=on_event,
+                                       format_override=format_override)
         checks = check_quotes(parsed.get("quotes") or [], context_hits)
         answer = RagAnswer(
             question=question, mode="rag",
@@ -393,7 +400,7 @@ class LocalRagAgent(LocalApp):
 
     def _generate(self, question: str, messages: list[dict], num_ctx: int | None,
                   trace: dict, *, max_tokens: int | None = None,
-                  on_event=None) -> tuple[LocalReply | None, dict]:
+                  on_event=None, format_override: dict | None = None) -> tuple[LocalReply | None, dict]:
         """Сгенерировать ответ и повторить его при невалидной схеме."""
         reply: LocalReply | None = None
         parsed: dict = {}
@@ -401,7 +408,9 @@ class LocalRagAgent(LocalApp):
         for attempt in range(total):
             trace["generation_attempts"] = attempt + 1
             handle = self.submit(question, messages=messages, num_ctx=num_ctx,
-                                 format=self.format, on_event=on_event,
+                                 format=format_override if format_override is not None
+                                 else self.format,
+                                 on_event=on_event,
                                  max_tokens=max_tokens or self.max_answer_tokens)
             if not handle.wait(900.0):
                 raise LocalAppError("локальная генерация не завершилась за 900 с.", kind="timeout")

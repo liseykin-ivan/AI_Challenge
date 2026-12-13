@@ -35,16 +35,27 @@ class Settings:
     local_embed_model: str = DEFAULT_LOCAL_EMBED_MODEL
     local_num_ctx: int = DEFAULT_LOCAL_NUM_CTX
     proxy_url: str = DEFAULT_PROXY_URL
+    proxy_token: str = ""
 
 
-def load_settings() -> Settings:
+def load_settings(require_key: bool = True) -> Settings:
+    """Настройки всего проекта; `require_key=False` — настройки клиента без ключа.
+
+    Клиентское приложение Дня 30 не должно держать облачный ключ: оно знает
+    адрес прокси и `PROXY_TOKEN`, а настоящий `OPENCODE_API_KEY` читает только
+    прокси (`local_llm/proxy.py`). Поэтому клиент вызывает
+    `load_settings(require_key=False)`/`load_client_settings()`.
+    """
     load_dotenv(ENV_FILE)
 
-    api_key = os.getenv("OPENCODE_API_KEY", "").strip()
-    if not api_key or api_key == "your-key-here":
+    api_key = (os.getenv("OPENCODE_API_KEY", "").strip()
+               if require_key else "")
+    if require_key and (not api_key or api_key == "your-key-here"):
         raise ConfigError(
             "не задан OPENCODE_API_KEY. Скопируйте .env.example в .env и впишите ключ."
         )
+    if api_key == "your-key-here":
+        api_key = ""
 
     try:
         timeout = float(os.getenv("LLM_TIMEOUT") or DEFAULT_TIMEOUT)
@@ -75,4 +86,10 @@ def load_settings() -> Settings:
         local_embed_model=os.getenv("LOCAL_EMBED_MODEL") or DEFAULT_LOCAL_EMBED_MODEL,
         local_num_ctx=local_num_ctx,
         proxy_url=os.getenv("PROXY_URL") or DEFAULT_PROXY_URL,
+        proxy_token=os.getenv("PROXY_TOKEN", "").strip(),
     )
+
+
+def load_client_settings() -> Settings:
+    """Настройки клиентского приложения: без облачного ключа, только прокси."""
+    return load_settings(require_key=False)

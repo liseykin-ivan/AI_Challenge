@@ -32,8 +32,13 @@ def cloud_available(proxy_url: str, timeout: float = PROXY_HEALTH_TIMEOUT) -> bo
 def proxy_cloud_client(settings, *, model: str | None = None) -> LLMClient:
     """Облачный клиент без ключа: `base_url` — прокси, ключ — заглушка."""
     base = f"{str(settings.proxy_url).rstrip('/')}/v1"
+    headers = {}
+    token = str(getattr(settings, "proxy_token", "") or "").strip()
+    if token:
+        headers["X-Proxy-Token"] = token
     return LLMClient(base, "proxy", model or settings.model,
-                     timeout=settings.timeout, retries=settings.retries)
+                     timeout=settings.timeout, retries=settings.retries,
+                     extra_headers=headers)
 
 
 def judge_client(settings) -> LLMClient:

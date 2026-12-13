@@ -9,9 +9,9 @@
     2) офлайн-тест: агент с недоступным облачным эндпоинтом (подменённый
        `base_url`) — приложение работает local-only и показывает режим,
        в облако уходит 0 байт (§8, п. 6 договора; сеть физически не рвём);
-    3) 20 запросов `local_eval/requests.json`: правило роутера, local-first →
-       эскалация в облако для public при непрохождении проверки, живой реранк
-       новых запросов (их нет в кэше Дня 28);
+    3) 20 запросов `local_eval/requests_v2.json`: правило роутера, режимы
+       `rag`/`plain`/`attachment`, local-first → эскалация в облако, живой
+       реранк новых запросов;
     4) судья `glm-5.3-flash` через прокси на каждый ответ (верность);
     5) учёт: доля локальных/облачных, байты в облако и на устройстве,
        приватные поля, оценка «всё в облако» и фактическая стоимость,
@@ -56,13 +56,14 @@ from .router import (
     RERANK_NUM_CTX,
     HybridAgent,
     Request,
+    infer_mode,
 )
 from .runtime import OllamaClient
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = ROOT / "results"
 LOCAL_DIR = ROOT / "memory" / "local"
-REQUESTS_PATH = ROOT / "local_eval" / "requests.json"
+REQUESTS_PATH = ROOT / "local_eval" / "requests_v2.json"
 LOCAL_INDEX = LOCAL_DIR / "index_local.sqlite"
 # Свой кэш реранка: запросы Дня 30 не должны попадать в кэш Дня 28/29, иначе
 # повторный прогон шёл бы без живого реранка. Удалите файл — реранк снова живой.
@@ -74,30 +75,25 @@ RERANK_MIN_SCORE = 2
 MAX_TOKENS = 1024
 SCHEMA_RETRIES = 2
 DEAD_PROXY_URL = "http://127.0.0.1:8099"  # недоступный эндпоинт: офлайн-тест
-# r07 — private, r19 — public local, r09 — public complex (в онлайне ушёл бы
-# в облако), r20 — public local с полноценным локальным ответом (не отказ):
-# он показывает, что офлайн работает не только на отказах (ревизия 30).
-OFFLINE_IDS = ("r07", "r19", "r09", "r20")
+# Офлайн-проба: private, public plain, public rag и public attachment — чтобы
+# показать не только отказы, но и полноценные локальные ответы без облака.
+OFFLINE_PICK = ("private", "plain", "rag", "attachment")
 GB = 1024 ** 3
 
 Progress = Callable[[str], None]
 
 # Примечания «как мерили»: одни и те же в прогоне, в пересборке и в патче JSON.
 NOTES = (
+    "Набор `local_eval/requests_v2.json` самодостаточен: у запросов с вложением есть текст, у судьи — `expected`/`facts`.",
     "Судья `glm-5.3-flash` идёт через прокси: это измерение агента, а не часть приложения.",
     "Офлайн демонстрируется подменой `base_url` на недоступный порт: сеть физически не отключается (§8, п. 6).",
-    "Правило маршрута живёт в `local_llm/router.py` (код), не в промпте.",
-    "Верный ответ судьи — оценка по запросу и цитатам; ожидаемого ответа в наборе Дня 30 нет.",
-    "Судья без эталона: `wrong` у отказа `known=false` — «задача не решена», не сочинение; уверенно неверных при `known=true` в прогоне 0. Судья — ограничение измерения, его стоимость входит в прогон, но не в экономию приложения.",
-    "Среднее реранка — только по выполнявшимся вызовам: нули отказов ниже порога в среднее не входят, знаменатель кэша — выполнявшиеся реранки (ревизия 30).",
-    "Фактическая облачная стоимость учитывает кэш префиксов (`price.cached`), как `rag.report.cost`; оценка «всё в облако» — без кэша (верхняя граница).",
-    "Судья вызывается с запасом 1 000 токенов: на открытых запросах объяснение не укладывается в штатные 300 и JSON обрывается.",
-    "`check_facts` — вспомогательный сигнал в трассе, не gate эскалации (ревизия 28).",
-    "Приватный запрос не эскалируется никогда: провал проверки остаётся локальным отказом.",
-    "Живой реранк новых запросов — `num_ctx=8192`, генерация — 4096: смена контекста перезагружает раннер (§9, 30.1).",
+    "Правило маршрута живёт в `local_llm/router.py` (код), не в промпте; режимы `rag`/`plain`/`attachment` тоже в коде.",
+    "Сложный публичный запрос, который влезает в локальное окно, проходит local-first: локальная попытка, затем облако при провале.",
+    "Приватный запрос не эскалируется никогда; его вложение обрабатывается локальной нарезкой и bge-m3.",
+    "Живой реранк корпуса — `num_ctx=8192`, генерация — 4096; вложения режутся локально и в облако уходят только выбранные фрагменты.",
     "Реранк Дня 30 кэшируется отдельно (`memory/local/rerank_cache_day30.json`), чтобы кэш Дня 28/29 не делал прогон «без реранка».",
-    "TTFT локальной генерации сразу после живого реранка включает перезагрузку раннера (~10 с); установившийся TTFT без перезагрузки — у r20.",
-    "Отказ «не знаю» при пройденном пороге и пустом реранке — корректный отказ (улик нет), а не провал проверки.",
+    "TTFT локальной генерации сразу после реранка включает перезагрузку раннера; установившийся TTFT — у коротких запросов.",
+    "Отказ «не знаю» при пройденном пороге и пустом реранке — корректный отказ для корпусного вопроса; для публичного запроса он может эскалироваться.",
     "Облачный tok/s — `completion_tokens / latency`, у API нет `eval_duration` (§5.2).",
 )
 
@@ -197,10 +193,11 @@ def run(settings, *, progress: Progress | None = None) -> dict:
             "rerank_cache": str(RERANK_CACHE.relative_to(ROOT)),
             "cloud_model": settings.model, "judge_model": JUDGE_MODEL,
             "cloud_via": "прокси (ключ на серверной стороне)",
-            "budget": "canon — полный контекст, остальные 1200/drop",
-            "rule": ("офлайн → private → context_tokens > 3072 → complex → "
-                     "локально; local-first, эскалация public при непрохождении "
-                     "схемы/порога/цитат"),
+            "budget": "canon — полный контекст, вложение — 2400/drop, остальные 1200/drop",
+            "rule": ("офлайн → private → context_tokens > 3072 → complex → local; "
+                     "сложный public в окне — local-first; эскалация public при "
+                     "провале схемы/порога/цитат или обычного ответа; режимы "
+                     "rag/plain/attachment"),
         },
         "requests": len(requests),
         "expected": expected,
@@ -224,13 +221,13 @@ def _check_files() -> None:
     for path in (REQUESTS_PATH, LOCAL_INDEX):
         if not path.is_file():
             hint = ("`day28_local_rag.py --demo --only index`" if "index" in path.name
-                    else "проверьте набор `local_eval/requests.json`")
+                    else "проверьте набор `local_eval/requests_v2.json`")
             raise FileNotFoundError(
                 f"нет файла {path.relative_to(ROOT)}: сначала {hint}.")
 
 
 def _requests() -> list[Request]:
-    """20 запросов набора (набор заморожен после окна 30.1)."""
+    """20 запросов набора `requests_v2.json` (самодостаточные, с эталоном)."""
     items = load_list(REQUESTS_PATH, "requests")
     if len(items) != 20:
         raise ValueError(f"в наборе {len(items)} запросов, ожидалось 20")
@@ -283,11 +280,34 @@ def _offline_probe(client, spec, settings, requests: list[Request]) -> list[dict
     agent = _agent(client, spec, settings, cloud=dead, proxy_url=DEAD_PROXY_URL)
     if agent.is_online():
         raise RuntimeError(f"подменённый эндпоинт {DEAD_PROXY_URL} неожиданно отвечает.")
-    by_id = {req.id: req for req in requests}
+    chosen: list[Request] = []
+    for kind in OFFLINE_PICK:
+        for req in requests:
+            mode = infer_mode(req.privacy, req.scope, req.context, req.mode)
+            if kind == "private" and req.privacy == "private":
+                chosen.append(req)
+                break
+            if kind == "plain" and req.privacy == "public" and mode == "plain":
+                chosen.append(req)
+                break
+            if kind == "rag" and req.privacy == "public" and mode == "rag":
+                chosen.append(req)
+                break
+            if kind == "attachment" and req.privacy == "public" and mode == "attachment":
+                chosen.append(req)
+                break
+    unique: list[Request] = []
+    for req in chosen:
+        if req.id not in {item.id for item in unique}:
+            unique.append(req)
+    for req in requests:
+        if len(unique) >= 4:
+            break
+        if req.id not in {item.id for item in unique}:
+            unique.append(req)
     rows = []
     try:
-        for request_id in OFFLINE_IDS:
-            req = by_id[request_id]
+        for req in unique[:4]:
             answer, trace, error = _ask(agent, req)
             rows.append(offline_row(req, answer, trace, error=error))
     finally:

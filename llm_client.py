@@ -119,11 +119,14 @@ def retry_delay(attempt: int, retry_after: float | None, backoff: float = 1.0) -
 class LLMClient:
     def __init__(self, base_url: str, api_key: str, model: str, timeout: float = 60.0,
                  session_id: str | None = None, retries: int | None = None, backoff: float = 1.0,
-                 on_retry: Callable[[dict], None] | None = None):
+                 on_retry: Callable[[dict], None] | None = None,
+                 extra_headers: dict | None = None):
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
         self.model = model
         self.timeout = timeout
+        # Дополнительные заголовки (День 30: X-Proxy-Token клиента, ключа облака нет).
+        self.extra_headers = dict(extra_headers or {})
         # OpenCode Go требует стабильный ID диалога: по нему он маршрутизирует и кэширует запросы.
         self.session_id = session_id or uuid.uuid4().hex
         self.retries = env_retries() if retries is None else max(retries, 0)
@@ -161,6 +164,7 @@ class LLMClient:
             "User-Agent": USER_AGENT,
             "x-opencode-session": self.session_id,
         }
+        headers.update(self.extra_headers)
         return retry_request(
             lambda attempt: self._post(url, headers, payload, parse),
             retries=self.retries, backoff=self.backoff, on_retry=self.on_retry, stats=self.stats,

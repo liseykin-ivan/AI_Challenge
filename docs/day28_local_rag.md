@@ -18,6 +18,7 @@
 | `local_llm/rag_metrics.py` | строки и сводки: верные по `type`, скорость, ретраи, отказы, ловушки |
 | `local_llm/rag_report.py` | Markdown-отчёт Дня 28 по payload |
 | `local_llm/rag_summary.py` | консольная сводка и проверки отчёта без модели |
+| `local_llm/rag_strategies.py` | сравнение стратегий контекста `drop`/`truncate`/`summary`/`sliding` на 10 вопросах |
 | `day28_local_rag.py` | тонкий скрипт: `--demo --only index` / `search` / `evidence` / `verify` / `report`, полный `--demo` |
 | `memory/local/retrieval_cache.json` | фиксация retrieval+реранка на вопрос для Дня 29 (не в git) |
 
@@ -56,6 +57,7 @@
 .\.venv\Scripts\python.exe day28_local_rag.py --demo --only verify    # схема, цитаты, порог, бюджет
 .\.venv\Scripts\python.exe day28_local_rag.py --demo                  # полный прогон и отчёт
 .\.venv\Scripts\python.exe day28_local_rag.py --demo --only report    # пересборка и сверка без модели
+.\.venv\Scripts\python.exe day28_local_rag.py --demo --only strategies # drop/truncate/summary/sliding
 ```
 
 - `--only index` / `search` вызывают только модель эмбеддингов; `evidence` /
@@ -128,3 +130,21 @@
 - Абляция показывает, что из четырёх потерянных ответов два — генерация
   (q07, q09) и два — поиск/реранк (q08, q10). День 29 должен улучшать
   генерацию на фиксированном retrieval, а не пересобирать индекс.
+
+## Стратегии контекста (окно 28.3)
+
+`--demo --only strategies` закрывает оговорку «в прогоне 28.2 сравнён только
+`drop`». 10 вопросов, фиксированная выдача из `memory/local/retrieval_cache.json`,
+локальная Q8, бюджет 1 200, судья `glm-5.3-flash`; 5 вариантов.
+
+| Вариант | Верных / 10 | Промпт, ток. |
+|---|---:|---:|
+| полный контекст | 7 | 1 416 |
+| `drop` | 7 | 999 |
+| `truncate` | 5 | 1 056 |
+| `summary` | 6 | 1 036 |
+| `sliding` | 6 | 999 |
+
+`drop` — лучший компромисс: качество полного контекста при промпте на 29%
+короче. `truncate` теряет q03 и q05, `summary` и `sliding` — q03. Отчёт —
+`results/day28_strategies_20261213_140003.md`/`.json`.

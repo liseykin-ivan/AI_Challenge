@@ -1,4 +1,4 @@
-"""День 30 — гибрид локально/облако: правило, прокси, офлайн, прогон и отчёт.
+"""День 30 — гибрид локально/облако: режимы, правило, прокси, CLI, прогон и отчёт.
 
 Проверки без модели (печать в консоль, файлов в `results/` не пишут):
     .\\.venv\\Scripts\\python.exe day30_hybrid.py --demo --only router
@@ -9,20 +9,24 @@
 облака; сочинённых должно быть 0):
     .\\.venv\\Scripts\\python.exe day30_hybrid.py --demo --only smoke
 
+Интерактивный CLI: режим, маршрут, поток ответа, цитаты и стоимость:
+    .\\.venv\\Scripts\\python.exe day30_hybrid.py --demo
+
 Прокси облачного API запускается отдельным процессом (ключ на серверной
 стороне, клиент его не видит):
     .\\.venv\\Scripts\\python.exe -m local_llm.proxy
 
-Полный прогон 20 запросов `local_eval/requests.json` с моделью, судьёй через
-прокси, офлайн-тестом и отчётом в `results/`:
+Полный прогон 20 самодостаточных запросов `local_eval/requests_v2.json` с
+судьёй через прокси, офлайн-тестом и отчётом в `results/`:
     .\\.venv\\Scripts\\python.exe day30_hybrid.py --demo --run
 
 Пересборка Markdown и выводов из последнего JSON и сверка без модели:
     .\\.venv\\Scripts\\python.exe day30_hybrid.py --demo --only report
 
-Правило маршрута живёт в `local_llm/router.py` (код, не промпт), облачный
-клиент ходит через прокси, офлайн — недоступность прокси, а не отключение
-сети (§8, п. 6 договора).
+Правило маршрута и режимы `rag`/`plain`/`attachment` живут в
+`local_llm/router.py`/`local_llm/modes.py` (код, не промпт), облачный клиент
+ходит через прокси, офлайн — недоступность прокси, а не отключение сети
+(§8, п. 6 договора).
 """
 from __future__ import annotations
 
@@ -32,9 +36,11 @@ import sys
 import time
 from pathlib import Path
 
-from config import Settings, load_settings
+from config import Settings, load_client_settings
 from llm_client import ChatResult
 from local_llm import hybrid_conclusions, hybrid_report, hybrid_run, hybrid_summary, models
+from local_llm.cloud import proxy_cloud_client
+from local_llm.rag_local import LOCAL_TAU
 from local_llm.report import latest_run, load_json, normalise
 from local_llm.router import (
     LOCAL_MODEL_TAG,
@@ -51,7 +57,7 @@ from rag.schema import Chunk, Hit, RagAnswer
 ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = ROOT / "results"
 LOCAL_DIR = ROOT / "memory" / "local"
-REQUESTS_PATH = ROOT / "local_eval" / "requests.json"
+REQUESTS_PATH = ROOT / "local_eval" / "requests_v2.json"
 TRAPS_PATH = ROOT / "rag_eval" / "traps.json"
 PROXY_WAIT_S = 1.5
 
@@ -146,6 +152,39 @@ class _FakeHybrid(HybridAgent):
             quotes=quotes,
         )
 
+    def _ask_mode(self, req, *, budget: int, strategy: str) -> RagAnswer:
+        """Фейковый локальный режим: plain тоже отвечает без retrieval."""
+        if getattr(req, "mode", "") == "plain":
+            text = ("Вежливое письмо редактору с просьбой перенести сдачу главы "
+                    "на неделю из-за правок карты мира." if self.local_ok else "")
+            self.last_trace = {
+                "threshold_pass": True, "before_count": 0, "after_count": 0,
+                "parsed": True, "known": bool(text), "generation_attempts": 1,
+                "generation_retries": 0, "prompt_tokens": 80,
+                "completion_tokens": 40, "finish_reason": "stop",
+                "quote_summary": {"total": 0, "verified": 0, "unverified": 0,
+                                  "share": 0.0, "missing": True},
+            }
+            return RagAnswer(question=req.text, mode="plain", text=text, hits=[],
+                             usage={"prompt_tokens": 80, "completion_tokens": 40},
+                             latency=0.2, known=bool(text))
+        return self._ask_local(req.text, budget=budget, strategy=strategy)
+
+    def _cloud_path(self, req, trace: dict, decision, started: float,
+                    budget: int, strategy: str) -> RagAnswer:
+        """Фейковый прямой облачный маршрут: не трогает embedder и сеть."""
+        trace["retrieval"] = {"chunks": 0, "top_cosine": 0.71, "selected": 0}
+        hits = [] if decision.request_mode == "plain" else [_hit()]
+        try:
+            answer = self._cloud_answer(req.text, hits, trace, started,
+                                        mode=decision.request_mode, context=req.context)
+        except Exception as error:  # фейк не должен валить проверку
+            trace["cloud_error"] = str(error)
+            answer = RagAnswer(question=req.text, mode="plain", text="",
+                               hits=[], usage={}, latency=0.0, known=False)
+            return self._finish_route(answer, trace, req, decision, "cloud", started)
+        return self._finish_route(answer, trace, req, decision, "cloud", started)
+
     def _retrieve(self, text: str, *, budget: int, strategy: str):
         """Фейковый retrieval: находка есть, порог пройден."""
         return [_hit()], {"best_cosine": 0.71, "threshold_pass": True,
@@ -157,7 +196,7 @@ class _FakeHybrid(HybridAgent):
 
 
 def _requests() -> list[Request]:
-    """20 запросов `local_eval/requests.json` (набор заморожен после окна 30.1)."""
+    """20 запросов `local_eval/requests_v2.json` (самодостаточные, с эталоном)."""
     path = REQUESTS_PATH
     if not path.is_file():
         raise FileNotFoundError(f"нет набора {path.relative_to(ROOT)}")
@@ -232,7 +271,9 @@ def run_router() -> int:
     _check(rows, "ниже порога — корректный отказ", decision["ok"] and decision["refusal"], "")
 
     escalator = _FakeHybrid(online=True, local_ok=False)
-    answer = escalator.ask(requests[16])  # r17: public, simple → local-first
+    local_first_request = next(req for req in requests if req.complexity == "complex"
+                               and req.privacy == "public")
+    answer = escalator.ask(local_first_request)
     trace = escalator.last_trace
     _check(rows, "local-first → эскалация при провале",
            trace["route_used"] == "cloud" and trace["escalated"] and answer.known,
@@ -374,6 +415,102 @@ def run_smoke(settings: Settings) -> int:
     return 0
 
 
+# --- интерактивный CLI -------------------------------------------------------
+
+
+def _live_agent(settings: Settings) -> HybridAgent:
+    """Живой HybridAgent выбранной конфигурации; облако — только если прокси жив."""
+    client = OllamaClient(settings.ollama_url, timeout=900.0)
+    if not client.health():
+        raise RuntimeError(f"Ollama не отвечает по адресу {settings.ollama_url}.")
+    tags = client.tags()
+    found = models.find(LOCAL_MODEL_TAG)
+    if found is None or not models.is_installed(found, tags):
+        raise RuntimeError(f"нет модели {LOCAL_MODEL_TAG}: сделайте ollama pull.")
+    spec = models.with_sizes([found], tags)[0]
+    cloud = proxy_cloud_client(settings) if cloud_available(settings.proxy_url) else None
+    return HybridAgent(
+        client, spec, cloud=cloud, proxy_url=settings.proxy_url,
+        index_path=LOCAL_DIR / "index_local.sqlite", strategy="fixed", tau=LOCAL_TAU,
+        k=5, rerank_top_n=15, rerank_min_score=2,
+        rerank_cache=LOCAL_DIR / "rerank_cache_day30.json",
+        num_ctx=4096, rerank_num_ctx=8192, max_tokens=1024, schema_retries=2,
+    )
+
+
+def run_interactive(settings: Settings) -> int:
+    """CLI гибрида: пользователь видит режим, маршрут, цитаты и стоимость."""
+    try:
+        agent = _live_agent(settings)
+    except Exception as error:
+        print(f"Приложение не запустилось: {type(error).__name__}: {error}")
+        return 1
+    print("День 30 · гибрид локально + облако")
+    print("Введите вопрос. Команды: /private, /public, /mode rag|plain|attachment, "
+          "/help, /exit.")
+    print("Прокси:", "доступен" if agent.is_online() else "недоступен — только локально")
+    privacy, mode = "public", "auto"
+    try:
+        while True:
+            try:
+                line = input("\nВы: ").strip()
+            except (EOFError, KeyboardInterrupt):
+                print()
+                break
+            if not line:
+                continue
+            if line in ("/exit", "/quit"):
+                break
+            if line == "/help":
+                print("  /private — следующий запрос приватный (в облако не уйдёт)")
+                print("  /public  — снова публичный запрос")
+                print("  /mode rag|plain|attachment — режим запроса")
+                continue
+            if line == "/private":
+                privacy = "private"
+                print("  режим: приватный запрос, только локально")
+                continue
+            if line == "/public":
+                privacy = "public"
+                print("  режим: публичный запрос")
+                continue
+            if line.startswith("/mode "):
+                candidate = line.split(maxsplit=1)[1].strip().lower()
+                if candidate in ("rag", "plain", "attachment", "auto"):
+                    mode = candidate
+                    print(f"  режим запроса: {mode}")
+                else:
+                    print("  неизвестный режим: rag | plain | attachment | auto")
+                continue
+            req = Request(text=line, id="cli", privacy=privacy, complexity="medium",
+                          context_tokens=0, scope="world", mode=mode)
+            try:
+                answer = agent.ask(req)
+            except Exception as error:
+                print(f"Ошибка: {type(error).__name__}: {error}")
+                continue
+            trace = dict(agent.last_trace)
+            print(f"\n[{trace.get('mode') or '—'} | режим запроса: "
+                  f"{trace.get('request_mode') or '—'} | фактически: "
+                  f"{trace.get('route_used') or '—'}]")
+            if trace.get("escalated"):
+                print(f"  эскалация в облако: {trace.get('escalation_reason')}")
+            print(answer.text)
+            for quote in answer.quotes or []:
+                print(f"  цитата [{quote.get('chunk_id')}]: {quote.get('text')}")
+            cost = trace.get("cost_actual") or {}
+            print(f"  в облако {int(trace.get('bytes_sent_cloud') or 0)} Б, "
+                  f"на устройстве {int(trace.get('bytes_kept_device') or 0)} Б, "
+                  f"облако {cost.get('usd', 0.0):.6f}$")
+            if privacy == "private":
+                print("  приватный запрос: в облако не отправлялся")
+    finally:
+        agent.close(unload=False)
+    return 0
+
+
+
+
 # --- полный прогон и отчёт ----------------------------------------------------
 
 
@@ -464,18 +601,16 @@ def main() -> int:
     if args.only == "router":
         return run_router()
     if args.only == "offline":
-        return run_offline(load_settings())
+        return run_offline(load_client_settings())
     if args.only == "privacy":
         return run_privacy()
     if args.only == "smoke":
-        return run_smoke(load_settings())
+        return run_smoke(load_client_settings())
     if args.only == "report":
         return run_report()
     if args.run:
-        return run_demo(load_settings())
-    print("Выберите часть: --only router | offline | privacy | smoke | report; "
-          "полный прогон — --demo --run.")
-    return 2
+        return run_demo(load_client_settings())
+    return run_interactive(load_client_settings())
 
 
 if __name__ == "__main__":

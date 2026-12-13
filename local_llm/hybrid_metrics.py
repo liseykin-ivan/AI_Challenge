@@ -7,13 +7,14 @@
 сверка — `local_llm/hybrid_summary.py`.
 
 Верность ответа оценивает облачный судья `glm-5.3-flash` через прокси; это
-измерение, а не часть приложения. В наборе Дня 30 нет эталона (`expected`/
-`facts`), поэтому вердикт читается как «решено / не решено», а не как
-«верно / неверно»: `wrong` у отказов `known=false` — это не сочинение.
+измерение, а не часть приложения. В `requests_v2.json` есть эталон
+(`expected`/`facts`), поэтому вердикт читается как «верно / частично / неверно»;
+`wrong` у отказа `known=false` — это не сочинение, а нерешённая задача.
 Код проверяет форму и улики локального ответа (`validation` роутера), поэтому
 расхождение «код/судья» — это разница между «ответ прошёл схему, порог и
-цитаты» и «судья счёл задачу решённой». `check_facts` в Дне 30 — сигнал, а не
-gate. Реранк в среднем считается только по выполнявшимся вызовам (ревизия 30).
+цитаты» и «судья счёл задачу решённой». `check_facts` — вспомогательный
+сигнал, но в Дне 30 он же служит поводом для эскалации, если эталон задан.
+Реранк в среднем считается только по выполнявшимся вызовам (ревизия 30).
 """
 from __future__ import annotations
 
@@ -31,11 +32,12 @@ TRACE_KEYS = (
     "rerank_cached", "rerank_latency", "budget", "note", "retrieval",
     "cloud_model", "cloud_prompt_tokens", "cloud_completion_tokens", "cloud_latency",
     "cloud_tps", "cloud_rag", "cloud_finish_reason", "cloud_attempts",
-    "cloud_quote_summary", "cloud_source_summary",
+    "cloud_quote_summary", "cloud_source_summary", "cloud_mode",
+    "request_mode", "local_first", "local_first_ok", "retrieval",
 )
 
 ACCOUNT_KEYS = (
-    "bytes_sent_cloud", "bytes_kept_device", "bytes_private",
+    "bytes_input", "bytes_sent_cloud", "bytes_kept_device", "bytes_private",
     "private_stayed_local", "privacy_violation", "estimate_prompt_tokens",
     "estimate_completion_tokens", "cost_all_cloud", "cost_actual", "savings_usd",
 )
@@ -98,12 +100,17 @@ def hybrid_row(req, answer, trace: dict, *, judge_result: dict | None = None,
         "expected_route": req.expected_route,
         "note": req.note,
         "private_fields": list(req.private_fields),
+        "request_mode": trace.get("request_mode") or req.mode,
+        "expected": req.expected,
+        "facts": list(req.facts),
         "route": decision.get("route"),
         "route_reason": decision.get("reason") or "",
         "offline": bool(decision.get("offline")),
         "mode": decision.get("mode") or "",
         "route_used": route_used,
         "escalated": bool(trace.get("escalated")),
+        "local_first": bool(trace.get("local_first")),
+        "local_first_ok": trace.get("local_first_ok"),
         "escalation_reason": trace.get("escalation_reason") or "",
         "route_match": decision.get("route") == req.expected_route,
         "validation": validation,
@@ -149,16 +156,16 @@ def _speed(answer, trace: dict, route_used: str) -> dict:
 def judge_row(client, req, answer) -> tuple[dict, float]:
     """Один вызов судьи по ответу; отказ судьи не валит прогон.
 
-    Эталона в наборе Дня 30 нет (запросы пользователя, не вопросы `rag_eval`),
-    поэтому вердикт судьи читается как «решено / не решено»: `wrong` у отказа
-    `known=false` означает «задача не решена», а не «ответ неверен».
+    Эталон (`expected`/`facts`) передаётся из `requests_v2.json`; если его нет,
+    вердикт читается как «решено / не решено».
     """
     if answer is None:
         return ({"verdict": "error", "grounded": "no", "why": "ответа нет",
                  "usage": {}, "latency": 0.0, "model": ""}, 0.0)
     started = time.perf_counter()
     try:
-        result = judge(client, {"question": req.text, "expected": "", "facts": []},
+        result = judge(client, {"question": req.text, "expected": req.expected,
+                                "facts": list(req.facts)},
                        answer.text, answer.quotes)
     except Exception as error:  # сеть судьи не должна ронять прогон
         result = {"verdict": "error", "grounded": "no",
@@ -177,9 +184,11 @@ def offline_row(req, answer, trace: dict, *, error: Exception | None = None) -> 
         "route": decision.get("route"), "route_reason": decision.get("reason") or "",
         "offline": bool(decision.get("offline")),
         "mode": decision.get("mode") or "",
+        "request_mode": trace.get("request_mode") or "",
         "route_used": trace.get("route_used") or "local",
         "known": bool(answer.known) if answer is not None else False,
         "text": answer.text if answer is not None else "",
+        "bytes_input": int(accounting.get("bytes_input") or 0),
         "bytes_sent_cloud": int(accounting.get("bytes_sent_cloud") or 0),
         "bytes_kept_device": int(accounting.get("bytes_kept_device") or 0),
         "error": _error_text(error),
@@ -195,6 +204,7 @@ def totals(rows: list[dict]) -> dict:
               if int(row["accounting"].get("bytes_sent_cloud") or 0) > 0]
     sent = sum(int(row["accounting"].get("bytes_sent_cloud") or 0) for row in rows)
     kept = sum(int(row["accounting"].get("bytes_kept_device") or 0) for row in rows)
+    input_bytes = sum(int(row["accounting"].get("bytes_input") or 0) for row in rows)
     private_sent = sum(int(row["accounting"].get("bytes_sent_cloud") or 0)
                        for row in private)
     private_kept = sum(int(row["accounting"].get("bytes_kept_device") or 0)
@@ -213,11 +223,20 @@ def totals(rows: list[dict]) -> dict:
                    "reason": row["escalation_reason"] or row["route_reason"]}
                   for row in rows if not row["route_match"]]
     discrepancies = code_judge_discrepancies(rows)
+    local_first = [row for row in rows if row.get("local_first")]
+    modes: dict[str, int] = {}
+    for row in rows:
+        mode = row.get("request_mode") or "rag"
+        modes[mode] = modes.get(mode, 0) + 1
     return {
         "requests": len(rows),
         "local": len(local),
         "cloud": len(cloud),
         "local_share": len(local) / len(rows) if rows else 0.0,
+        "local_first": len(local_first),
+        "local_first_ok": sum(1 for row in local_first if row.get("local_first_ok")),
+        "local_first_ids": [row["id"] for row in local_first],
+        "modes": modes,
         "private": len(private),
         "private_ids": [row["id"] for row in private],
         "private_leak": leaked,
@@ -226,6 +245,7 @@ def totals(rows: list[dict]) -> dict:
         "private_field_bytes": private_fields,
         "bytes_sent_cloud": sent,
         "bytes_kept_device": kept,
+        "bytes_input": input_bytes,
         "cost_all_cloud": all_cloud,
         "cost_actual": actual,
         "savings_usd": savings,
@@ -314,7 +334,7 @@ def _rerank_counts(rows: list[dict]) -> dict:
                  if float(row["speed"].get("rerank_latency") or 0.0) > 0]
     seconds = sum(float(row["speed"].get("rerank_latency") or 0.0)
                   for row in performed)
-    cached = sum(1 for row in performed if row["speed"].get("rerank_cached"))
+    cached = sum(1 for row in rows if row["speed"].get("rerank_cached"))
     return {
         "requests": len(rows),
         "performed": len(performed),
@@ -337,7 +357,7 @@ def code_judge_discrepancies(rows: list[dict]) -> list[dict]:
     found: list[dict] = []
     for row in rows:
         code_ok = row.get("code_ok")
-        if code_ok is None:
+        if code_ok is None or row.get("request_mode") == "plain":
             continue
         result = row.get("judge") or {}
         grounded = result.get("grounded") or "no"
