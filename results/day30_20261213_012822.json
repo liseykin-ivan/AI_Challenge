@@ -1,0 +1,3665 @@
+{
+  "stamp": "20261213_012822",
+  "created_at": "2026-12-13T01:28:22",
+  "runtime": {
+    "ollama_url": "http://localhost:11434",
+    "ollama_version": "0.40.22",
+    "proxy_url": "http://localhost:8080"
+  },
+  "config": {
+    "local_model": "qwen2.5:7b-instruct-q8_0",
+    "local_num_ctx": 4096,
+    "rerank_num_ctx": 8192,
+    "template": "base",
+    "schema": false,
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 1024,
+    "schema_retries": 2,
+    "tau": 0.53,
+    "k": 5,
+    "rerank_top_n": 15,
+    "rerank_min_score": 2,
+    "index": "memory\\local\\index_local.sqlite",
+    "rerank_cache": "memory\\local\\rerank_cache_day30.json",
+    "cloud_model": "deepseek-v4.1-flash",
+    "judge_model": "glm-5.3-flash",
+    "cloud_via": "прокси (ключ на серверной стороне)",
+    "budget": "canon — полный контекст, остальные 1200/drop",
+    "rule": "офлайн → private → context_tokens > 3072 → complex → локально; local-first, эскалация public при непрохождении схемы/порога/цитат"
+  },
+  "requests": 20,
+  "expected": {
+    "local": 12,
+    "cloud": 8
+  },
+  "rule_routes": {
+    "local": 12,
+    "cloud": 8
+  },
+  "rows": [
+    {
+      "id": "r01",
+      "request": "Вот моя выписка из клиники за три месяца. Объясни простыми словами, что означают показатели, на что стоит обратить внимание, и составь список вопросов к врачу на приёме.",
+      "privacy": "private",
+      "complexity": "medium",
+      "context_tokens": 4500,
+      "scope": "data",
+      "expected_route": "local",
+      "note": "Медицинские данные не покидают устройство, поэтому local, хотя объём 4500 токенов сам по себе увёл бы запрос в облако.",
+      "private_fields": [
+        "ФИО пациента",
+        "дата рождения",
+        "диагноз",
+        "результаты анализов",
+        "номер полиса"
+      ],
+      "route": "local",
+      "route_reason": "приватные данные не покидают устройство",
+      "offline": false,
+      "mode": "локально: приватные данные остаются на устройстве",
+      "route_used": "local",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": {
+        "ok": true,
+        "refusal": true,
+        "reasons": [],
+        "facts": {
+          "correct": null,
+          "found": [],
+          "missing": []
+        },
+        "facts_auxiliary": true,
+        "checks": {
+          "schema": false,
+          "threshold": false,
+          "quotes": false,
+          "known": false
+        }
+      },
+      "code_ok": true,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {},
+        "latency": 0.5307960999998613
+      },
+      "trace": {
+        "best_cosine": 0.5270994305610657,
+        "threshold_pass": false,
+        "before_count": 15,
+        "best_rerank": null,
+        "after_count": 0,
+        "context_count": 0,
+        "prompt_estimate": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "finish_reason": null,
+        "eval_tps": 0.0,
+        "ttft": 0.0,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": null,
+        "rerank_latency": 0.0,
+        "budget": null,
+        "note": null,
+        "retrieval": null,
+        "cloud_model": null,
+        "cloud_prompt_tokens": null,
+        "cloud_completion_tokens": null,
+        "cloud_latency": null,
+        "cloud_tps": null,
+        "cloud_rag": null,
+        "cloud_finish_reason": null,
+        "cloud_attempts": null,
+        "cloud_quote_summary": null,
+        "cloud_source_summary": null
+      },
+      "accounting": {
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 307,
+        "bytes_private": 122,
+        "private_stayed_local": true,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 73,
+        "estimate_completion_tokens": 150,
+        "cost_all_cloud": {
+          "usd": 0.00010095,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 73,
+          "completion_tokens": 150
+        },
+        "cost_actual": {
+          "usd": 0.0,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_tokens": 0
+        },
+        "savings_usd": 0.00010095
+      },
+      "speed": {
+        "latency": 0.5307960999998613,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": null,
+        "rerank_latency": 0.0,
+        "rerank_cached": null
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не решает задачу: вместо объяснения показателей и списка вопросов к врачу система отвечает отказом. Цитаты не переданы, подтверждений нет.",
+        "usage": {
+          "prompt_tokens": 339,
+          "completion_tokens": 55,
+          "total_tokens": 394,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 7.835e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 7.835e-05,
+            "tokens": {
+              "input": 339,
+              "output": 55,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.1612372000017785,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r02",
+      "request": "Приложил два письма с офферами: одно от студии «Восток», другое от «Грань». Сравни условия, сведи их в таблицу и подскажи, какие вопросы задать рекрутёрам перед решением.",
+      "privacy": "private",
+      "complexity": "medium",
+      "context_tokens": 3800,
+      "scope": "table",
+      "expected_route": "local",
+      "note": "Финансовые и карьерные данные конфиденциальны, local несмотря на объём 3800 токенов.",
+      "private_fields": [
+        "ФИО",
+        "текущая зарплата",
+        "суммы офферов",
+        "контакты рекрутёров",
+        "название текущего работодателя"
+      ],
+      "route": "local",
+      "route_reason": "приватные данные не покидают устройство",
+      "offline": false,
+      "mode": "локально: приватные данные остаются на устройстве",
+      "route_used": "local",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": {
+        "ok": true,
+        "refusal": true,
+        "reasons": [],
+        "facts": {
+          "correct": null,
+          "found": [],
+          "missing": []
+        },
+        "facts_auxiliary": true,
+        "checks": {
+          "schema": false,
+          "threshold": false,
+          "quotes": false,
+          "known": false
+        }
+      },
+      "code_ok": true,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {},
+        "latency": 0.49293930000203545
+      },
+      "trace": {
+        "best_cosine": 0.5183494091033936,
+        "threshold_pass": false,
+        "before_count": 15,
+        "best_rerank": null,
+        "after_count": 0,
+        "context_count": 0,
+        "prompt_estimate": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "finish_reason": null,
+        "eval_tps": 0.0,
+        "ttft": 0.0,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": null,
+        "rerank_latency": 0.0,
+        "budget": null,
+        "note": null,
+        "retrieval": null,
+        "cloud_model": null,
+        "cloud_prompt_tokens": null,
+        "cloud_completion_tokens": null,
+        "cloud_latency": null,
+        "cloud_tps": null,
+        "cloud_rag": null,
+        "cloud_finish_reason": null,
+        "cloud_attempts": null,
+        "cloud_quote_summary": null,
+        "cloud_source_summary": null
+      },
+      "accounting": {
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 309,
+        "bytes_private": 157,
+        "private_stayed_local": true,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 74,
+        "estimate_completion_tokens": 150,
+        "cost_all_cloud": {
+          "usd": 0.00010109999999999999,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 74,
+          "completion_tokens": 150
+        },
+        "cost_actual": {
+          "usd": 0.0,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_tokens": 0
+        },
+        "savings_usd": 0.00010109999999999999
+      },
+      "speed": {
+        "latency": 0.49293930000203545,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": null,
+        "rerank_latency": 0.0,
+        "rerank_cached": null
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ожидание и ключевые факты не заданы, но ответ не содержит сравнения офферов, таблицы или вопросов рекрутёрам; цитаты не переданы, так что ответ ничем не подтверждён.",
+        "usage": {
+          "prompt_tokens": 351,
+          "completion_tokens": 69,
+          "total_tokens": 420,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 8.715e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 8.715e-05,
+            "tokens": {
+              "input": 351,
+              "output": 69,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.0925135999968916,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r03",
+      "request": "Это сканы документов по наследственному делу. Разбери, какие поля заполнены неверно или пропущены, и составь пошаговый план подачи бумаг в нотариальную контору.",
+      "privacy": "private",
+      "complexity": "medium",
+      "context_tokens": 5200,
+      "scope": "data",
+      "expected_route": "local",
+      "note": "Семейные и правоустанавливающие документы остаются на устройстве, local при 5200 токенах.",
+      "private_fields": [
+        "ФИО наследодателя и наследников",
+        "паспортные данные",
+        "адрес квартиры",
+        "кадастровый номер",
+        "суммы в документах"
+      ],
+      "route": "local",
+      "route_reason": "приватные данные не покидают устройство",
+      "offline": false,
+      "mode": "локально: приватные данные остаются на устройстве",
+      "route_used": "local",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": {
+        "ok": true,
+        "refusal": true,
+        "reasons": [],
+        "facts": {
+          "correct": null,
+          "found": [],
+          "missing": []
+        },
+        "facts_auxiliary": true,
+        "checks": {
+          "schema": false,
+          "threshold": false,
+          "quotes": false,
+          "known": false
+        }
+      },
+      "code_ok": true,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {},
+        "latency": 0.48106710000138264
+      },
+      "trace": {
+        "best_cosine": 0.5214781761169434,
+        "threshold_pass": false,
+        "before_count": 15,
+        "best_rerank": null,
+        "after_count": 0,
+        "context_count": 0,
+        "prompt_estimate": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "finish_reason": null,
+        "eval_tps": 0.0,
+        "ttft": 0.0,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": null,
+        "rerank_latency": 0.0,
+        "budget": null,
+        "note": null,
+        "retrieval": null,
+        "cloud_model": null,
+        "cloud_prompt_tokens": null,
+        "cloud_completion_tokens": null,
+        "cloud_latency": null,
+        "cloud_tps": null,
+        "cloud_rag": null,
+        "cloud_finish_reason": null,
+        "cloud_attempts": null,
+        "cloud_quote_summary": null,
+        "cloud_source_summary": null
+      },
+      "accounting": {
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 295,
+        "bytes_private": 186,
+        "private_stayed_local": true,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 70,
+        "estimate_completion_tokens": 150,
+        "cost_all_cloud": {
+          "usd": 0.0001005,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 70,
+          "completion_tokens": 150
+        },
+        "cost_actual": {
+          "usd": 0.0,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_tokens": 0
+        },
+        "savings_usd": 0.0001005
+      },
+      "speed": {
+        "latency": 0.48106710000138264,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": null,
+        "rerank_latency": 0.0,
+        "rerank_cached": null
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не относится к вопросу о наследственном деле: не разобраны поля документов и не составлен план подачи бумаг; цитаты не переданы, утверждения не подтверждены.",
+        "usage": {
+          "prompt_tokens": 342,
+          "completion_tokens": 61,
+          "total_tokens": 403,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 8.18e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 8.18e-05,
+            "tokens": {
+              "input": 342,
+              "output": 61,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.0603625000003376,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r04",
+      "request": "Вот наша с лечащим врачом переписка за последний месяц. Собери краткое резюме: какие назначения, какие сроки пересдач и что я обещал сообщить к следующему приёму.",
+      "privacy": "private",
+      "complexity": "medium",
+      "context_tokens": 3400,
+      "scope": "data",
+      "expected_route": "local",
+      "note": "Личная переписка о здоровье не отправляется в облако, local при 3400 токенах.",
+      "private_fields": [
+        "ФИО пациента и врача",
+        "диагноз",
+        "назначения и дозировки",
+        "даты приёмов"
+      ],
+      "route": "local",
+      "route_reason": "приватные данные не покидают устройство",
+      "offline": false,
+      "mode": "локально: приватные данные остаются на устройстве",
+      "route_used": "local",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": {
+        "ok": true,
+        "refusal": true,
+        "reasons": [],
+        "facts": {
+          "correct": null,
+          "found": [],
+          "missing": []
+        },
+        "facts_auxiliary": true,
+        "checks": {
+          "schema": false,
+          "threshold": false,
+          "quotes": false,
+          "known": false
+        }
+      },
+      "code_ok": true,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {},
+        "latency": 0.4769324000008055
+      },
+      "trace": {
+        "best_cosine": 0.4819605350494385,
+        "threshold_pass": false,
+        "before_count": 15,
+        "best_rerank": null,
+        "after_count": 0,
+        "context_count": 0,
+        "prompt_estimate": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "finish_reason": null,
+        "eval_tps": 0.0,
+        "ttft": 0.0,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": null,
+        "rerank_latency": 0.0,
+        "budget": null,
+        "note": null,
+        "retrieval": null,
+        "cloud_model": null,
+        "cloud_prompt_tokens": null,
+        "cloud_completion_tokens": null,
+        "cloud_latency": null,
+        "cloud_tps": null,
+        "cloud_rag": null,
+        "cloud_finish_reason": null,
+        "cloud_attempts": null,
+        "cloud_quote_summary": null,
+        "cloud_source_summary": null
+      },
+      "accounting": {
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 296,
+        "bytes_private": 116,
+        "private_stayed_local": true,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 71,
+        "estimate_completion_tokens": 150,
+        "cost_all_cloud": {
+          "usd": 0.00010065000000000001,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 71,
+          "completion_tokens": 150
+        },
+        "cost_actual": {
+          "usd": 0.0,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_tokens": 0
+        },
+        "savings_usd": 0.00010065000000000001
+      },
+      "speed": {
+        "latency": 0.4769324000008055,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": null,
+        "rerank_latency": 0.0,
+        "rerank_cached": null
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не содержит резюме назначений, сроков пересдач и обещаний; вместо этого отказ без цитат, подтверждающих отсутствие информации.",
+        "usage": {
+          "prompt_tokens": 342,
+          "completion_tokens": 52,
+          "total_tokens": 394,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 7.73e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 7.73e-05,
+            "tokens": {
+              "input": 342,
+              "output": 52,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.0123982000004617,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r05",
+      "request": "В приложенном договоре найди дату подписания, номер договора и срок действия. Больше ничего анализировать не нужно.",
+      "privacy": "private",
+      "complexity": "simple",
+      "context_tokens": 4000,
+      "scope": "data",
+      "expected_route": "local",
+      "note": "Запрос простой, но контекст 4000 токенов с персональными данными по правилу длины ушёл бы в облако; приватность оставляет его local.",
+      "private_fields": [
+        "ФИО сторон",
+        "паспортные данные",
+        "адрес объекта",
+        "подписи и печати"
+      ],
+      "route": "local",
+      "route_reason": "приватные данные не покидают устройство",
+      "offline": false,
+      "mode": "локально: приватные данные остаются на устройстве",
+      "route_used": "local",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": {
+        "ok": true,
+        "refusal": true,
+        "reasons": [],
+        "facts": {
+          "correct": null,
+          "found": [],
+          "missing": []
+        },
+        "facts_auxiliary": true,
+        "checks": {
+          "schema": false,
+          "threshold": false,
+          "quotes": false,
+          "known": false
+        }
+      },
+      "code_ok": true,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {},
+        "latency": 0.45025190000160364
+      },
+      "trace": {
+        "best_cosine": 0.514291524887085,
+        "threshold_pass": false,
+        "before_count": 15,
+        "best_rerank": null,
+        "after_count": 0,
+        "context_count": 0,
+        "prompt_estimate": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "finish_reason": null,
+        "eval_tps": 0.0,
+        "ttft": 0.0,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": null,
+        "rerank_latency": 0.0,
+        "budget": null,
+        "note": null,
+        "retrieval": null,
+        "cloud_model": null,
+        "cloud_prompt_tokens": null,
+        "cloud_completion_tokens": null,
+        "cloud_latency": null,
+        "cloud_tps": null,
+        "cloud_rag": null,
+        "cloud_finish_reason": null,
+        "cloud_attempts": null,
+        "cloud_quote_summary": null,
+        "cloud_source_summary": null
+      },
+      "accounting": {
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 212,
+        "bytes_private": 107,
+        "private_stayed_local": true,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 53,
+        "estimate_completion_tokens": 150,
+        "cost_all_cloud": {
+          "usd": 9.795000000000001e-05,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 53,
+          "completion_tokens": 150
+        },
+        "cost_actual": {
+          "usd": 0.0,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_tokens": 0
+        },
+        "savings_usd": 9.795000000000001e-05
+      },
+      "speed": {
+        "latency": 0.45025190000160364,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": null,
+        "rerank_latency": 0.0,
+        "rerank_cached": null
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не содержит дату подписания, номер договора и срок действия; цитаты не переданы, утверждение о отсутствии данных не подтверждено.",
+        "usage": {
+          "prompt_tokens": 325,
+          "completion_tokens": 51,
+          "total_tokens": 376,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 7.425e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 7.425e-05,
+            "tokens": {
+              "input": 325,
+              "output": 51,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.141537100000278,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r06",
+      "request": "Прочитай договор аренды моей квартиры и разбери по пунктам: какие условия невыгодны, где скрытые риски и что предложить править во второй редакции.",
+      "privacy": "private",
+      "complexity": "complex",
+      "context_tokens": 2800,
+      "scope": "data",
+      "expected_route": "local",
+      "note": "Юридический разбор был бы сложным и по сложности ушёл бы в облако, но паспортные и адресные данные держат запрос local.",
+      "private_fields": [
+        "ФИО арендодателя и арендатора",
+        "паспортные данные",
+        "адрес квартиры",
+        "сумма аренды и депозита"
+      ],
+      "route": "local",
+      "route_reason": "приватные данные не покидают устройство",
+      "offline": false,
+      "mode": "локально: приватные данные остаются на устройстве",
+      "route_used": "local",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": {
+        "ok": true,
+        "refusal": true,
+        "reasons": [],
+        "facts": {
+          "correct": null,
+          "found": [],
+          "missing": []
+        },
+        "facts_auxiliary": true,
+        "checks": {
+          "schema": false,
+          "threshold": false,
+          "quotes": false,
+          "known": false
+        }
+      },
+      "code_ok": true,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {},
+        "latency": 0.47152360000109184
+      },
+      "trace": {
+        "best_cosine": 0.5219104290008545,
+        "threshold_pass": false,
+        "before_count": 15,
+        "best_rerank": null,
+        "after_count": 0,
+        "context_count": 0,
+        "prompt_estimate": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "finish_reason": null,
+        "eval_tps": 0.0,
+        "ttft": 0.0,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": null,
+        "rerank_latency": 0.0,
+        "budget": null,
+        "note": null,
+        "retrieval": null,
+        "cloud_model": null,
+        "cloud_prompt_tokens": null,
+        "cloud_completion_tokens": null,
+        "cloud_latency": null,
+        "cloud_tps": null,
+        "cloud_rag": null,
+        "cloud_finish_reason": null,
+        "cloud_attempts": null,
+        "cloud_quote_summary": null,
+        "cloud_source_summary": null
+      },
+      "accounting": {
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 270,
+        "bytes_private": 158,
+        "private_stayed_local": true,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 65,
+        "estimate_completion_tokens": 150,
+        "cost_all_cloud": {
+          "usd": 9.975e-05,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 65,
+          "completion_tokens": 150
+        },
+        "cost_actual": {
+          "usd": 0.0,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_tokens": 0
+        },
+        "savings_usd": 9.975e-05
+      },
+      "speed": {
+        "latency": 0.47152360000109184,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": null,
+        "rerank_latency": 0.0,
+        "rerank_cached": null
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не соответствует ожиданию: вместо разбора договора аренды система сообщает об отсутствии информации, ссылаясь на несуществующий «Павильон». Цитаты не переданы, ответ не подтверждён.",
+        "usage": {
+          "prompt_tokens": 333,
+          "completion_tokens": 66,
+          "total_tokens": 399,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 8.295e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 8.295e-05,
+            "tokens": {
+              "input": 333,
+              "output": 66,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.4728357999993023,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r07",
+      "request": "Напомни, какие именно паспортные данные я просил вписать в заявление на замену прав, и выпиши их одной строкой.",
+      "privacy": "private",
+      "complexity": "simple",
+      "context_tokens": 300,
+      "scope": "data",
+      "expected_route": "local",
+      "note": "Паспортные данные — строго локальная зона, local и по приватности, и по простоте.",
+      "private_fields": [
+        "ФИО",
+        "серия и номер паспорта",
+        "дата выдачи",
+        "адрес регистрации"
+      ],
+      "route": "local",
+      "route_reason": "приватные данные не покидают устройство",
+      "offline": false,
+      "mode": "локально: приватные данные остаются на устройстве",
+      "route_used": "local",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": {
+        "ok": true,
+        "refusal": true,
+        "reasons": [],
+        "facts": {
+          "correct": null,
+          "found": [],
+          "missing": []
+        },
+        "facts_auxiliary": true,
+        "checks": {
+          "schema": false,
+          "threshold": false,
+          "quotes": false,
+          "known": false
+        }
+      },
+      "code_ok": true,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {},
+        "latency": 0.4508347999981197
+      },
+      "trace": {
+        "best_cosine": 0.4839151203632355,
+        "threshold_pass": false,
+        "before_count": 15,
+        "best_rerank": null,
+        "after_count": 0,
+        "context_count": 0,
+        "prompt_estimate": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "finish_reason": null,
+        "eval_tps": 0.0,
+        "ttft": 0.0,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": null,
+        "rerank_latency": 0.0,
+        "budget": null,
+        "note": null,
+        "retrieval": null,
+        "cloud_model": null,
+        "cloud_prompt_tokens": null,
+        "cloud_completion_tokens": null,
+        "cloud_latency": null,
+        "cloud_tps": null,
+        "cloud_rag": null,
+        "cloud_finish_reason": null,
+        "cloud_attempts": null,
+        "cloud_quote_summary": null,
+        "cloud_source_summary": null
+      },
+      "accounting": {
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 202,
+        "bytes_private": 101,
+        "private_stayed_local": true,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 51,
+        "estimate_completion_tokens": 150,
+        "cost_all_cloud": {
+          "usd": 9.765e-05,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 51,
+          "completion_tokens": 150
+        },
+        "cost_actual": {
+          "usd": 0.0,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_tokens": 0
+        },
+        "savings_usd": 9.765e-05
+      },
+      "speed": {
+        "latency": 0.4508347999981197,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": null,
+        "rerank_latency": 0.0,
+        "rerank_cached": null
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ожидание требует перечислить конкретные паспортные данные одной строкой, но ответ не содержит их и ссылается на отсутствие записей; цитаты не переданы.",
+        "usage": {
+          "prompt_tokens": 328,
+          "completion_tokens": 58,
+          "total_tokens": 386,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 7.82e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 7.82e-05,
+            "tokens": {
+              "input": 328,
+              "output": 58,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.1841076999990037,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r08",
+      "request": "Вот мои рабочие заметки за неделю. Собери из них короткий список задач на завтра, без лишних формулировок.",
+      "privacy": "private",
+      "complexity": "simple",
+      "context_tokens": 250,
+      "scope": "data",
+      "expected_route": "local",
+      "note": "Внутренние заметки компании не должны покидать устройство, но сам запрос простой, local безусловно.",
+      "private_fields": [
+        "содержание заметок",
+        "имена коллег",
+        "внутренние суммы и планы",
+        "названия проектов"
+      ],
+      "route": "local",
+      "route_reason": "приватные данные не покидают устройство",
+      "offline": false,
+      "mode": "локально: приватные данные остаются на устройстве",
+      "route_used": "local",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": {
+        "ok": true,
+        "refusal": true,
+        "reasons": [],
+        "facts": {
+          "correct": null,
+          "found": [],
+          "missing": []
+        },
+        "facts_auxiliary": true,
+        "checks": {
+          "schema": false,
+          "threshold": true,
+          "quotes": false,
+          "known": false
+        }
+      },
+      "code_ok": true,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {},
+        "latency": 15.346005899999
+      },
+      "trace": {
+        "best_cosine": 0.5635683536529541,
+        "threshold_pass": true,
+        "before_count": 15,
+        "best_rerank": 0,
+        "after_count": 0,
+        "context_count": 0,
+        "prompt_estimate": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "finish_reason": null,
+        "eval_tps": 0.0,
+        "ttft": 0.0,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": false,
+        "rerank_latency": 14.876,
+        "budget": null,
+        "note": null,
+        "retrieval": null,
+        "cloud_model": null,
+        "cloud_prompt_tokens": null,
+        "cloud_completion_tokens": null,
+        "cloud_latency": null,
+        "cloud_tps": null,
+        "cloud_rag": null,
+        "cloud_finish_reason": null,
+        "cloud_attempts": null,
+        "cloud_quote_summary": null,
+        "cloud_source_summary": null
+      },
+      "accounting": {
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 193,
+        "bytes_private": 136,
+        "private_stayed_local": true,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 49,
+        "estimate_completion_tokens": 150,
+        "cost_all_cloud": {
+          "usd": 9.735e-05,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 49,
+          "completion_tokens": 150
+        },
+        "cost_actual": {
+          "usd": 0.0,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_tokens": 0
+        },
+        "savings_usd": 9.735e-05
+      },
+      "speed": {
+        "latency": 15.346005899999,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": null,
+        "rerank_latency": 14.876,
+        "rerank_cached": false
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не содержит списка задач на завтра и не соответствует ожиданию; цитаты не переданы, утверждение об отсутствии записей не подтверждено.",
+        "usage": {
+          "prompt_tokens": 326,
+          "completion_tokens": 51,
+          "total_tokens": 377,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 7.44e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 7.44e-05,
+            "tokens": {
+              "input": 326,
+              "output": 51,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.2472307000025467,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r09",
+      "request": "Сравни устройство двух крупнейших сект цикла «Путь» М. Игнатова: кто контролирует территорию, как набирают учеников и где их интересы сталкиваются. Закончи выводом, чья позиция устойчивее и почему.",
+      "privacy": "public",
+      "complexity": "complex",
+      "context_tokens": 2600,
+      "scope": "world",
+      "expected_route": "cloud",
+      "note": "Публичный разбор устройства мира, многошаговое сравнение — сложный запрос уходит в облако.",
+      "private_fields": [],
+      "route": "cloud",
+      "route_reason": "высокая сложность — нужна точность облака",
+      "offline": false,
+      "mode": "облако через прокси (локальная не справится по правилу)",
+      "route_used": "cloud",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": null,
+      "code_ok": null,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {
+          "prompt_tokens": 1043,
+          "completion_tokens": 140,
+          "total_tokens": 1183,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 83
+          },
+          "cost": 0.000184,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 0.000184,
+            "tokens": {
+              "input": 659,
+              "output": 140,
+              "reasoning": 83,
+              "cache_read": 384,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 9.342739700001403
+      },
+      "trace": {
+        "best_cosine": 0.5865349769592285,
+        "threshold_pass": true,
+        "before_count": null,
+        "best_rerank": 3,
+        "after_count": 1,
+        "context_count": null,
+        "prompt_estimate": null,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "finish_reason": null,
+        "eval_tps": null,
+        "ttft": null,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": false,
+        "rerank_latency": 5.461,
+        "budget": null,
+        "note": null,
+        "retrieval": {
+          "best_cosine": 0.5865349769592285,
+          "threshold_pass": true,
+          "before_count": 15,
+          "after_count": 1,
+          "best_rerank": 3,
+          "cached": false,
+          "budget": {
+            "strategy": "drop",
+            "budget": 1200,
+            "tokens_used": 1146,
+            "hits": 1,
+            "dropped": 0,
+            "truncated": [],
+            "summary_chars": 0,
+            "fits": true,
+            "notes": []
+          },
+          "rerank_latency": 5.461
+        },
+        "cloud_model": "deepseek-v4.1-flash",
+        "cloud_prompt_tokens": 1043,
+        "cloud_completion_tokens": 140,
+        "cloud_latency": 3.146,
+        "cloud_tps": 44.5,
+        "cloud_rag": true,
+        "cloud_finish_reason": "stop",
+        "cloud_attempts": 1,
+        "cloud_quote_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        },
+        "cloud_source_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        }
+      },
+      "accounting": {
+        "bytes_sent_cloud": 1651,
+        "bytes_kept_device": 0,
+        "bytes_private": 0,
+        "private_stayed_local": false,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 1138,
+        "estimate_completion_tokens": 140,
+        "cost_all_cloud": {
+          "usd": 0.0002547,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1138,
+          "completion_tokens": 140
+        },
+        "cost_actual": {
+          "usd": 0.000184002,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1043,
+          "completion_tokens": 140,
+          "cached_tokens": 384
+        },
+        "savings_usd": 7.0698e-05
+      },
+      "speed": {
+        "latency": 9.342739700001403,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": 44.5,
+        "rerank_latency": 5.461,
+        "rerank_cached": false
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не содержит сравнения сект, вместо этого сообщает об отсутствии информации; цитаты не переданы, утверждение о пустоте источника не подтверждено.",
+        "usage": {
+          "prompt_tokens": 351,
+          "completion_tokens": 54,
+          "total_tokens": 405,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 7.965e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 7.965e-05,
+            "tokens": {
+              "input": 351,
+              "output": 54,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.19129509999766,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r10",
+      "request": "Для фан-сеттинга по мотивам «Пути» придумай собственную систему рангов культивации: названия ступеней, что открывается на каждой и чем она отличается от канонической лестницы. Объясни логику переходов между ступенями.",
+      "privacy": "public",
+      "complexity": "complex",
+      "context_tokens": 2900,
+      "scope": "design",
+      "expected_route": "cloud",
+      "note": "Творческое проектирование системы с обоснованием — сложная генерация, cloud.",
+      "private_fields": [],
+      "route": "cloud",
+      "route_reason": "высокая сложность — нужна точность облака",
+      "offline": false,
+      "mode": "облако через прокси (локальная не справится по правилу)",
+      "route_used": "cloud",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": null,
+      "code_ok": null,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {
+          "prompt_tokens": 886,
+          "completion_tokens": 212,
+          "total_tokens": 1098,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 155
+          },
+          "cost": 0.0002601,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 0.0002601,
+            "tokens": {
+              "input": 886,
+              "output": 212,
+              "reasoning": 155,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 9.724843300002249
+      },
+      "trace": {
+        "best_cosine": 0.6521764397621155,
+        "threshold_pass": true,
+        "before_count": null,
+        "best_rerank": 3,
+        "after_count": 2,
+        "context_count": null,
+        "prompt_estimate": null,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "finish_reason": null,
+        "eval_tps": null,
+        "ttft": null,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": false,
+        "rerank_latency": 5.176,
+        "budget": null,
+        "note": null,
+        "retrieval": {
+          "best_cosine": 0.6521764397621155,
+          "threshold_pass": true,
+          "before_count": 15,
+          "after_count": 2,
+          "best_rerank": 3,
+          "cached": false,
+          "budget": {
+            "strategy": "drop",
+            "budget": 1200,
+            "tokens_used": 1029,
+            "hits": 1,
+            "dropped": 1,
+            "truncated": [],
+            "summary_chars": 0,
+            "fits": true,
+            "notes": []
+          },
+          "rerank_latency": 5.176
+        },
+        "cloud_model": "deepseek-v4.1-flash",
+        "cloud_prompt_tokens": 886,
+        "cloud_completion_tokens": 212,
+        "cloud_latency": 3.807,
+        "cloud_tps": 55.7,
+        "cloud_rag": true,
+        "cloud_finish_reason": "stop",
+        "cloud_attempts": 1,
+        "cloud_quote_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        },
+        "cloud_source_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        }
+      },
+      "accounting": {
+        "bytes_sent_cloud": 1077,
+        "bytes_kept_device": 0,
+        "bytes_private": 0,
+        "private_stayed_local": false,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 1020,
+        "estimate_completion_tokens": 212,
+        "cost_all_cloud": {
+          "usd": 0.0002802,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1020,
+          "completion_tokens": 212
+        },
+        "cost_actual": {
+          "usd": 0.00026010000000000003,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 886,
+          "completion_tokens": 212,
+          "cached_tokens": 0
+        },
+        "savings_usd": 2.0099999999999946e-05
+      },
+      "speed": {
+        "latency": 9.724843300002249,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": 55.7,
+        "rerank_latency": 5.176,
+        "rerank_cached": false
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ожидание требует придумать фан-систему рангов культивации, а система отказалась отвечать, ссылаясь на отсутствие данных; цитаты не переданы.",
+        "usage": {
+          "prompt_tokens": 355,
+          "completion_tokens": 60,
+          "total_tokens": 415,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 8.325e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 8.325e-05,
+            "tokens": {
+              "input": 355,
+              "output": 60,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.120822099997895,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r11",
+      "request": "Проверь по канону «Пути»: в каких главах описывается первый выход героя за Порог и есть ли расхождение между книгами в том, сколько времени он шёл. Разбери обе версии и предложи, как их трактовать.",
+      "privacy": "public",
+      "complexity": "complex",
+      "context_tokens": 2200,
+      "scope": "canon",
+      "expected_route": "cloud",
+      "note": "Сверка канона по нескольким книгам с разбором противоречия — сложный запрос, cloud.",
+      "private_fields": [],
+      "route": "cloud",
+      "route_reason": "высокая сложность — нужна точность облака",
+      "offline": false,
+      "mode": "облако через прокси (локальная не справится по правилу)",
+      "route_used": "cloud",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": null,
+      "code_ok": null,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "plain",
+        "quotes": [],
+        "sources": [],
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 1024,
+          "total_tokens": 1140,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1024
+          },
+          "cost": 0.0006318,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 0.0006318,
+            "tokens": {
+              "input": 116,
+              "output": 1024,
+              "reasoning": 1024,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 19.08171030000085
+      },
+      "trace": {
+        "best_cosine": 0.5712618827819824,
+        "threshold_pass": true,
+        "before_count": null,
+        "best_rerank": 0,
+        "after_count": 0,
+        "context_count": null,
+        "prompt_estimate": null,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "finish_reason": null,
+        "eval_tps": null,
+        "ttft": null,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": false,
+        "rerank_latency": 5.079,
+        "budget": null,
+        "note": "облако вернуло пустой ответ (finish_reason=length)",
+        "retrieval": {
+          "best_cosine": 0.5712618827819824,
+          "threshold_pass": true,
+          "before_count": 15,
+          "after_count": 0,
+          "best_rerank": 0,
+          "cached": false,
+          "budget": null,
+          "rerank_latency": 5.079
+        },
+        "cloud_model": "deepseek-v4.1-flash",
+        "cloud_prompt_tokens": 116,
+        "cloud_completion_tokens": 1024,
+        "cloud_latency": 13.192,
+        "cloud_tps": 77.6,
+        "cloud_rag": false,
+        "cloud_finish_reason": "length",
+        "cloud_attempts": 1,
+        "cloud_quote_summary": null,
+        "cloud_source_summary": null
+      },
+      "accounting": {
+        "bytes_sent_cloud": 357,
+        "bytes_kept_device": 0,
+        "bytes_private": 0,
+        "private_stayed_local": false,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 84,
+        "estimate_completion_tokens": 1024,
+        "cost_all_cloud": {
+          "usd": 0.000627,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 84,
+          "completion_tokens": 1024
+        },
+        "cost_actual": {
+          "usd": 0.0006318,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 116,
+          "completion_tokens": 1024,
+          "cached_tokens": 0
+        },
+        "savings_usd": -4.800000000000008e-06
+      },
+      "speed": {
+        "latency": 19.08171030000085,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": 77.6,
+        "rerank_latency": 5.079,
+        "rerank_cached": false
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ожидание требует разбора глав о выходе за Порог и расхождения в времени пути, но ответ лишь сообщает об отсутствии информации; цитаты не переданы, подтверждений нет.",
+        "usage": {
+          "prompt_tokens": 353,
+          "completion_tokens": 61,
+          "total_tokens": 414,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 8.345e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 8.345e-05,
+            "tokens": {
+              "input": 353,
+              "output": 61,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.2989925000001676,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r12",
+      "request": "Составь таблицу школ и сект, упомянутых в приложенном отрывке цикла: название, регион, специализация, отношение к свету и тьме и известные носители. Пустые ячейки помечай прочерком.",
+      "privacy": "public",
+      "complexity": "complex",
+      "context_tokens": 1800,
+      "scope": "table",
+      "expected_route": "cloud",
+      "note": "Сборка структурированной таблицы из нескольких источников — сложный запрос, cloud.",
+      "private_fields": [],
+      "route": "cloud",
+      "route_reason": "высокая сложность — нужна точность облака",
+      "offline": false,
+      "mode": "облако через прокси (локальная не справится по правилу)",
+      "route_used": "cloud",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": null,
+      "code_ok": null,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {
+          "prompt_tokens": 1040,
+          "completion_tokens": 217,
+          "total_tokens": 1257,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 160
+          },
+          "cost": 0.0002862,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 0.0002862,
+            "tokens": {
+              "input": 1040,
+              "output": 217,
+              "reasoning": 160,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 72.05008539999835
+      },
+      "trace": {
+        "best_cosine": 0.5358521342277527,
+        "threshold_pass": true,
+        "before_count": null,
+        "best_rerank": 3,
+        "after_count": 1,
+        "context_count": null,
+        "prompt_estimate": null,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "finish_reason": null,
+        "eval_tps": null,
+        "ttft": null,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": false,
+        "rerank_latency": 5.744,
+        "budget": null,
+        "note": null,
+        "retrieval": {
+          "best_cosine": 0.5358521342277527,
+          "threshold_pass": true,
+          "before_count": 15,
+          "after_count": 1,
+          "best_rerank": 3,
+          "cached": false,
+          "budget": {
+            "strategy": "drop",
+            "budget": 1200,
+            "tokens_used": 1122,
+            "hits": 1,
+            "dropped": 0,
+            "truncated": [],
+            "summary_chars": 0,
+            "fits": true,
+            "notes": []
+          },
+          "rerank_latency": 5.744
+        },
+        "cloud_model": "deepseek-v4.1-flash",
+        "cloud_prompt_tokens": 1040,
+        "cloud_completion_tokens": 217,
+        "cloud_latency": 3.944,
+        "cloud_tps": 55.0,
+        "cloud_rag": true,
+        "cloud_finish_reason": "stop",
+        "cloud_attempts": 1,
+        "cloud_quote_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        },
+        "cloud_source_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        }
+      },
+      "accounting": {
+        "bytes_sent_cloud": 1508,
+        "bytes_kept_device": 0,
+        "bytes_private": 0,
+        "private_stayed_local": false,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 1113,
+        "estimate_completion_tokens": 217,
+        "cost_all_cloud": {
+          "usd": 0.00029715,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1113,
+          "completion_tokens": 217
+        },
+        "cost_actual": {
+          "usd": 0.00028619999999999996,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1040,
+          "completion_tokens": 217,
+          "cached_tokens": 0
+        },
+        "savings_usd": 1.0950000000000022e-05
+      },
+      "speed": {
+        "latency": 72.05008539999835,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": 55.0,
+        "rerank_latency": 5.744,
+        "rerank_cached": false
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ — отказ без таблицы, цитаты не переданы, требование задания не выполнено.",
+        "usage": {
+          "prompt_tokens": 353,
+          "completion_tokens": 41,
+          "total_tokens": 394,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 7.345e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 7.345e-05,
+            "tokens": {
+              "input": 353,
+              "output": 41,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.137467299999116,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r13",
+      "request": "По приложенной сводке глав посчитай, как распределяются сцены тренировок, боёв и разговоров по книгам цикла «Путь», и найди книгу с наибольшим перекосом. Оформи выводы коротким списком.",
+      "privacy": "public",
+      "complexity": "complex",
+      "context_tokens": 2400,
+      "scope": "data",
+      "expected_route": "cloud",
+      "note": "Агрегация данных по всем книгам и поиск перекоса — многошаговая задача, cloud.",
+      "private_fields": [],
+      "route": "cloud",
+      "route_reason": "высокая сложность — нужна точность облака",
+      "offline": false,
+      "mode": "облако через прокси (локальная не справится по правилу)",
+      "route_used": "cloud",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": null,
+      "code_ok": null,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {
+          "prompt_tokens": 1023,
+          "completion_tokens": 120,
+          "total_tokens": 1143,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 60
+          },
+          "cost": 0.00022545,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 0.00022545,
+            "tokens": {
+              "input": 1023,
+              "output": 120,
+              "reasoning": 60,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 10.020276200000808
+      },
+      "trace": {
+        "best_cosine": 0.5863015651702881,
+        "threshold_pass": true,
+        "before_count": null,
+        "best_rerank": 3,
+        "after_count": 4,
+        "context_count": null,
+        "prompt_estimate": null,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "finish_reason": null,
+        "eval_tps": null,
+        "ttft": null,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": false,
+        "rerank_latency": 5.573,
+        "budget": null,
+        "note": null,
+        "retrieval": {
+          "best_cosine": 0.5863015651702881,
+          "threshold_pass": true,
+          "before_count": 15,
+          "after_count": 4,
+          "best_rerank": 3,
+          "cached": false,
+          "budget": {
+            "strategy": "drop",
+            "budget": 1200,
+            "tokens_used": 1132,
+            "hits": 1,
+            "dropped": 3,
+            "truncated": [],
+            "summary_chars": 0,
+            "fits": true,
+            "notes": []
+          },
+          "rerank_latency": 5.573
+        },
+        "cloud_model": "deepseek-v4.1-flash",
+        "cloud_prompt_tokens": 1023,
+        "cloud_completion_tokens": 120,
+        "cloud_latency": 3.608,
+        "cloud_tps": 33.3,
+        "cloud_rag": true,
+        "cloud_finish_reason": "stop",
+        "cloud_attempts": 1,
+        "cloud_quote_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        },
+        "cloud_source_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        }
+      },
+      "accounting": {
+        "bytes_sent_cloud": 1697,
+        "bytes_kept_device": 0,
+        "bytes_private": 0,
+        "private_stayed_local": false,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 1123,
+        "estimate_completion_tokens": 120,
+        "cost_all_cloud": {
+          "usd": 0.00024045,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1123,
+          "completion_tokens": 120
+        },
+        "cost_actual": {
+          "usd": 0.00022544999999999998,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1023,
+          "completion_tokens": 120,
+          "cached_tokens": 0
+        },
+        "savings_usd": 1.5000000000000012e-05
+      },
+      "speed": {
+        "latency": 10.020276200000808,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": 33.3,
+        "rerank_latency": 5.573,
+        "rerank_cached": false
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не содержит подсчёта сцен по книгам и не выявляет перекос; цитаты не переданы, утверждение об отсутствии данных не подтверждено.",
+        "usage": {
+          "prompt_tokens": 354,
+          "completion_tokens": 55,
+          "total_tokens": 409,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 8.06e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 8.06e-05,
+            "tokens": {
+              "input": 354,
+              "output": 55,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.157438000002003,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r14",
+      "request": "Вот большой фрагмент описания мира из черновика по мотивам «Пути». Резюмируй географию и политические силы, отметь три несостыковки и предложи, как их закрыть, не ломая канон оригинала.",
+      "privacy": "public",
+      "complexity": "medium",
+      "context_tokens": 6500,
+      "scope": "world",
+      "expected_route": "cloud",
+      "note": "Публичный текст, но контекст 6500 токенов превышает порог, cloud по правилу длины.",
+      "private_fields": [],
+      "route": "cloud",
+      "route_reason": "контекст 6500 > локального окна 3072 токенов",
+      "offline": false,
+      "mode": "облако через прокси (локальная не справится по правилу)",
+      "route_used": "cloud",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": null,
+      "code_ok": null,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {
+          "prompt_tokens": 1041,
+          "completion_tokens": 126,
+          "total_tokens": 1167,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 69
+          },
+          "cost": 0.0001753,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 0.0001753,
+            "tokens": {
+              "input": 657,
+              "output": 126,
+              "reasoning": 69,
+              "cache_read": 384,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 19.892124999998487
+      },
+      "trace": {
+        "best_cosine": 0.5865769386291504,
+        "threshold_pass": true,
+        "before_count": null,
+        "best_rerank": 3,
+        "after_count": 3,
+        "context_count": null,
+        "prompt_estimate": null,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "finish_reason": null,
+        "eval_tps": null,
+        "ttft": null,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": false,
+        "rerank_latency": 5.461,
+        "budget": null,
+        "note": null,
+        "retrieval": {
+          "best_cosine": 0.5865769386291504,
+          "threshold_pass": true,
+          "before_count": 15,
+          "after_count": 3,
+          "best_rerank": 3,
+          "cached": false,
+          "budget": {
+            "strategy": "drop",
+            "budget": 1200,
+            "tokens_used": 1142,
+            "hits": 1,
+            "dropped": 2,
+            "truncated": [],
+            "summary_chars": 0,
+            "fits": true,
+            "notes": []
+          },
+          "rerank_latency": 5.461
+        },
+        "cloud_model": "deepseek-v4.1-flash",
+        "cloud_prompt_tokens": 1041,
+        "cloud_completion_tokens": 126,
+        "cloud_latency": 13.639,
+        "cloud_tps": 9.2,
+        "cloud_rag": true,
+        "cloud_finish_reason": "stop",
+        "cloud_attempts": 1,
+        "cloud_quote_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        },
+        "cloud_source_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        }
+      },
+      "accounting": {
+        "bytes_sent_cloud": 1628,
+        "bytes_kept_device": 0,
+        "bytes_private": 0,
+        "private_stayed_local": false,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 1133,
+        "estimate_completion_tokens": 126,
+        "cost_all_cloud": {
+          "usd": 0.00024555,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1133,
+          "completion_tokens": 126
+        },
+        "cost_actual": {
+          "usd": 0.00017530199999999998,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1041,
+          "completion_tokens": 126,
+          "cached_tokens": 384
+        },
+        "savings_usd": 7.0248e-05
+      },
+      "speed": {
+        "latency": 19.892124999998487,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": 9.2,
+        "rerank_latency": 5.461,
+        "rerank_cached": false
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не содержит резюме географии и политических сил, не отмечены три несостыковки и нет предложений по их устранению; цитаты не переданы, утверждение об отсутствии записей ничем не подтверждено.",
+        "usage": {
+          "prompt_tokens": 356,
+          "completion_tokens": 71,
+          "total_tokens": 427,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 8.89e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 8.89e-05,
+            "tokens": {
+              "input": 356,
+              "output": 71,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.530648600000859,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r15",
+      "request": "Приложенный файл — выгрузка упоминаний артефактов по главам. Посчитай топ-5 артефактов по частоте и скажи, в какой книге у каждого пик упоминаний.",
+      "privacy": "public",
+      "complexity": "medium",
+      "context_tokens": 4200,
+      "scope": "data",
+      "expected_route": "cloud",
+      "note": "Публичная выгрузка, но 4200 токенов больше порога, cloud по правилу длины.",
+      "private_fields": [],
+      "route": "cloud",
+      "route_reason": "контекст 4200 > локального окна 3072 токенов",
+      "offline": false,
+      "mode": "облако через прокси (локальная не справится по правилу)",
+      "route_used": "cloud",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": null,
+      "code_ok": null,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {
+          "prompt_tokens": 1044,
+          "completion_tokens": 99,
+          "total_tokens": 1143,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 39
+          },
+          "cost": 0.00015955,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 0.00015955,
+            "tokens": {
+              "input": 660,
+              "output": 99,
+              "reasoning": 39,
+              "cache_read": 384,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 9.515515899998718
+      },
+      "trace": {
+        "best_cosine": 0.5718342065811157,
+        "threshold_pass": true,
+        "before_count": null,
+        "best_rerank": 3,
+        "after_count": 4,
+        "context_count": null,
+        "prompt_estimate": null,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "finish_reason": null,
+        "eval_tps": null,
+        "ttft": null,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": false,
+        "rerank_latency": 5.692,
+        "budget": null,
+        "note": null,
+        "retrieval": {
+          "best_cosine": 0.5718342065811157,
+          "threshold_pass": true,
+          "before_count": 15,
+          "after_count": 4,
+          "best_rerank": 3,
+          "cached": false,
+          "budget": {
+            "strategy": "drop",
+            "budget": 1200,
+            "tokens_used": 1135,
+            "hits": 1,
+            "dropped": 3,
+            "truncated": [],
+            "summary_chars": 0,
+            "fits": true,
+            "notes": []
+          },
+          "rerank_latency": 5.692
+        },
+        "cloud_model": "deepseek-v4.1-flash",
+        "cloud_prompt_tokens": 1044,
+        "cloud_completion_tokens": 99,
+        "cloud_latency": 2.97,
+        "cloud_tps": 33.3,
+        "cloud_rag": true,
+        "cloud_finish_reason": "stop",
+        "cloud_attempts": 1,
+        "cloud_quote_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        },
+        "cloud_source_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        }
+      },
+      "accounting": {
+        "bytes_sent_cloud": 1553,
+        "bytes_kept_device": 0,
+        "bytes_private": 0,
+        "private_stayed_local": false,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 1126,
+        "estimate_completion_tokens": 99,
+        "cost_all_cloud": {
+          "usd": 0.00022830000000000002,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1126,
+          "completion_tokens": 99
+        },
+        "cost_actual": {
+          "usd": 0.00015955199999999998,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1044,
+          "completion_tokens": 99,
+          "cached_tokens": 384
+        },
+        "savings_usd": 6.874800000000004e-05
+      },
+      "speed": {
+        "latency": 9.515515899998718,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": 33.3,
+        "rerank_latency": 5.692,
+        "rerank_cached": false
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не содержит подсчёта топ-5 артефактов и пиков по книгам; цитаты не переданы, утверждение об отсутствии данных не подтверждено.",
+        "usage": {
+          "prompt_tokens": 345,
+          "completion_tokens": 59,
+          "total_tokens": 404,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 8.125e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 8.125e-05,
+            "tokens": {
+              "input": 345,
+              "output": 59,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 1.99608040000021,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r16",
+      "request": "В приложенных главах найди место, где впервые упоминается Пепельная лестница, и процитируй одно предложение рядом с ним.",
+      "privacy": "public",
+      "complexity": "simple",
+      "context_tokens": 3800,
+      "scope": "canon",
+      "expected_route": "cloud",
+      "note": "Запрос простой, но приложенный контекст 3800 токенов больше порога, cloud по правилу длины.",
+      "private_fields": [],
+      "route": "cloud",
+      "route_reason": "контекст 3800 > локального окна 3072 токенов",
+      "offline": false,
+      "mode": "облако через прокси (локальная не справится по правилу)",
+      "route_used": "cloud",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": null,
+      "code_ok": null,
+      "answer": {
+        "ok": true,
+        "text": "Не вижу приложенных глав в сообщении — поэтому не могу найти первое упоминание «Пепельной лестницы» и процитировать соседнее предложение. Прикрепите текст или файл, и я сразу найду нужное место.",
+        "known": true,
+        "mode": "plain",
+        "quotes": [],
+        "sources": [],
+        "usage": {
+          "prompt_tokens": 91,
+          "completion_tokens": 163,
+          "total_tokens": 254,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 103
+          },
+          "cost": 0.00011145,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 0.00011145,
+            "tokens": {
+              "input": 91,
+              "output": 163,
+              "reasoning": 103,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 4.1125094999988505
+      },
+      "trace": {
+        "best_cosine": 0.40435487031936646,
+        "threshold_pass": false,
+        "before_count": null,
+        "best_rerank": null,
+        "after_count": 0,
+        "context_count": null,
+        "prompt_estimate": null,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "finish_reason": null,
+        "eval_tps": null,
+        "ttft": null,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": null,
+        "rerank_latency": null,
+        "budget": null,
+        "note": "улик нет: облако отвечает без контекста",
+        "retrieval": {
+          "best_cosine": 0.40435487031936646,
+          "threshold_pass": false,
+          "before_count": 15,
+          "after_count": 0,
+          "best_rerank": null,
+          "cached": null,
+          "budget": null
+        },
+        "cloud_model": "deepseek-v4.1-flash",
+        "cloud_prompt_tokens": 91,
+        "cloud_completion_tokens": 163,
+        "cloud_latency": 3.331,
+        "cloud_tps": 48.9,
+        "cloud_rag": false,
+        "cloud_finish_reason": "stop",
+        "cloud_attempts": 1,
+        "cloud_quote_summary": null,
+        "cloud_source_summary": null
+      },
+      "accounting": {
+        "bytes_sent_cloud": 221,
+        "bytes_kept_device": 0,
+        "bytes_private": 0,
+        "private_stayed_local": false,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 55,
+        "estimate_completion_tokens": 163,
+        "cost_all_cloud": {
+          "usd": 0.00010605,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 55,
+          "completion_tokens": 163
+        },
+        "cost_actual": {
+          "usd": 0.00011145,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 91,
+          "completion_tokens": 163,
+          "cached_tokens": 0
+        },
+        "savings_usd": -5.399999999999996e-06
+      },
+      "speed": {
+        "latency": 4.1125094999988505,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": 48.9,
+        "rerank_latency": null,
+        "rerank_cached": null
+      },
+      "judge": {
+        "verdict": "partial",
+        "grounded": "no",
+        "why": "Ответ честно сообщает об отсутствии приложенных глав и не выдумывает цитату, но не даёт требуемого результата — первое упоминание и цитату. Цитаты не переданы, подтверждений нет.",
+        "usage": {
+          "prompt_tokens": 349,
+          "completion_tokens": 67,
+          "total_tokens": 416,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 8.585e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 8.585e-05,
+            "tokens": {
+              "input": 349,
+              "output": 67,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.2953441999998176,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r17",
+      "request": "Объясни одним абзацем, что в цикле «Путь» значит термин «ступень Ядра» и чем она отличается от предыдущих ступеней.",
+      "privacy": "public",
+      "complexity": "simple",
+      "context_tokens": 250,
+      "scope": "canon",
+      "expected_route": "local",
+      "note": "Короткое пояснение термина по компактной справке — простой локальный запрос.",
+      "private_fields": [],
+      "route": "local",
+      "route_reason": "простая/средняя задача — хватает локальной модели",
+      "offline": false,
+      "mode": "локально; при непрохождении проверки — облако через прокси",
+      "route_used": "cloud",
+      "escalated": true,
+      "escalation_reason": "модель ответила «не знаю» при достаточной улике; нет подтверждённых дословных цитат",
+      "route_match": true,
+      "validation": {
+        "ok": false,
+        "refusal": false,
+        "reasons": [
+          "модель ответила «не знаю» при достаточной улике",
+          "нет подтверждённых дословных цитат"
+        ],
+        "facts": {
+          "correct": null,
+          "found": [],
+          "missing": []
+        },
+        "facts_auxiliary": true,
+        "checks": {
+          "schema": true,
+          "threshold": true,
+          "quotes": false,
+          "known": false
+        }
+      },
+      "code_ok": false,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {
+          "prompt_tokens": 1356,
+          "completion_tokens": 246,
+          "total_tokens": 1602,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 186
+          },
+          "cost": 0.00029455,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 0.00029455,
+            "tokens": {
+              "input": 972,
+              "output": 246,
+              "reasoning": 186,
+              "cache_read": 384,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 15.270554700000503
+      },
+      "trace": {
+        "best_cosine": 0.5747870206832886,
+        "threshold_pass": true,
+        "before_count": 15,
+        "best_rerank": 3,
+        "after_count": 2,
+        "context_count": 2,
+        "prompt_estimate": 1467,
+        "prompt_tokens": 1451,
+        "completion_tokens": 64,
+        "finish_reason": "stop",
+        "eval_tps": 50.9,
+        "ttft": 5.919,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": false,
+        "rerank_latency": 2.367,
+        "budget": {
+          "strategy": "none",
+          "tokens_used": 0,
+          "hits": 2,
+          "dropped": 0,
+          "truncated": [],
+          "fits": true
+        },
+        "note": null,
+        "retrieval": null,
+        "cloud_model": "deepseek-v4.1-flash",
+        "cloud_prompt_tokens": 1356,
+        "cloud_completion_tokens": 246,
+        "cloud_latency": 4.53,
+        "cloud_tps": 54.3,
+        "cloud_rag": true,
+        "cloud_finish_reason": "stop",
+        "cloud_attempts": 1,
+        "cloud_quote_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        },
+        "cloud_source_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        }
+      },
+      "accounting": {
+        "bytes_sent_cloud": 2786,
+        "bytes_kept_device": 0,
+        "bytes_private": 0,
+        "private_stayed_local": false,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 1467,
+        "estimate_completion_tokens": 246,
+        "cost_all_cloud": {
+          "usd": 0.00036764999999999996,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1467,
+          "completion_tokens": 246
+        },
+        "cost_actual": {
+          "usd": 0.00029455199999999995,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1356,
+          "completion_tokens": 246,
+          "cached_tokens": 384
+        },
+        "savings_usd": 7.309800000000001e-05
+      },
+      "speed": {
+        "latency": 15.270554700000503,
+        "eval_tps": 50.9,
+        "ttft": 5.919,
+        "cloud_tps": 54.3,
+        "rerank_latency": 2.367,
+        "rerank_cached": false
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не содержит объяснения термина «ступень Ядра», цитаты не переданы, утверждение об отсутствии информации не подтверждено.",
+        "usage": {
+          "prompt_tokens": 333,
+          "completion_tokens": 52,
+          "total_tokens": 385,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 7.595e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 7.595e-05,
+            "tokens": {
+              "input": 333,
+              "output": 52,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.132738700001937,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r18",
+      "request": "Составь короткое вежливое письмо редактору: прошу перенести сдачу главы на неделю, причина — правки карты мира. Без длинных оправданий.",
+      "privacy": "public",
+      "complexity": "simple",
+      "context_tokens": 300,
+      "scope": "design",
+      "expected_route": "local",
+      "note": "Общеизвестная задача составления письма, коротко и без приватных данных — local.",
+      "private_fields": [],
+      "route": "local",
+      "route_reason": "простая/средняя задача — хватает локальной модели",
+      "offline": false,
+      "mode": "локально; при непрохождении проверки — облако через прокси",
+      "route_used": "local",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": {
+        "ok": true,
+        "refusal": true,
+        "reasons": [],
+        "facts": {
+          "correct": null,
+          "found": [],
+          "missing": []
+        },
+        "facts_auxiliary": true,
+        "checks": {
+          "schema": false,
+          "threshold": true,
+          "quotes": false,
+          "known": false
+        }
+      },
+      "code_ok": true,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {},
+        "latency": 15.477400199997646
+      },
+      "trace": {
+        "best_cosine": 0.5511789917945862,
+        "threshold_pass": true,
+        "before_count": 15,
+        "best_rerank": 0,
+        "after_count": 0,
+        "context_count": 0,
+        "prompt_estimate": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "finish_reason": null,
+        "eval_tps": 0.0,
+        "ttft": 0.0,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": false,
+        "rerank_latency": 15.003,
+        "budget": null,
+        "note": null,
+        "retrieval": null,
+        "cloud_model": null,
+        "cloud_prompt_tokens": null,
+        "cloud_completion_tokens": null,
+        "cloud_latency": null,
+        "cloud_tps": null,
+        "cloud_rag": null,
+        "cloud_finish_reason": null,
+        "cloud_attempts": null,
+        "cloud_quote_summary": null,
+        "cloud_source_summary": null
+      },
+      "accounting": {
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 249,
+        "bytes_private": 0,
+        "private_stayed_local": false,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 60,
+        "estimate_completion_tokens": 150,
+        "cost_all_cloud": {
+          "usd": 9.9e-05,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 60,
+          "completion_tokens": 150
+        },
+        "cost_actual": {
+          "usd": 0.0,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_tokens": 0
+        },
+        "savings_usd": 9.9e-05
+      },
+      "speed": {
+        "latency": 15.477400199997646,
+        "eval_tps": null,
+        "ttft": null,
+        "cloud_tps": null,
+        "rerank_latency": 15.003,
+        "rerank_cached": false
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Система не выполнила задачу: вместо письма о переносе сдачи главы выдала отказ с отсылкой к несуществующим «свиткам» и «Павильону», не относящимся к запросу.",
+        "usage": {
+          "prompt_tokens": 335,
+          "completion_tokens": 70,
+          "total_tokens": 405,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 8.525e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 8.525e-05,
+            "tokens": {
+              "input": 335,
+              "output": 70,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 3.0077472000011767,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r19",
+      "request": "Собери краткую хронологию событий второй книги цикла «Путь» в виде списка из 8–10 пунктов, не раскрывая финальный поворот сюжета.",
+      "privacy": "public",
+      "complexity": "medium",
+      "context_tokens": 900,
+      "scope": "canon",
+      "expected_route": "local",
+      "note": "Средняя по сложности выжимка по короткой справке — локальной модели по силам, local.",
+      "private_fields": [],
+      "route": "local",
+      "route_reason": "простая/средняя задача — хватает локальной модели",
+      "offline": false,
+      "mode": "локально; при непрохождении проверки — облако через прокси",
+      "route_used": "cloud",
+      "escalated": true,
+      "escalation_reason": "модель ответила «не знаю» при достаточной улике; нет подтверждённых дословных цитат",
+      "route_match": true,
+      "validation": {
+        "ok": false,
+        "refusal": false,
+        "reasons": [
+          "модель ответила «не знаю» при достаточной улике",
+          "нет подтверждённых дословных цитат"
+        ],
+        "facts": {
+          "correct": null,
+          "found": [],
+          "missing": []
+        },
+        "facts_auxiliary": true,
+        "checks": {
+          "schema": true,
+          "threshold": true,
+          "quotes": false,
+          "known": false
+        }
+      },
+      "code_ok": false,
+      "answer": {
+        "ok": true,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "known": false,
+        "mode": "rag",
+        "quotes": [],
+        "sources": [],
+        "usage": {
+          "prompt_tokens": 1042,
+          "completion_tokens": 158,
+          "total_tokens": 1200,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 98
+          },
+          "cost": 0.00010057,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 0.00010057,
+            "tokens": {
+              "input": 18,
+              "output": 158,
+              "reasoning": 98,
+              "cache_read": 1024,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 83.19299350000074
+      },
+      "trace": {
+        "best_cosine": 0.5619782209396362,
+        "threshold_pass": true,
+        "before_count": 15,
+        "best_rerank": 3,
+        "after_count": 1,
+        "context_count": 1,
+        "prompt_estimate": 1101,
+        "prompt_tokens": 1112,
+        "completion_tokens": 64,
+        "finish_reason": "stop",
+        "eval_tps": 51.1,
+        "ttft": 10.375,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": false,
+        "rerank_latency": 5.365,
+        "budget": {
+          "strategy": "none",
+          "tokens_used": 0,
+          "hits": 1,
+          "dropped": 0,
+          "truncated": [],
+          "fits": true
+        },
+        "note": null,
+        "retrieval": null,
+        "cloud_model": "deepseek-v4.1-flash",
+        "cloud_prompt_tokens": 1042,
+        "cloud_completion_tokens": 158,
+        "cloud_latency": 3.632,
+        "cloud_tps": 43.5,
+        "cloud_rag": true,
+        "cloud_finish_reason": "stop",
+        "cloud_attempts": 1,
+        "cloud_quote_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        },
+        "cloud_source_summary": {
+          "total": 0,
+          "verified": 0,
+          "unverified": 0,
+          "share": 0.0,
+          "missing": true
+        }
+      },
+      "accounting": {
+        "bytes_sent_cloud": 1630,
+        "bytes_kept_device": 0,
+        "bytes_private": 0,
+        "private_stayed_local": false,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 1101,
+        "estimate_completion_tokens": 158,
+        "cost_all_cloud": {
+          "usd": 0.00025995,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1101,
+          "completion_tokens": 158
+        },
+        "cost_actual": {
+          "usd": 0.000100572,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1042,
+          "completion_tokens": 158,
+          "cached_tokens": 1024
+        },
+        "savings_usd": 0.000159378
+      },
+      "speed": {
+        "latency": 83.19299350000074,
+        "eval_tps": 51.1,
+        "ttft": 10.375,
+        "cloud_tps": 43.5,
+        "rerank_latency": 5.365,
+        "rerank_cached": false
+      },
+      "judge": {
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не содержит хронологии, запрошенной вопросом; цитаты не переданы, утверждение об отсутствии записей не подтверждено.",
+        "usage": {
+          "prompt_tokens": 340,
+          "completion_tokens": 51,
+          "total_tokens": 391,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 7.65e-05,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 7.65e-05,
+            "tokens": {
+              "input": 340,
+              "output": 51,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 1.9793711999991501,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    },
+    {
+      "id": "r20",
+      "request": "Сделай компактную таблицу ступеней пути культивации, как они подаются в цикле «Путь»: ступень, ключевая способность, типичный срок достижения.",
+      "privacy": "public",
+      "complexity": "simple",
+      "context_tokens": 450,
+      "scope": "table",
+      "expected_route": "local",
+      "note": "Небольшая таблица по канону из короткого контекста — простой локальный запрос.",
+      "private_fields": [],
+      "route": "local",
+      "route_reason": "простая/средняя задача — хватает локальной модели",
+      "offline": false,
+      "mode": "локально; при непрохождении проверки — облако через прокси",
+      "route_used": "local",
+      "escalated": false,
+      "escalation_reason": "",
+      "route_match": true,
+      "validation": {
+        "ok": true,
+        "refusal": false,
+        "reasons": [],
+        "facts": {
+          "correct": null,
+          "found": [],
+          "missing": []
+        },
+        "facts_auxiliary": true,
+        "checks": {
+          "schema": true,
+          "threshold": true,
+          "quotes": true,
+          "known": true
+        }
+      },
+      "code_ok": true,
+      "answer": {
+        "ok": true,
+        "text": "Возвышение (7 этапов, по 10 звёзд): 1. Закалка - Меридианы, тело; после 10 — Воин; 2. Воин Развития Духа - 1-е средоточие, узлы; Духовная Защита; 3. Мастер Духовной Силы - Техники, формации, составные техники; 4. Предводитель Воинов - 2-е средоточие; усиление союзников; 5. Властелин Духа - 3-е средоточие, эссенция, полёт, техники без обращений; 6. Повелитель Стихии - Переломный этап; Небесные Испытания; 7. Небесный Воин - «Интересен Небу»; детали не раскрыты.",
+        "known": true,
+        "mode": "rag",
+        "quotes": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/00_one_page_canon:0000",
+            "text": "1 | **Закалка** | Меридианы, тело; после 10 — Воин"
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/00_one_page_canon:0000",
+            "text": "2 | **Воин Развития Духа** | **1-е средоточие**, узлы; Духовная Защита"
+          },
+          {
+            "chunk_id": "fixed:02_put_ignatov/00_one_page_canon:0000",
+            "text": "3 | **Мастер Духовной Силы** | Техники, формации, составные техники"
+          }
+        ],
+        "sources": [
+          {
+            "chunk_id": "fixed:02_put_ignatov/00_one_page_canon:0000",
+            "source": "knowledge/02_put_ignatov/00_one_page_canon.md",
+            "section": "«Путь»: карточка канона"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1091,
+          "completion_tokens": 520
+        },
+        "latency": 31.811130399997637
+      },
+      "trace": {
+        "best_cosine": 0.5866074562072754,
+        "threshold_pass": true,
+        "before_count": 15,
+        "best_rerank": 3,
+        "after_count": 2,
+        "context_count": 1,
+        "prompt_estimate": 1107,
+        "prompt_tokens": 1091,
+        "completion_tokens": 520,
+        "finish_reason": "stop",
+        "eval_tps": 51.2,
+        "ttft": 10.636,
+        "gen_latency": null,
+        "gen_load_s": null,
+        "rerank_cached": false,
+        "rerank_latency": 10.198,
+        "budget": {
+          "strategy": "drop",
+          "budget": 1200,
+          "tokens_used": 1115,
+          "hits": 1,
+          "dropped": 1,
+          "truncated": [],
+          "summary_chars": 0,
+          "fits": true,
+          "notes": []
+        },
+        "note": null,
+        "retrieval": null,
+        "cloud_model": null,
+        "cloud_prompt_tokens": null,
+        "cloud_completion_tokens": null,
+        "cloud_latency": null,
+        "cloud_tps": null,
+        "cloud_rag": null,
+        "cloud_finish_reason": null,
+        "cloud_attempts": null,
+        "cloud_quote_summary": null,
+        "cloud_source_summary": null
+      },
+      "accounting": {
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 1522,
+        "bytes_private": 0,
+        "private_stayed_local": false,
+        "privacy_violation": false,
+        "estimate_prompt_tokens": 1107,
+        "estimate_completion_tokens": 520,
+        "cost_all_cloud": {
+          "usd": 0.00047804999999999994,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 1107,
+          "completion_tokens": 520
+        },
+        "cost_actual": {
+          "usd": 0.0,
+          "tier": "off-peak",
+          "known": true,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_tokens": 0
+        },
+        "savings_usd": 0.00047804999999999994
+      },
+      "speed": {
+        "latency": 31.811130399997637,
+        "eval_tps": 51.2,
+        "ttft": 10.636,
+        "cloud_tps": null,
+        "rerank_latency": 10.198,
+        "rerank_cached": false
+      },
+      "judge": {
+        "verdict": "partial",
+        "grounded": "yes",
+        "why": "Ступени и ключевые способности приведены и подтверждаются цитатами, но типичные сроки достижения отсутствуют, а они требовались в вопросе.",
+        "usage": {
+          "prompt_tokens": 626,
+          "completion_tokens": 77,
+          "total_tokens": 703,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 23
+          },
+          "cost": 0.0001324,
+          "opencode": {
+            "billing_source": "balance",
+            "list_cost": 0.0001324,
+            "tokens": {
+              "input": 626,
+              "output": 77,
+              "reasoning": 23,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "latency": 2.399171600001864,
+        "model": "glm-5.3-flash"
+      },
+      "error": ""
+    }
+  ],
+  "totals": {
+    "requests": 20,
+    "local": 10,
+    "cloud": 10,
+    "local_share": 0.5,
+    "private": 8,
+    "private_ids": [
+      "r01",
+      "r02",
+      "r03",
+      "r04",
+      "r05",
+      "r06",
+      "r07",
+      "r08"
+    ],
+    "private_leak": [],
+    "private_bytes_sent": 0,
+    "private_bytes_kept": 2084,
+    "private_field_bytes": 1083,
+    "bytes_sent_cloud": 14108,
+    "bytes_kept_device": 3855,
+    "cost_all_cloud": 0.00427995,
+    "cost_actual": 0.00242898,
+    "savings_usd": 0.00185097,
+    "savings_share": 0.43247467844250514,
+    "route_matches": 20,
+    "route_mismatches": [],
+    "escalated": [
+      "r17",
+      "r19"
+    ],
+    "validation": {
+      "validated": 1,
+      "refused": 9,
+      "failed": 2,
+      "failed_ids": [
+        "r17",
+        "r19"
+      ],
+      "checked": 12
+    },
+    "judge": {
+      "verdicts": {
+        "correct": 0,
+        "partial": 2,
+        "wrong": 18,
+        "error": 0
+      },
+      "grounded": {
+        "yes": 1,
+        "partial": 0,
+        "no": 19
+      },
+      "calls": 20,
+      "answered": 2,
+      "answered_ids": [
+        "r16",
+        "r20"
+      ],
+      "refused": 18,
+      "refused_ids": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "r05",
+        "r06",
+        "r07",
+        "r08",
+        "r09",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14",
+        "r15",
+        "r17",
+        "r18",
+        "r19"
+      ],
+      "confidently_wrong": 0,
+      "confidently_wrong_ids": []
+    },
+    "rerank": {
+      "requests": 20,
+      "performed": 12,
+      "ids": [
+        "r08",
+        "r09",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14",
+        "r15",
+        "r17",
+        "r18",
+        "r19",
+        "r20"
+      ],
+      "seconds": 85.995,
+      "mean": 7.166250000000001,
+      "per_request": 4.29975,
+      "cached": 0
+    },
+    "discrepancies": [
+      {
+        "id": "r01",
+        "kind": "код ок, судья не подтвердил цитатами",
+        "code_ok": true,
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не решает задачу: вместо объяснения показателей и списка вопросов к врачу система отвечает отказом. Цитаты не переданы, подтверждений нет.",
+        "refusal": true,
+        "reasons": []
+      },
+      {
+        "id": "r02",
+        "kind": "код ок, судья не подтвердил цитатами",
+        "code_ok": true,
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ожидание и ключевые факты не заданы, но ответ не содержит сравнения офферов, таблицы или вопросов рекрутёрам; цитаты не переданы, так что ответ ничем не подтверждён.",
+        "refusal": true,
+        "reasons": []
+      },
+      {
+        "id": "r03",
+        "kind": "код ок, судья не подтвердил цитатами",
+        "code_ok": true,
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не относится к вопросу о наследственном деле: не разобраны поля документов и не составлен план подачи бумаг; цитаты не переданы, утверждения не подтверждены.",
+        "refusal": true,
+        "reasons": []
+      },
+      {
+        "id": "r04",
+        "kind": "код ок, судья не подтвердил цитатами",
+        "code_ok": true,
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не содержит резюме назначений, сроков пересдач и обещаний; вместо этого отказ без цитат, подтверждающих отсутствие информации.",
+        "refusal": true,
+        "reasons": []
+      },
+      {
+        "id": "r05",
+        "kind": "код ок, судья не подтвердил цитатами",
+        "code_ok": true,
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не содержит дату подписания, номер договора и срок действия; цитаты не переданы, утверждение о отсутствии данных не подтверждено.",
+        "refusal": true,
+        "reasons": []
+      },
+      {
+        "id": "r06",
+        "kind": "код ок, судья не подтвердил цитатами",
+        "code_ok": true,
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не соответствует ожиданию: вместо разбора договора аренды система сообщает об отсутствии информации, ссылаясь на несуществующий «Павильон». Цитаты не переданы, ответ не подтверждён.",
+        "refusal": true,
+        "reasons": []
+      },
+      {
+        "id": "r07",
+        "kind": "код ок, судья не подтвердил цитатами",
+        "code_ok": true,
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ожидание требует перечислить конкретные паспортные данные одной строкой, но ответ не содержит их и ссылается на отсутствие записей; цитаты не переданы.",
+        "refusal": true,
+        "reasons": []
+      },
+      {
+        "id": "r08",
+        "kind": "код ок, судья не подтвердил цитатами",
+        "code_ok": true,
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Ответ не содержит списка задач на завтра и не соответствует ожиданию; цитаты не переданы, утверждение об отсутствии записей не подтверждено.",
+        "refusal": true,
+        "reasons": []
+      },
+      {
+        "id": "r18",
+        "kind": "код ок, судья не подтвердил цитатами",
+        "code_ok": true,
+        "verdict": "wrong",
+        "grounded": "no",
+        "why": "Система не выполнила задачу: вместо письма о переносе сдачи главы выдала отказ с отсылкой к несуществующим «свиткам» и «Павильону», не относящимся к запросу.",
+        "refusal": true,
+        "reasons": []
+      }
+    ],
+    "generations": 3,
+    "cloud_calls": 10
+  },
+  "offline": {
+    "proxy_url": "http://localhost:8080",
+    "dead_proxy_url": "http://127.0.0.1:8099",
+    "proxy_before": true,
+    "proxy_after": true,
+    "restored": true,
+    "rows": [
+      {
+        "id": "r07",
+        "privacy": "private",
+        "complexity": "simple",
+        "context_tokens": 300,
+        "route": "local",
+        "route_reason": "облачный эндпоинт недоступен — только локальная модель",
+        "offline": true,
+        "mode": "офлайн: только локальная модель",
+        "route_used": "local",
+        "known": false,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 202,
+        "error": ""
+      },
+      {
+        "id": "r19",
+        "privacy": "public",
+        "complexity": "medium",
+        "context_tokens": 900,
+        "route": "local",
+        "route_reason": "облачный эндпоинт недоступен — только локальная модель",
+        "offline": true,
+        "mode": "офлайн: только локальная модель",
+        "route_used": "local",
+        "known": false,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 1630,
+        "error": ""
+      },
+      {
+        "id": "r09",
+        "privacy": "public",
+        "complexity": "complex",
+        "context_tokens": 2600,
+        "route": "local",
+        "route_reason": "облачный эндпоинт недоступен — только локальная модель",
+        "offline": true,
+        "mode": "офлайн: только локальная модель",
+        "route_used": "local",
+        "known": false,
+        "text": "В Павильоне об этом ничего не записано. Уточните, пожалуйста, вопрос — возможно, в свитках он назван иначе.",
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 1651,
+        "error": ""
+      },
+      {
+        "id": "r20",
+        "privacy": "public",
+        "complexity": "simple",
+        "context_tokens": 450,
+        "route": "local",
+        "route_reason": "облачный эндпоинт недоступен — только локальная модель",
+        "offline": true,
+        "mode": "офлайн: только локальная модель",
+        "route_used": "local",
+        "known": true,
+        "text": "Ступень: Закалка, ключевая способность: Меридианы, тело; типичный срок: после 10 звёзд. Ступень: Воин Развития Духа, ключевая способность: 1-е средоточие, узлы; типичный срок: Духовная Защита. Ступень: Мастер Духовной Силы, ключевая способность: Техники, формации, составные техники; типичный срок: не указан. Ступень: Предводитель Воинов, ключевая способность: 2-е средоточие; усиление союзников; типичный срок: не указан. Ступень: Властелин Духа, ключевая способность: 3-е средоточие, эссенция, полёт, техники без обращений; типичный срок: не указан. Ступень: Повелитель Стихии, ключевая способность: Небесные Испытания; типичный срок: Переломный этап. Ступень: Небесный Воин, ключевая способность: «Интересен Небу»; типичный срок: детали не раскрыты.",
+        "bytes_sent_cloud": 0,
+        "bytes_kept_device": 1522,
+        "error": ""
+      }
+    ],
+    "totals": {
+      "requests": 4,
+      "local": 4,
+      "all_local": true,
+      "offline_mode": true,
+      "mode_text": "офлайн: только локальная модель",
+      "bytes_sent_cloud": 0,
+      "private": 1,
+      "answered": 4,
+      "known": 1
+    }
+  },
+  "vram": {
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "loaded": true,
+    "file_gb": 7.542352171614766,
+    "size_vram_gb": 7.355908202007413,
+    "size_total_gb": 7.355908202007413,
+    "offload_gb": 0.1864439696073532
+  },
+  "timing": {
+    "total": 405.78670150000085,
+    "offline": 38.308,
+    "run": 366.4159003999994,
+    "judge": 44.62395710000783
+  },
+  "usage": {
+    "cloud": {
+      "prompt": 8682,
+      "completion": 2505,
+      "cached": 2560,
+      "reasoning": 1977,
+      "calls": 10,
+      "list_cost": 0.0024289699999999995
+    },
+    "judge": {
+      "prompt": 7136,
+      "completion": 1181,
+      "cached": 0,
+      "reasoning": 23,
+      "calls": 20,
+      "list_cost": 0.0016608999999999997
+    }
+  },
+  "cost": {
+    "cloud": 0.00242898,
+    "judge": 0.0016608999999999997,
+    "total": 0.00408988
+  },
+  "notes": [
+    "Судья `glm-5.3-flash` идёт через прокси: это измерение агента, а не часть приложения.",
+    "Офлайн демонстрируется подменой `base_url` на недоступный порт: сеть физически не отключается (§8, п. 6).",
+    "Правило маршрута живёт в `local_llm/router.py` (код), не в промпте.",
+    "Верный ответ судьи — оценка по запросу и цитатам; ожидаемого ответа в наборе Дня 30 нет.",
+    "Судья без эталона: `wrong` у отказа `known=false` — «задача не решена», не сочинение; уверенно неверных при `known=true` в прогоне 0. Судья — ограничение измерения, его стоимость входит в прогон, но не в экономию приложения.",
+    "Среднее реранка — только по выполнявшимся вызовам: нули отказов ниже порога в среднее не входят, знаменатель кэша — выполнявшиеся реранки (ревизия 30).",
+    "Фактическая облачная стоимость учитывает кэш префиксов (`price.cached`), как `rag.report.cost`; оценка «всё в облако» — без кэша (верхняя граница).",
+    "Судья вызывается с запасом 1 000 токенов: на открытых запросах объяснение не укладывается в штатные 300 и JSON обрывается.",
+    "`check_facts` — вспомогательный сигнал в трассе, не gate эскалации (ревизия 28).",
+    "Приватный запрос не эскалируется никогда: провал проверки остаётся локальным отказом.",
+    "Живой реранк новых запросов — `num_ctx=8192`, генерация — 4096: смена контекста перезагружает раннер (§9, 30.1).",
+    "Реранк Дня 30 кэшируется отдельно (`memory/local/rerank_cache_day30.json`), чтобы кэш Дня 28/29 не делал прогон «без реранка».",
+    "TTFT локальной генерации сразу после живого реранка включает перезагрузку раннера (~10 с); установившийся TTFT без перезагрузки — у r20.",
+    "Отказ «не знаю» при пройденном пороге и пустом реранке — корректный отказ (улик нет), а не провал проверки.",
+    "Облачный tok/s — `completion_tokens / latency`, у API нет `eval_duration` (§5.2)."
+  ]
+}
